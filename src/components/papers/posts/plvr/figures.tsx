@@ -24,27 +24,27 @@ import { Fig, R } from "@/components/papers/charts";
  */
 
 const tooltipStyle = {
-  background: "#ffffff",
-  border: "1px solid #d9d9d9",
+  background: "#F7F1E6",
+  border: "1px solid #D4CBBB",
   borderRadius: 0,
-  color: "#1a1a1a",
-  fontFamily: "monospace",
+  color: "#333333",
+  fontFamily: "inherit",
   fontSize: 12,
 };
-const legendStyle = { fontSize: 11, color: R.ink, fontFamily: "monospace" };
+const legendStyle = { fontSize: 11, color: R.ink, fontFamily: "inherit" };
 const tick = { fill: R.axis, fontSize: 11 };
 // Legend text in ink, whatever the series colour, so pale series stay readable.
 const legendText = (value: string) => <span style={{ color: R.ink }}>{value}</span>;
 // Bar labels always carry one decimal, as in the paper's tables.
 const f1 = (v: number) => (v == null ? "" : v.toFixed(1));
 
-// One colour per arm, PLVR always cardinal.
+// One colour per arm, PLVR always the primary accent.
 const ARM = {
-  vanilla: "#d4d4d4",
-  sft: "#9a9a9a",
-  gepa: "#5f5f5f",
-  react: "#E7C6CB",
-  sj: "#C98A93",
+  vanilla: "#d8d0c2",
+  sft: "#8a8378",
+  gepa: "#5f5a52",
+  react: "#cfdcee",
+  sj: "#8fb0d9",
   plvr: R.red,
 };
 
@@ -57,7 +57,7 @@ const STUDENT = {
 };
 
 function Title({ children }: { children: ReactNode }) {
-  return <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C1515] mb-3">{children}</p>;
+  return <p className="italic text-[0.9rem] text-[#666666] mb-3">{children}</p>;
 }
 
 function Mono({ children }: { children: ReactNode }) {
@@ -95,8 +95,8 @@ function TwoBars({ data, title }: { data: Record<string, number | string>[]; tit
   return (
     <div>
       <Title>{title}</Title>
-      <p className="font-mono text-[11px] text-neutral-600 -mt-1 mb-2">
-        gap between models: {gapAt(data[0])} → <span className="text-[#8C1515] font-semibold">{gapAt(data[1])}</span> points
+      <p className="font-mono text-[11px] text-[#666666] -mt-1 mb-2">
+        gap between models: {gapAt(data[0])} → <span className="text-[#0056b3] font-semibold">{gapAt(data[1])}</span> points
       </p>
       <ResponsiveContainer width="100%" height={230}>
         <BarChart data={data} margin={{ top: 18, right: 8, bottom: 4, left: 0 }} barGap={2}>
@@ -105,7 +105,7 @@ function TwoBars({ data, title }: { data: Record<string, number | string>[]; tit
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
           {testModels.map((m) => (
             <Bar key={m.key} dataKey={m.key} name={m.label} fill={m.color} isAnimationActive={false}>
-              <LabelList dataKey={m.key} position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+              <LabelList dataKey={m.key} position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
             </Bar>
           ))}
         </BarChart>
@@ -126,7 +126,7 @@ export function FigTheTest() {
         </>
       }
     >
-      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-neutral-700">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-[#666666]">
         {testModels.map((m) => (
           <span key={m.key} className="flex items-center gap-1.5">
             <span className="inline-block w-3 h-3" style={{ background: m.color }} />
@@ -156,8 +156,8 @@ const SEG = {
 function Segment({ kind, children }: { kind: keyof typeof SEG; children: ReactNode }) {
   const s = SEG[kind];
   return (
-    <div className={`border ${s.border} ${s.bg} px-3 py-2 text-[13px] leading-snug text-neutral-800`}>
-      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-neutral-500 mr-2">{s.label}</span>
+    <div className={`border ${s.border} ${s.bg} px-3 py-2 text-[13px] leading-snug text-[#333333]`}>
+      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#666666] mr-2">{s.label}</span>
       {children}
     </div>
   );
@@ -205,7 +205,7 @@ export function FigTraceToSegments() {
               <CartesianGrid stroke={R.grid} horizontal={false} />
               <XAxis type="number" stroke={R.axis} tick={tick} />
               <YAxis type="category" dataKey="kind" stroke={R.axis} tick={tick} width={64} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} />
               <Bar dataKey="segments" name="pieces" isAnimationActive={false}>
                 {segmentsByKind.map((d) => (
                   <Cell key={d.kind} fill={d.kind === "reason" ? "#b9bfe8" : d.kind === "call" ? "#f0c99c" : d.kind === "message" ? "#a9d8b2" : "#eab3bf"} />
@@ -217,7 +217,7 @@ export function FigTraceToSegments() {
                       x={Number(p.x) + Number(p.width) + 6}
                       y={Number(p.y) + Number(p.height) / 2}
                       dominantBaseline="middle"
-                      style={{ fontSize: 11, fill: R.axis, fontFamily: "monospace" }}
+                      style={{ fontSize: 11, fill: R.axis, fontFamily: "inherit" }}
                     >
                       {`${p.value} clusters`}
                     </text>
@@ -301,14 +301,14 @@ export function FigPrimitiveLibrary() {
       <Title>37 primitives, six jobs</Title>
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
         {primitiveGroups.map((g) => (
-          <div key={g.group} className="border border-black/10 p-3">
+          <div key={g.group} className="border border-[#D4CBBB] p-3">
             <div className="flex items-baseline justify-between mb-2">
-              <span className="text-[13px] font-semibold text-[#8C1515]">{g.group}</span>
-              <span className="font-mono text-[11px] text-neutral-500">{g.items.length}</span>
+              <span className="text-[13px] font-semibold text-[#0056b3]">{g.group}</span>
+              <span className="font-mono text-[11px] text-[#666666]">{g.items.length}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {g.items.map((it) => (
-                <span key={it} className="text-[11px] leading-tight border border-black/10 bg-neutral-50 px-1.5 py-0.5 text-neutral-700">
+                <span key={it} className="text-[11px] leading-tight border border-[#D4CBBB] bg-[#EFE6D5] px-1.5 py-0.5 text-[#666666]">
                   {it}
                 </span>
               ))}
@@ -327,15 +327,15 @@ export function FigPrimitiveLibrary() {
 function Box({ label, children, tone = "plain" }: { label: string; children: ReactNode; tone?: "plain" | "red" | "ok" | "bad" }) {
   const toneCls =
     tone === "red"
-      ? "border-[#8C1515] bg-[#8C1515] text-white"
+      ? "border-[#0056b3] bg-[#0056b3] text-white"
       : tone === "ok"
       ? "border-[#a9d8b2] bg-[#eaf6ec]"
       : tone === "bad"
       ? "border-[#eab3bf] bg-[#fbecef]"
-      : "border-black/15 bg-white";
+      : "border-[#D4CBBB] bg-[#F7F1E6]";
   return (
     <div className={`border ${toneCls} px-3 py-2`}>
-      <div className={`font-mono text-[10px] uppercase tracking-[0.15em] mb-1 ${tone === "red" ? "text-white/80" : "text-neutral-500"}`}>{label}</div>
+      <div className={`font-mono text-[10px] uppercase tracking-[0.15em] mb-1 ${tone === "red" ? "text-white/80" : "text-[#666666]"}`}>{label}</div>
       <div className="text-[12.5px] leading-snug">{children}</div>
     </div>
   );
@@ -343,7 +343,7 @@ function Box({ label, children, tone = "plain" }: { label: string; children: Rea
 
 function Arrow({ label }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center text-neutral-400 text-[11px] font-mono py-1">
+    <div className="flex items-center justify-center text-[#8a8378] text-[11px] font-mono py-1">
       ↓{label && <span className="ml-2">{label}</span>}
     </div>
   );
@@ -362,14 +362,14 @@ export function FigPrimitiveAnatomy() {
       }
     >
       <div className="grid md:grid-cols-[1fr_1.1fr] gap-6 items-start">
-        <div className="border border-black/15 p-4 font-mono text-[12px] leading-relaxed bg-neutral-50">
-          <div className="text-[#8C1515] font-semibold mb-2">primitive: Pick the function</div>
-          <div><span className="text-neutral-500">in:</span> REQUEST, FUNCTIONS, RECORD_STATUS?</div>
-          <div><span className="text-neutral-500">out:</span> &#123;&quot;func&quot;: &lt;name&gt;|&quot;none&quot;, &quot;alternates&quot;: []&#125;</div>
-          <div><span className="text-neutral-500">prompt:</span> &ldquo;Pick the function whose effect is what the request asks for …&rdquo;</div>
-          <div><span className="text-neutral-500">verifier:</span> func ∈ FUNCTIONS</div>
-          <div><span className="text-neutral-500">fallback:</span> &quot;none&quot;</div>
-          <div className="mt-2 text-neutral-500 italic">one call to frozen Granite-4.2-8B</div>
+        <div className="border border-[#D4CBBB] p-4 font-mono text-[12px] leading-relaxed bg-[#EFE6D5]">
+          <div className="text-[#0056b3] font-semibold mb-2">primitive: Pick the function</div>
+          <div><span className="text-[#666666]">in:</span> REQUEST, FUNCTIONS, RECORD_STATUS?</div>
+          <div><span className="text-[#666666]">out:</span> &#123;&quot;func&quot;: &lt;name&gt;|&quot;none&quot;, &quot;alternates&quot;: []&#125;</div>
+          <div><span className="text-[#666666]">prompt:</span> &ldquo;Pick the function whose effect is what the request asks for …&rdquo;</div>
+          <div><span className="text-[#666666]">verifier:</span> func ∈ FUNCTIONS</div>
+          <div><span className="text-[#666666]">fallback:</span> &quot;none&quot;</div>
+          <div className="mt-2 text-[#666666] italic">one call to frozen Granite-4.2-8B</div>
         </div>
         <div>
           <Box label="inputs">REQUEST + the list of FUNCTIONS the agent actually has</Box>
@@ -426,13 +426,13 @@ export function FigTwoModes() {
           <Title>Guard · retail</Title>
           <Box label="student">proposes the next action (a lookup, a message, or a change)</Box>
           <Arrow />
-          <div className="border border-[#8C1515] p-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#8C1515] mb-2">program checks</div>
+          <div className="border border-[#0056b3] p-3">
+            <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#0056b3] mb-2">program checks</div>
             <div className="space-y-1">
               {guardChecks.map(([k, v]) => (
                 <div key={k} className="text-[12px] leading-snug">
-                  <span className="font-mono text-[#8C1515] mr-2">{k}</span>
-                  <span className="text-neutral-700">{v}</span>
+                  <span className="font-mono text-[#0056b3] mr-2">{k}</span>
+                  <span className="text-[#666666]">{v}</span>
                 </div>
               ))}
             </div>
@@ -479,8 +479,8 @@ export function FigProcessDistance() {
       <div className="flex flex-wrap items-center gap-2 mb-5">
         {expert.map((name, i) => (
           <span key={name} className="flex items-center gap-2">
-            <span className="font-mono text-[11.5px] border border-[#8C1515] bg-[#8C1515] text-white px-2 py-0.5">{name}</span>
-            {i < expert.length - 1 && <span className="text-neutral-400">→</span>}
+            <span className="font-mono text-[11.5px] border border-[#0056b3] bg-[#0056b3] text-white px-2 py-0.5">{name}</span>
+            {i < expert.length - 1 && <span className="text-[#8a8378]">→</span>}
           </span>
         ))}
       </div>
@@ -488,9 +488,9 @@ export function FigProcessDistance() {
       <table className="w-full text-[12.5px] border-collapse">
         <tbody>
           {penalties.map(([what, cost]) => (
-            <tr key={what} className="border-t border-black/10">
-              <td className="py-2 pr-3 text-neutral-700">{what}</td>
-              <td className="py-2 font-mono text-right text-[#8C1515]">{cost}</td>
+            <tr key={what} className="border-t border-[#D4CBBB]">
+              <td className="py-2 pr-3 text-[#666666]">{what}</td>
+              <td className="py-2 font-mono text-right text-[#0056b3]">{cost}</td>
             </tr>
           ))}
         </tbody>
@@ -546,9 +546,9 @@ export function FigSeedToFinal() {
       }
     >
       <Title>Telecom block · seed (grey) + what the search added (red)</Title>
-      <div className="font-mono text-[11.5px] leading-[1.6] bg-neutral-50 border border-black/10 p-3 overflow-x-auto">
+      <div className="font-mono text-[11.5px] leading-[1.6] bg-[#EFE6D5] border border-[#D4CBBB] p-3 overflow-x-auto">
         {telecomFinal.map(([indent, text, add], i) => (
-          <div key={i} className={add ? "text-[#8C1515]" : "text-neutral-500"} style={{ paddingLeft: `${indent * 1.4}em` }}>
+          <div key={i} className={add ? "text-[#0056b3]" : "text-[#666666]"} style={{ paddingLeft: `${indent * 1.4}em` }}>
             <span className="inline-block w-4 -ml-4">{add ? "+" : ""}</span>
             {text}
           </div>
@@ -600,11 +600,11 @@ function ArmBars({ data, title, labels = false }: { data: ArmRow[]; title: strin
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="student" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} formatter={(v: number) => `${v}%`} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} formatter={(v: number) => `${v}%`} />
           {armSeries.map((s) => (
             <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} isAnimationActive={false}>
               {labels && s.key === "plvr" && (
-                <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+                <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
               )}
             </Bar>
           ))}
@@ -616,7 +616,7 @@ function ArmBars({ data, title, labels = false }: { data: ArmRow[]; title: strin
 
 function ArmLegend() {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-neutral-700">
+    <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-[#666666]">
       {armSeries.map((s) => (
         <span key={s.key} className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-3" style={{ background: s.color }} />
@@ -722,7 +722,7 @@ export function FigLinesPinch() {
         </>
       }
     >
-      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-neutral-700">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4 font-mono text-[11px] text-[#666666]">
         {studentSeries.map((s) => (
           <span key={s.key} className="flex items-center gap-1.5">
             <span className="inline-block w-4 h-0.5" style={{ background: s.color }} />
@@ -768,13 +768,13 @@ export function FigSpread() {
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="suite" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 20]} ticks={[0, 5, 10, 15, 20]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} />
           <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           <Bar dataKey="alone" name="students alone" fill={ARM.vanilla} isAnimationActive={false}>
-            <LabelList dataKey="alone" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="alone" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="plvr" name="under the program" fill={R.red} isAnimationActive={false}>
-            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -818,7 +818,7 @@ export function FigWhereFromTelecom() {
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
           <Tooltip
             contentStyle={tooltipStyle}
-            cursor={{ fill: "rgba(140,21,21,0.06)" }}
+            cursor={{ fill: "rgba(0,86,179,0.06)" }}
             formatter={(v: number, name: string) => (name === "base" ? [null, null] : [`+${v}`, "gain"])}
           />
           <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
@@ -826,7 +826,7 @@ export function FigWhereFromTelecom() {
             {telecomSteps.map((d, i) => (
               <Cell key={i} fill={i === 0 ? ARM.vanilla : i === 3 ? R.red : i === 1 ? ARM.sft : ARM.gepa} />
             ))}
-            <LabelList dataKey="total" position="top" formatter={f1} style={{ fontSize: 10, fill: R.ink, fontFamily: "monospace" }} />
+            <LabelList dataKey="total" position="top" formatter={f1} style={{ fontSize: 10, fill: R.ink, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -849,19 +849,19 @@ export function FigWhereFromBoth() {
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="suite" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} formatter={(v: number) => `${v}%`} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} formatter={(v: number) => `${v}%`} />
           <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           <Bar dataKey="vanilla" name="alone" fill={ARM.vanilla} isAnimationActive={false}>
-            <LabelList dataKey="vanilla" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="vanilla" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="seed" name="hand-written seed" fill={ARM.sft} isAnimationActive={false}>
-            <LabelList dataKey="seed" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="seed" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="notraces" name="Sonnet edits, no traces" fill={ARM.gepa} isAnimationActive={false}>
-            <LabelList dataKey="notraces" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="notraces" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="plvr" name="PLVR" fill={R.red} isAnimationActive={false}>
-            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -897,19 +897,19 @@ export function FigSameBudget() {
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="student" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} formatter={(v: number) => `${v}%`} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} formatter={(v: number) => `${v}%`} />
           <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           <Bar dataKey="vanilla" name="alone" fill={ARM.vanilla} isAnimationActive={false}>
-            <LabelList dataKey="vanilla" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="vanilla" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="react" name="ReAct loop" fill={ARM.react} isAnimationActive={false}>
-            <LabelList dataKey="react" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="react" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="sj" name="sample-and-judge" fill={ARM.sj} isAnimationActive={false}>
-            <LabelList dataKey="sj" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="sj" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="plvr" name="PLVR" fill={R.red} isAnimationActive={false}>
-            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -945,16 +945,16 @@ export function FigGranite() {
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="suite" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} formatter={(v: number) => `${v}%`} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} formatter={(v: number) => `${v}%`} />
           <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           <Bar dataKey="alone" name="Granite-8B alone" fill={ARM.vanilla} isAnimationActive={false}>
-            <LabelList dataKey="alone" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="alone" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="plvr" name="Granite-8B + PLVR" fill={R.red} isAnimationActive={false}>
-            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+            <LabelList dataKey="plvr" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="nemo" name="Nemotron + PLVR (mean)" fill={R.redSoft} isAnimationActive={false}>
-            <LabelList dataKey="nemo" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="nemo" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -989,13 +989,13 @@ export function FigSearchGain() {
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="suite" stroke={R.axis} tick={tick} />
           <YAxis domain={[0, 100]} stroke={R.axis} tick={tick} width={34} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} formatter={(v: number) => `${v}%`} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} formatter={(v: number) => `${v}%`} />
           <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           <Bar dataKey="seed" name="hand-written seed" fill={ARM.sft} isAnimationActive={false}>
-            <LabelList dataKey="seed" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "monospace" }} />
+            <LabelList dataKey="seed" position="top" formatter={f1} style={{ fontSize: 10, fill: R.axis, fontFamily: "inherit" }} />
           </Bar>
           <Bar dataKey="final" name="after search" fill={R.red} isAnimationActive={false}>
-            <LabelList dataKey="final" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+            <LabelList dataKey="final" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -1042,7 +1042,7 @@ export function FigCost() {
               <YAxis domain={[0, 12]} stroke={R.axis} tick={tick} width={30} />
               <ReferenceLine y={1} stroke={R.gray} strokeDasharray="4 4" />
               <Bar dataKey="ratio" fill={R.red} isAnimationActive={false}>
-                <LabelList dataKey="ratio" position="top" formatter={(v: number) => `${v}×`} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+                <LabelList dataKey="ratio" position="top" formatter={(v: number) => `${v}×`} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -1054,19 +1054,19 @@ export function FigCost() {
               <CartesianGrid stroke={R.grid} vertical={false} />
               <XAxis dataKey="arm" stroke={R.axis} tick={{ ...tick, fontSize: 10 }} interval={0} />
               <YAxis domain={[0, 7]} stroke={R.axis} tick={tick} width={30} />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(140,21,21,0.06)" }} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "rgba(0,86,179,0.06)" }} />
               <Legend formatter={legendText} wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
               <Bar dataKey="L" name="Lightning" fill={ARM.vanilla} isAnimationActive={false}>
-                <LabelList dataKey="L" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "monospace" }} />
+                <LabelList dataKey="L" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "inherit" }} />
               </Bar>
               <Bar dataKey="N" name="Nano" fill={ARM.sft} isAnimationActive={false}>
-                <LabelList dataKey="N" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "monospace" }} />
+                <LabelList dataKey="N" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "inherit" }} />
               </Bar>
               <Bar dataKey="S" name="Super" fill={ARM.gepa} isAnimationActive={false}>
-                <LabelList dataKey="S" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "monospace" }} />
+                <LabelList dataKey="S" position="top" formatter={(v: number) => (v == null || v < 0.5 ? "" : String(v))} style={{ fontSize: 9, fill: R.axis, fontFamily: "inherit" }} />
               </Bar>
               <Bar dataKey="shared" name="all students" fill={R.red} isAnimationActive={false}>
-                <LabelList dataKey="shared" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "monospace" }} />
+                <LabelList dataKey="shared" position="top" formatter={f1} style={{ fontSize: 10, fill: R.red, fontFamily: "inherit" }} />
               </Bar>
             </BarChart>
           </ResponsiveContainer>

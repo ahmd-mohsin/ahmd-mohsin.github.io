@@ -26,26 +26,26 @@ import {
  */
 
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="text-2xl font-bold text-[#8C1515] mt-14 mb-4 tracking-[-0.01em]">{children}</h2>;
+  return <h2 className="text-[1.5rem] font-semibold text-[#333333] mt-12 mb-3 leading-[1.25]">{children}</h2>;
 }
 function P({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] leading-[1.75] text-neutral-800 mb-5">{children}</p>;
+  return <p className="leading-[1.6] text-[#333333] mb-5">{children}</p>;
 }
 function S({ children }: { children: ReactNode }) {
-  return <strong className="text-neutral-900 font-semibold">{children}</strong>;
+  return <strong className="text-[#333333] font-semibold">{children}</strong>;
 }
 function Q({ children }: { children: ReactNode }) {
-  return <span className="font-mono text-[13px] text-[#8C1515]">{children}</span>;
+  return <span className="font-mono text-[0.8em] text-[#555555]">{children}</span>;
 }
 
 export default function Plvr() {
   return (
     <div>
       <figure className="mb-12">
-        <div className="border border-black/10 bg-white">
+        <div className="border border-[#D4CBBB] bg-[#F7F1E6]">
           <img src="/og/plvr.png" alt="PLVR overview. Teacher traces become pieces, checked primitives and one program. Telecom accuracy of four models alone and under the program." className="w-full" />
         </div>
-        <figcaption className="mt-3 text-xs text-neutral-500 leading-relaxed">
+        <figcaption className="mt-3 text-[0.9rem] text-[#666666] leading-snug">
           PLVR in one picture. We cut 539 teacher traces into 3,141 typed pieces. We write 37 checked primitives
           from their clusters, and a search builds one program from them. The chart shows τ² Telecom accuracy for
           four models alone and under that program (Table 2).
@@ -328,7 +328,7 @@ export default function Plvr() {
         much as a bigger model. That is the next test.
       </P>
 
-      <div className="mt-14 border-t border-black/10 pt-6 text-[13px] text-neutral-600 leading-relaxed">
+      <div className="mt-14 border-t border-[#D4CBBB] pt-6 text-[13px] text-[#666666] leading-relaxed">
         <p>
           The paper is joint work with Vishvesh Bhat (CoreThink AI) and Asad Aali (Stanford University).
         </p>
@@ -337,7 +337,7 @@ export default function Plvr() {
             href="https://arxiv.org/abs/2610.19148"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#8C1515] underline underline-offset-2"
+            className="text-[#0056b3] underline underline-offset-2"
           >
             Read the paper on arXiv
           </a>

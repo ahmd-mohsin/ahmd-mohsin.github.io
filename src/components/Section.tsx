@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 
@@ -11,27 +10,11 @@ interface SectionProps {
 
 export function Section({ id, title, children, className }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn("py-24 md:py-32", className)}
-    >
-      <div className="max-w-5xl mx-auto px-6">
-        {title && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-4 mb-12"
-          >
-            <span className="block h-px w-6 bg-[#8C1515]/60" />
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8C1515]">
-              {title}
-            </h2>
-          </motion.div>
-        )}
-        {children}
-      </div>
+    <section id={id} className={cn("scroll-mt-8", className)}>
+      {title && (
+        <h2 className="text-[1.5rem] font-semibold leading-tight mb-5">{title}</h2>
+      )}
+      {children}
     </section>
   );
 }

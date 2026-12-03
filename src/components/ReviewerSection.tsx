@@ -1,13 +1,11 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 const conferences = ["AAAI", "ICDAR", "NeurIPS", "ICML (Silver Reviewer)", "ICLR", "KDD", "CoLM"];
 const journals = [
-  { name: "IEEE TAI", desc: "Transactions on AI" },
-  { name: "TMLR", desc: "Transactions on Machine Learning Research" },
-  { name: "AAI", desc: "Applied Artificial Intelligence" },
+  "IEEE Transactions on Artificial Intelligence",
+  "Transactions on Machine Learning Research",
+  "Applied Artificial Intelligence",
 ];
 const travelGrants = [
   "IEEE GLOBECOM 2024 (Cape Town, South Africa)",
@@ -18,104 +16,66 @@ const travelGrants = [
 const awards = [
   "Stanford Graduate Fellowship",
   "Qualcomm Fellowship",
-  "Knight-Hennessy Fellowship — Finalist",
-  "President's Medal — Third position nationwide in pre-engineering",
-  "6G Summit Abu Dhabi — Best Poster Nomination",
-  "IEEE ICC Canada — Best Workshop Paper Award",
-  "IEEE Communications Society Competition — Honorary Mention",
-  "IEEE FIT 2026 — Best Main Conference Paper Award",
-  "Rector's Gold Medal — Best final year project cohort (NUST, 2024)",
+  "Knight-Hennessy Fellowship, finalist",
+  "President's Medal, third position nationwide in pre-engineering",
+  "6G Summit Abu Dhabi, Best Poster nomination",
+  "IEEE ICC Canada, Best Workshop Paper Award",
+  "IEEE Communications Society Competition, honorary mention",
+  "IEEE FIT 2026, Best Main Conference Paper Award",
+  "Rector's Gold Medal, best final-year project cohort (NUST, 2024)",
   "HSSC Federal Board Scholarship (PKR 200,000)",
-  "STEP-ECAT Scholarship — Top 10 engineering candidates nationwide (PKR 200,000)",
+  "STEP-ECAT Scholarship, top 10 engineering candidates nationwide (PKR 200,000)",
 ];
 const tpc = ["NeurIPS 2025", "ICASSP 2026"];
 const leadership = [
-  { role: "Workshop Co-Chair", venue: "IEEE ICC 2026" },
-  { role: "Area Chair", venue: "ICASSP 2026, NeurIPS 2025" },
+  "Workshop Co-Chair, IEEE ICC 2026",
+  "Area Chair, ICASSP 2026 and NeurIPS 2025",
 ];
 
-function Tag({ children }: { children: ReactNode }) {
+function Sub({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <span className="border border-[#d4d4d8]/25 bg-[#f4f4f5]/60 px-3 py-1.5 font-mono text-[11px] text-[#4b5563] hover:text-[#8C1515] hover:border-[#8C1515]/40 transition-colors">
+    <div>
+      <h3 className="text-[1.1rem] font-semibold leading-snug mb-1">{label}</h3>
       {children}
-    </span>
+    </div>
   );
 }
 
-function SubSection({ label, children }: { label: string; children: ReactNode }) {
+function List({ items }: { items: string[] }) {
   return (
-    <div className="border-t border-[#d4d4d8]/20 pt-8">
-      <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8C1515] mb-5">
-        {label}
-      </p>
-      {children}
-    </div>
+    <ul className="pl-5 list-disc marker:text-[#8a8378] space-y-1">
+      {items.map((it) => (
+        <li key={it}>{it}</li>
+      ))}
+    </ul>
   );
 }
 
 export function ReviewerSection() {
   return (
     <Section id="reviewer" title="Service & Awards">
-      <GlassPanel className="p-8 md:p-10">
-        <div className="space-y-0">
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-          <SubSection label="Conference Reviewer">
-            <div className="flex flex-wrap gap-2">
-              {conferences.map((conf) => <Tag key={conf}>{conf}</Tag>)}
-            </div>
-          </SubSection>
-        </motion.div>
+      <div className="space-y-6">
+        <Sub label="Reviewing">
+          <p>
+            Conferences: {conferences.join(", ")}.
+            <br />
+            Journals: {journals.join(", ")}.
+          </p>
+        </Sub>
 
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.05 }}>
-          <SubSection label="Journal Reviewer">
-            <div className="flex flex-wrap gap-2">
-              {journals.map((j, i) => (
-                <span key={j.name} className="border border-[#d4d4d8]/25 bg-[#f4f4f5]/60 px-3 py-1.5 font-mono text-[11px] text-[#6f1010]" data-testid={`tag-journal-${i}`}>
-                  {j.name}
-                  <span className="text-[#9a9a9a] mx-1.5">/</span>
-                  <span className="text-[#4b5563]">{j.desc}</span>
-                </span>
-              ))}
-            </div>
-          </SubSection>
-        </motion.div>
+        <Sub label="Program committees and leadership">
+          <p>Technical program committee: {tpc.join(", ")}.</p>
+          <List items={leadership} />
+        </Sub>
 
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
-          <SubSection label="Technical Program Committee">
-            <div className="flex flex-wrap gap-2 mb-6">
-              {tpc.map((item, i) => <Tag key={i}>{item}</Tag>)}
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8C1515] mb-4">Leadership</p>
-            <div className="flex flex-wrap gap-2">
-              {leadership.map((item, i) => (
-                <span key={i} className="border border-[#d4d4d8]/25 bg-[#f4f4f5]/60 px-3 py-1.5 font-mono text-[11px]">
-                  <span className="text-[#6f1010] font-medium">{item.role}</span>
-                  <span className="text-[#9a9a9a] mx-1.5">—</span>
-                  <span className="text-[#4b5563]">{item.venue}</span>
-                </span>
-              ))}
-            </div>
-          </SubSection>
-        </motion.div>
+        <Sub label="Awards and recognitions">
+          <List items={awards} />
+        </Sub>
 
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}>
-          <SubSection label="Awards & Recognitions">
-            <div className="space-y-2.5 mb-8">
-              {awards.map((award, i) => (
-                <p key={i} className="flex gap-3 text-sm text-[#262626]">
-                  <span className="text-[#9a9a9a] shrink-0">—</span>
-                  {award}
-                </p>
-              ))}
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#8C1515] mb-4">Travel Grants</p>
-            <div className="flex flex-wrap gap-2">
-              {travelGrants.map((grant, i) => <Tag key={i}>{grant}</Tag>)}
-            </div>
-          </SubSection>
-        </motion.div>
-        </div>
-      </GlassPanel>
+        <Sub label="Travel grants">
+          <List items={travelGrants} />
+        </Sub>
+      </div>
     </Section>
   );
 }

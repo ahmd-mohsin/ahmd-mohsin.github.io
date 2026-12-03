@@ -4,9 +4,9 @@ import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://ahmd-mohsin.github.io"),
-    title: "Ahmad Mohsin",
+    title: "Muhammad Ahmed Mohsin",
     description:
-        "Ahmad Mohsin, academic portfolio. Research in machine learning and reinforcement learning, publications, experience, and news.",
+        "Muhammad Ahmed Mohsin, CS PhD student at Stanford NLP. Research on post-training language models, alignment, and the security of coding agents.",
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <body style={{ backgroundColor: "transparent" }}>
+            <body>
                 <Providers>{children}</Providers>
             </body>
         </html>

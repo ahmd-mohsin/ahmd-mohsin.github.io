@@ -18,32 +18,33 @@ import {
 } from "recharts";
 import { ReactNode } from "react";
 
-// Black-and-white paper palette with Stanford-red accents.
+// Ivory-page paper palette. Keys keep their historical names: `red` is the
+// primary (blue) accent, `red2`/`redSoft` are lighter tints of it.
 export const R = {
-  red: "#8C1515", // Stanford cardinal
-  red2: "#B83A4B", // lighter cardinal
-  redSoft: "#C98A93",
-  ink: "#1a1a1a",
-  gray: "#9a9a9a",
-  grid: "#e6e6e6",
-  axis: "#555555",
+  red: "#0056b3",
+  red2: "#5b8fd6",
+  redSoft: "#a9c4e8",
+  ink: "#333333",
+  gray: "#8a8378",
+  grid: "#e3dac8",
+  axis: "#666666",
 };
 
 const tooltipStyle = {
-  background: "#ffffff",
-  border: "1px solid #d9d9d9",
+  background: "#F7F1E6",
+  border: "1px solid #D4CBBB",
   borderRadius: 0,
-  color: "#1a1a1a",
-  fontFamily: "monospace",
+  color: "#333333",
+  fontFamily: "inherit",
   fontSize: 12,
 };
-const legendStyle = { fontSize: 11, color: R.ink, fontFamily: "monospace" };
+const legendStyle = { fontSize: 11, color: R.ink, fontFamily: "inherit" };
 
 export function Fig({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
     <figure className="my-9">
-      <div className="border border-black/10 bg-white p-4 pt-4">{children}</div>
-      <figcaption className="mt-3 text-xs text-neutral-500 leading-relaxed">{caption}</figcaption>
+      <div className="border border-[#D4CBBB] bg-[#F7F1E6] p-4 pt-4">{children}</div>
+      <figcaption className="mt-3 text-[0.9rem] text-[#666666] leading-snug">{caption}</figcaption>
     </figure>
   );
 }
@@ -60,7 +61,7 @@ export function LineFig({
 }) {
   return (
     <div>
-      {title && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C1515] mb-3">{title}</p>}
+      {title && <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>}
       <ResponsiveContainer width="100%" height={268}>
         <LineChart data={data} margin={{ top: 26, right: 18, bottom: 20, left: 2 }}>
           <CartesianGrid stroke={R.grid} />
@@ -68,7 +69,7 @@ export function LineFig({
             label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: R.axis, fontSize: 11 } : undefined} />
           <YAxis domain={yDomain} stroke={R.axis} tick={{ fill: R.axis, fontSize: 11 }} tickLine={{ stroke: R.axis }} width={42}
             label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: R.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#8C1515" }} cursor={{ stroke: R.gray, strokeDasharray: "3 3" }} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#0056b3" }} cursor={{ stroke: R.gray, strokeDasharray: "3 3" }} />
           <Legend wrapperStyle={legendStyle} iconType="plainline" verticalAlign="top" align="right" height={22} />
           {crossoverAt !== undefined && <ReferenceLine x={crossoverAt} stroke={R.gray} strokeDasharray="4 4" />}
           {series.map((s) => (
@@ -94,7 +95,7 @@ export function BarFig({
 }) {
   return (
     <div>
-      {title && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C1515] mb-3">{title}</p>}
+      {title && <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>}
       <ResponsiveContainer width="100%" height={angledX ? 300 : 268}>
         <BarChart data={data} margin={{ top: 26, right: 18, bottom: angledX ? 54 : 20, left: 2 }}>
           <CartesianGrid stroke={R.grid} vertical={false} />
@@ -103,7 +104,7 @@ export function BarFig({
             label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: R.axis, fontSize: 11 } : undefined} />
           <YAxis domain={yDomain} stroke={R.axis} tick={{ fill: R.axis, fontSize: 11 }} tickLine={{ stroke: R.axis }} width={42}
             label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: R.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#8C1515" }} cursor={{ fill: "rgba(140,21,21,0.06)" }} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#0056b3" }} cursor={{ fill: "rgba(0,86,179,0.06)" }} />
           <Legend wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
           {series.map((s) => (
             <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} isAnimationActive={false} />
@@ -123,14 +124,14 @@ export function RankBar({
 }) {
   return (
     <div>
-      {title && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C1515] mb-3">{title}</p>}
+      {title && <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>}
       <ResponsiveContainer width="100%" height={268}>
         <BarChart data={data} margin={{ top: 10, right: 18, bottom: 20, left: 2 }}>
           <CartesianGrid stroke={R.grid} vertical={false} />
           <XAxis dataKey="name" stroke={R.axis} tick={{ fill: R.axis, fontSize: 10 }} tickLine={{ stroke: R.axis }} interval={0} />
           <YAxis domain={yDomain} stroke={R.axis} tick={{ fill: R.axis, fontSize: 11 }} tickLine={{ stroke: R.axis }} width={42}
             label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: R.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#8C1515" }} cursor={{ fill: "rgba(140,21,21,0.06)" }} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#0056b3" }} cursor={{ fill: "rgba(0,86,179,0.06)" }} />
           <Bar dataKey="value" isAnimationActive={false}>
             {data.map((d, i) => (<Cell key={i} fill={d.color} />))}
           </Bar>
@@ -151,7 +152,7 @@ export function ScatterFig({
 }) {
   return (
     <div>
-      {title && <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C1515] mb-3">{title}</p>}
+      {title && <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>}
       <ResponsiveContainer width="100%" height={300}>
         <ScatterChart margin={{ top: 16, right: 18, bottom: 24, left: 2 }}>
           <CartesianGrid stroke={R.grid} />
@@ -159,7 +160,7 @@ export function ScatterFig({
             label={xLabel ? { value: xLabel, position: "insideBottom", offset: -10, fill: R.axis, fontSize: 11 } : undefined} />
           <YAxis type="number" dataKey="y" domain={yDomain} stroke={R.axis} tick={{ fill: R.axis, fontSize: 11 }} tickLine={{ stroke: R.axis }} width={44}
             label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: R.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#8C1515" }} cursor={{ stroke: R.gray, strokeDasharray: "3 3" }} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "#0056b3" }} cursor={{ stroke: R.gray, strokeDasharray: "3 3" }} />
           {diagonalSegment && <ReferenceLine segment={diagonalSegment} stroke={R.gray} strokeDasharray="5 4" ifOverflow="extendDomain" />}
           <Scatter data={data} fill={R.red} />
         </ScatterChart>

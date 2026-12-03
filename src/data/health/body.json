@@ -1,0 +1,173 @@
+{
+  "source": "health-auto-export",
+  "sample": false,
+  "updated": "2026-12-03",
+  "daily": [
+    {
+      "date": "2026-11-03",
+      "active_kcal": 141,
+      "steps": 6768
+    },
+    {
+      "date": "2026-11-04",
+      "active_kcal": 143,
+      "steps": 6774
+    },
+    {
+      "date": "2026-11-05",
+      "active_kcal": 303,
+      "steps": 10690
+    },
+    {
+      "date": "2026-11-06",
+      "active_kcal": 167,
+      "steps": 9258
+    },
+    {
+      "date": "2026-11-07",
+      "active_kcal": 113,
+      "steps": 6611
+    },
+    {
+      "date": "2026-11-08",
+      "active_kcal": 111,
+      "steps": 5001
+    },
+    {
+      "date": "2026-11-09",
+      "active_kcal": 62,
+      "steps": 3283
+    },
+    {
+      "date": "2026-11-10",
+      "active_kcal": 44,
+      "steps": 2503
+    },
+    {
+      "date": "2026-11-11",
+      "active_kcal": 34,
+      "steps": 2041
+    },
+    {
+      "date": "2026-11-12",
+      "active_kcal": 188,
+      "steps": 10250
+    },
+    {
+      "date": "2026-11-13",
+      "active_kcal": 188,
+      "steps": 9436
+    },
+    {
+      "date": "2026-11-14",
+      "active_kcal": 50,
+      "steps": 2364
+    },
+    {
+      "date": "2026-11-15",
+      "active_kcal": 53,
+      "steps": 2846
+    },
+    {
+      "date": "2026-11-16",
+      "active_kcal": 200,
+      "steps": 9202
+    },
+    {
+      "date": "2026-11-17",
+      "active_kcal": 179,
+      "steps": 9345
+    },
+    {
+      "date": "2026-11-18",
+      "active_kcal": 138,
+      "steps": 6915
+    },
+    {
+      "date": "2026-11-19",
+      "active_kcal": 55,
+      "steps": 2970
+    },
+    {
+      "date": "2026-11-20",
+      "active_kcal": 121,
+      "steps": 6406
+    },
+    {
+      "date": "2026-11-21",
+      "active_kcal": 109,
+      "steps": 6234
+    },
+    {
+      "date": "2026-11-22",
+      "active_kcal": 28,
+      "steps": 1751
+    },
+    {
+      "date": "2026-11-23",
+      "active_kcal": 55,
+      "steps": 3451
+    },
+    {
+      "date": "2026-11-24",
+      "active_kcal": 40,
+      "steps": 2351
+    },
+    {
+      "date": "2026-11-25",
+      "active_kcal": 22,
+      "steps": 1406
+    },
+    {
+      "date": "2026-11-26",
+      "active_kcal": 39,
+      "steps": 1422
+    },
+    {
+      "date": "2026-11-27",
+      "active_kcal": 25,
+      "steps": 1374
+    },
+    {
+      "date": "2026-11-28",
+      "active_kcal": 64,
+      "steps": 3036
+    },
+    {
+      "date": "2026-11-29",
+      "active_kcal": 145,
+      "resting_hr": 69,
+      "steps": 3982,
+      "weight_lb": 160
+    },
+    {
+      "date": "2026-11-30",
+      "active_kcal": 579,
+      "resting_hr": 62,
+      "sleep_h": 7,
+      "steps": 9632,
+      "vo2_max": 41.5
+    },
+    {
+      "date": "2026-12-01",
+      "active_kcal": 698,
+      "resting_hr": 59,
+      "sleep_h": 7.4,
+      "steps": 12033,
+      "vo2_max": 40.8
+    },
+    {
+      "date": "2026-12-02",
+      "active_kcal": 919,
+      "resting_hr": 60,
+      "sleep_h": 6.4,
+      "steps": 10604,
+      "vo2_max": 40.2
+    },
+    {
+      "date": "2026-12-03",
+      "resting_hr": 58,
+      "sleep_h": 6
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, blogPosts } from "@/lib/writing";
 import { Prose } from "@/components/writing/Prose";
+import { PostFrame } from "@/components/writing/PostFrame";
 import { customBodies } from "@/components/writing/registry";
 
 // Static export: prerender one page per blog essay (papers live under /papers).
@@ -11,20 +12,20 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug);
-  if (!post) return { title: "Writing — Ahmad Mohsin" };
+  if (!post) return { title: "Writing — Muhammad Ahmed Mohsin" };
   const url = `/writing/${post.slug}/`;
   const images = post.ogImage
     ? [{ url: post.ogImage, width: 1200, height: 630, alt: post.title }]
     : undefined;
   return {
-    title: `${post.title} — Ahmad Mohsin`,
+    title: `${post.title} — Muhammad Ahmed Mohsin`,
     description: post.description,
     openGraph: {
       type: "article",
       title: post.title,
       description: post.description,
       url,
-      siteName: "Ahmad Mohsin",
+      siteName: "Muhammad Ahmed Mohsin",
       images,
     },
     twitter: {
@@ -41,43 +42,11 @@ export default function WritingPost({ params }: { params: { slug: string } }) {
   const post = getPost(params.slug);
   if (!post) notFound();
 
+  const Body = customBodies[post.slug];
+
   return (
-    <article className="max-w-2xl mx-auto px-6 pt-28 pb-28">
-      <a
-        href="/writing"
-        className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#4b5563] hover:text-[#8C1515] transition-colors"
-      >
-        ← Writing
-      </a>
-
-      <div className="mt-8 mb-10 border-b border-[#d4d4d8]/20 pb-8">
-        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#9a9a9a] mb-4 flex items-center gap-3">
-          <span className="text-[#8C1515]">{post.kind === "paper" ? "Paper" : "Post"}</span>
-          <span className="text-[#d4d4d8]/40">·</span>
-          <span>{post.date}</span>
-          {post.readingTime && (
-            <>
-              <span className="text-[#d4d4d8]/40">·</span>
-              <span>{post.readingTime}</span>
-            </>
-          )}
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#8C1515] leading-[1.1]">
-          {post.title}
-        </h1>
-        {post.description && (
-          <p className="text-sm text-[#4b5563] italic leading-relaxed mt-4">
-            {post.description}
-          </p>
-        )}
-      </div>
-
-      {(() => {
-        const Body = customBodies[post.slug];
-        if (Body) return <Body />;
-        if (post.content) return <Prose content={post.content} />;
-        return null;
-      })()}
-    </article>
+    <PostFrame post={post}>
+      {Body ? <Body /> : post.content ? <Prose content={post.content} /> : null}
+    </PostFrame>
   );
 }

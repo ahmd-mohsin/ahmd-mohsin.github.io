@@ -1,8 +1,11 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { motion } from "framer-motion";
+import { useState } from "react";
 
 const newsItems = [
+  { date: "2026", content: "Two papers accepted at CoLM 2026: MicroVerse (identity drift in long-horizon multi-agent simulations) and PersonaEval (persona-based user simulation for evaluating interactive applications)." },
+  { date: "2026", content: "Awarded the MATS Research Fellowship for Winter 2027." },
+  { date: "2026", content: "CU-DPO (Continuous-Utility Direct Preference Optimization) accepted at EMNLP 2026." },
+  { date: "2026", content: "Recognized as a Silver Reviewer at ICML 2026." },
   { date: "2026", content: "Knight-Hennessy Fellowship finalist." },
   { date: "2026", content: "Served as an Area Chair for ICASSP and NeurIPS 2025." },
   { date: "2026", content: "Selected as a Qualcomm Fellowship finalist." },
@@ -24,31 +27,31 @@ const newsItems = [
   { date: "2021 – 2023", content: "Awarded the NUST scholarship for maintaining a 4.0 GPA." },
 ];
 
+/** Items shown before the reader clicks "Show older news". */
+const INITIAL_COUNT = 6;
+
 export function NewsSection() {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? newsItems : newsItems.slice(0, INITIAL_COUNT);
+
   return (
     <Section id="news" title="News">
-      <GlassPanel className="p-6 md:p-8">
-        <div>
-          {newsItems.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.015, duration: 0.4 }}
-              className="border-t border-[#d4d4d8]/20 py-4 grid grid-cols-[7rem_1fr] gap-6 items-start"
-              data-testid={`card-news-${i}`}
-            >
-              <span className="font-mono text-[10px] text-[#4b5563] pt-0.5 tracking-wide">
-                {item.date}
-              </span>
-              <p className="text-sm leading-relaxed text-[#262626]">
-                {item.content}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </GlassPanel>
+      <ul className="space-y-2">
+        {visible.map((item, i) => (
+          <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-x-4" data-testid={`card-news-${i}`}>
+            <span className="meta text-[0.95rem] pt-[1px]">{item.date}</span>
+            <p>{item.content}</p>
+          </li>
+        ))}
+      </ul>
+
+      {newsItems.length > INITIAL_COUNT && (
+        <p className="mt-5 text-[0.95rem]">
+          <button onClick={() => setExpanded(!expanded)} className="link italic">
+            {expanded ? "Show less" : `Show older news (${newsItems.length - INITIAL_COUNT} more)`}
+          </button>
+        </p>
+      )}
     </Section>
   );
 }

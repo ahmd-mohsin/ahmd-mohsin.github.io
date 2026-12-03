@@ -1,69 +1,68 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { motion } from "framer-motion";
+import { Sprite, sprites } from "@/components/Sprite";
 
-const experiences = [
+type Experience = {
+  org: string;
+  /** Small mark shown beside the organisation name. `wide` for wordmark-shaped logos. */
+  logo?: { src: string; alt: string; href: string; wide?: boolean };
+  dateRange: string;
+  advisor?: string;
+  projects: { name: string; bullets: string[] }[];
+};
+
+const experiences: Experience[] = [
+  {
+    org: "MATS Research Fellow",
+    logo: { src: "/logos/mats.svg", alt: "MATS", href: "https://www.matsprogram.org/" },
+    dateRange: "2026 – Present",
+    advisor: "Daniel Kang",
+    projects: [
+      {
+        name: "Backdoor auditing in coding agents",
+        bullets: [
+          "A backdoored model behaves normally until it sees a hidden trigger, then does something harmful. I am building a benchmark to test how well auditing tools catch these backdoors in AI agents.",
+          "The benchmark covers many kinds of attacks and models, and includes clean models so we can see how often an auditor raises a false alarm. It scores tools both before deployment (is this model backdoored?) and at runtime (is this backdoor firing right now?).",
+        ],
+      },
+    ],
+  },
   {
     org: "Amazon AGI",
+    logo: { src: "/logos/amazon.svg", alt: "Amazon", href: "https://www.amazon.science/" },
     dateRange: "Jun 2026 – Sep 2026",
     advisor: "Myeongsoo Kim",
     projects: [
       {
-        name: "Teaching Agents to Code Reliably",
+        name: "Teaching agents to code reliably",
         bullets: [
-          "Ran a controlled study of six test-time strategies on a fixed Qwen3-Coder-30B agent over SWE-bench Verified, isolating diversity of exploration and diversity of edits as the skills that convert compute into solved bugs, and showing that self-authored verification sits near chance.",
-          "Distilled diverse, reactive search into the policy via weighted supervised fine-tuning (pass@1 31.8 → 35.1, pass@8 46.8 → 51.2), then trained a discriminative self-verifier with GRPO using a mutation-gauntlet reward with step-level, threshold-free credit.",
+          "Studied what makes a coding agent better at fixing real software bugs when you give it more time to think. The answer: trying many different approaches and many different edits, not asking the model to check its own work.",
+          "Trained the model to search this way on its own, which raised its success rate, and then trained a separate checker that learns to tell good fixes from bad ones.",
         ],
       },
     ],
   },
   {
     org: "Stanford Artificial Intelligence Laboratory (SAIL)",
+    logo: { src: "/logos/sail.png", alt: "Stanford AI Lab", href: "https://ai.stanford.edu/", wide: true },
     dateRange: "Sep 2025 – Present",
     advisor: "Prof. Emily Fox",
     projects: [
       {
-        name: "Internet of Evolving Agents",
+        name: "Internet of evolving agents",
         bullets: [
-          "Co-developed a modular multi-agent ecosystem where autonomous agents evolve their capabilities, reputation, and social connections over time through Bayesian reputation updates, dynamic team formation, and social graph evolution. The framework enables emergent specialization and self-organizing collaboration for complex task execution (NeurIPS 2026, in progress).",
+          "A system where many AI agents work together, build reputations, form teams, and get better at their jobs over time, without anyone assigning roles by hand.",
         ],
       },
       {
-        name: "Test-Time Compute and Reasoning in Large Language Models",
+        name: "Thinking longer, but only when it helps",
         bullets: [
-          "Submitted work on adaptive test-time compute allocation for LLM reasoning, focusing on dynamic control of inference depth, tool invocation, and verification under strict compute budgets, and analyzing principled trade-offs among accuracy, latency, and reliability.",
+          "Methods that let a language model decide how much to think, when to use tools, and when to double-check an answer, so it spends compute only where it matters.",
         ],
       },
       {
-        name: "Bayesian Preference Alignment for Mathematical Reasoning",
+        name: "Learning from preferences for math reasoning",
         bullets: [
-          "Developed active learning frameworks for Bayesian General Preference Models and CU-DPO to align small language models for mathematical reasoning, enabling sample-efficient preference learning with calibrated uncertainty (ICML 2026, CoLM 2026).",
-        ],
-      },
-    ],
-  },
-  {
-    org: "Intel Corporation",
-    dateRange: "Sep 2024 – Dec 2024",
-    advisor: "Dr. John M. Cioffi",
-    projects: [
-      {
-        name: "Neural Gaussian Radio Fields for Environment Perception",
-        bullets: [
-          "Developed a 3D computer vision-based channel estimation framework for next-generation wireless networks, implementing a CUDA-based differentiable real-time pipeline achieving 1 ms inference latency (KDD 2026 submission).",
-        ],
-      },
-    ],
-  },
-  {
-    org: "Samsung Semiconductors",
-    dateRange: "Jun 2024 – Sep 2025",
-    advisor: "Dr. John M. Cioffi",
-    projects: [
-      {
-        name: "Graph Neural Networks for Accelerating Low-Rank SDP Solvers",
-        bullets: [
-          "Developed a constraint-graph representation of SDPs with a Graph Attention Network encoder to predict rank trajectories, integrating learned rank schedules into low-rank solvers to eliminate manual heuristics and achieve up to 3× speedups on large-scale benchmarks (JMLR 2026).",
+          "Ways to teach small language models to reason about math from a few human preference judgments, while keeping track of how confident the model should be (ICML 2026, CoLM 2026).",
         ],
       },
     ],
@@ -73,51 +72,54 @@ const experiences = [
 export function ExperienceSection() {
   return (
     <Section id="experience" title="Experience">
-      <GlassPanel className="p-8 md:p-10">
-        <div>
-          {experiences.map((exp, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.5 }}
-              className="border-t border-[#d4d4d8]/20 py-8 grid md:grid-cols-[200px_1fr] gap-6 md:gap-12"
-              data-testid={`row-experience-${i}`}
-            >
-              <div className="shrink-0">
-                <p className="text-sm font-semibold text-[#8C1515] leading-snug mb-2">
-                  {exp.org}
-                </p>
-                <p className="font-mono text-[10px] text-[#9a9a9a] leading-relaxed">
-                  {exp.dateRange}
-                </p>
-                <p className="font-mono text-[10px] text-[#9a9a9a] mt-1">
-                  {exp.advisor}
-                </p>
-              </div>
+      {/* Small coding figure beside the first entry; the text wraps around it. */}
+      <Sprite
+        sheet={sprites.typingCoding}
+        width={150}
+        label="Pixel-art animation of me typing with code on screen"
+        className="float-right ml-5 mb-2 -mt-12"
+      />
+      <div className="space-y-8">
+        {experiences.map((exp, i) => (
+          <div key={i} data-testid={`row-experience-${i}`}>
+            <h3 className="flex items-center gap-2.5 text-[1.1rem] font-semibold leading-snug">
+              {exp.logo && (
+                <a
+                  href={exp.logo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex"
+                  aria-label={exp.logo.alt}
+                >
+                  <img
+                    src={exp.logo.src}
+                    alt={exp.logo.alt}
+                    className={exp.logo.wide ? "h-7 w-auto" : "h-5 w-5 object-contain"}
+                  />
+                </a>
+              )}
+              <span>{exp.org}</span>
+            </h3>
+            <p className="meta text-[0.95rem] mb-3">
+              {exp.dateRange}
+              {exp.advisor && <> · with {exp.advisor}</>}
+            </p>
 
-              <div className="space-y-5">
-                {exp.projects.map((project, j) => (
-                  <div key={j}>
-                    <p className="text-sm text-[#8C1515] font-medium mb-2">
-                      {project.name}
-                    </p>
-                    <ul className="space-y-2">
-                      {project.bullets.map((bullet, k) => (
-                        <li key={k} className="flex gap-3 text-sm leading-relaxed text-[#262626]">
-                          <span className="text-[#9a9a9a] shrink-0 mt-0.5">—</span>
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </GlassPanel>
+            <div className="space-y-4">
+              {exp.projects.map((project, j) => (
+                <div key={j}>
+                  <p className="font-medium mb-1">{project.name}</p>
+                  <ul className="space-y-1.5 pl-5 list-disc marker:text-[#8a8378]">
+                    {project.bullets.map((bullet, k) => (
+                      <li key={k}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </Section>
   );
 }

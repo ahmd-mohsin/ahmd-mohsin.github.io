@@ -1,14 +1,4 @@
-import { PaperHeader } from "@/components/papers/PaperHeader";
-
-/**
- * Light, black-and-white reading chrome for /papers routes. White background,
- * near-black text, Stanford-red accents. Overrides the site's dark theme.
- */
+/** Shared chrome for /papers routes: the same ivory page as the rest of the site. */
 export default function PapersLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="min-h-screen bg-white text-neutral-900">
-      <PaperHeader />
-      {children}
-    </div>
-  );
+  return <div className="min-h-screen">{children}</div>;
 }

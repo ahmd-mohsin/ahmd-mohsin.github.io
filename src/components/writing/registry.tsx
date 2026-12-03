@@ -1,7 +1,6 @@
 import { ComponentType } from "react";
 import CoveragePreservation from "@/components/writing/posts/CoveragePreservation";
 import AgentsThatWhisper from "@/components/writing/posts/AgentsThatWhisper";
-import KernelAscent from "@/components/writing/posts/KernelAscent";
 import CuDpo from "@/components/papers/posts/CuDpo";
 import Plvr from "@/components/papers/posts/Plvr";
 
@@ -13,7 +12,6 @@ import Plvr from "@/components/papers/posts/Plvr";
 export const customBodies: Record<string, ComponentType> = {
   "coverage-preservation-rlvr": CoveragePreservation,
   "agents-that-whisper": AgentsThatWhisper,
-  "kernelascent-rsi": KernelAscent,
   "cu-dpo": CuDpo,
   plvr: Plvr,
 };

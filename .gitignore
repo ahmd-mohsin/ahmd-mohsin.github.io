@@ -17,3 +17,8 @@ cu-dpo-announcement.md
 
 # local paper source (figure atlas, tex)
 paper/
+
+# Raw health exports (personal; only the derived daily summaries in src/data/health are committed)
+HealthAutoExport-*.json
+export.zip
+apple_health_export/

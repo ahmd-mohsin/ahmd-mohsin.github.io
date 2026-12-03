@@ -1,35 +1,15 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { Mail, MapPin } from "lucide-react";
 
 export function ContactSection() {
   return (
-    <Section id="contact" title="Get in Touch">
-      <GlassPanel className="p-8 md:p-10">
-        <div className="max-w-lg">
-          <p className="text-sm text-[#4b5563] leading-relaxed mb-10 italic">
-            I am always open to discussing new research collaborations and
-            opportunities.
-          </p>
-
-          <div className="space-y-6">
-            <a
-              href="mailto:muahmed@stanford.edu"
-              className="flex items-center gap-5 group"
-              data-testid="link-email"
-            >
-              <Mail className="w-5 h-5 text-[#262626] group-hover:text-[#8C1515] transition-colors shrink-0" strokeWidth={2.5} />
-              <span className="font-mono text-sm text-[#262626] group-hover:text-[#8C1515] transition-colors">
-                muahmed@stanford.edu
-              </span>
-            </a>
-            <div className="flex items-center gap-5">
-              <MapPin className="w-5 h-5 text-[#4b5563] shrink-0" strokeWidth={2.5} />
-              <span className="font-mono text-sm text-[#4b5563]">Stanford, CA, USA</span>
-            </div>
-          </div>
-        </div>
-      </GlassPanel>
+    <Section id="contact" title="Contact">
+      <p>
+        I am always open to discussing new research collaborations and opportunities. Write to me at{" "}
+        <a href="mailto:muahmed@stanford.edu" className="link" data-testid="link-email">
+          muahmed@stanford.edu
+        </a>
+        . I am based at Stanford, California.
+      </p>
     </Section>
   );
 }

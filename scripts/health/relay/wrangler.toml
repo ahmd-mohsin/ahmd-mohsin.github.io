@@ -1,0 +1,8 @@
+# Cloudflare Worker relaying Health Auto Export → GitHub repository_dispatch.
+# Deploy from the repo root:  npx wrangler deploy -c scripts/health/relay/wrangler.toml
+# Secrets (set once):         npx wrangler secret put RELAY_SECRET  -c scripts/health/relay/wrangler.toml
+#                             npx wrangler secret put GITHUB_TOKEN  -c scripts/health/relay/wrangler.toml
+name = "health-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true

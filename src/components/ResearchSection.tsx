@@ -1,6 +1,4 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 type PaperLink = { label: string; url: string };
@@ -203,59 +201,42 @@ const papers: Paper[] = [
   },
 ];
 
-const INITIAL_COUNT = 6;
+const INITIAL_COUNT = 8;
 
 function PaperRow({ paper, index }: { paper: Paper; index: number }) {
-  const num = String(index + 1).padStart(2, "0");
+  const primary = paper.links?.find((l) => l.label === "paper") ?? paper.links?.[0];
+  const venue = [paper.venue, paper.year].filter(Boolean).join(" ");
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: (index % INITIAL_COUNT) * 0.04, duration: 0.5 }}
-      className="border-t border-[#d4d4d8]/20 py-6 grid grid-cols-[2rem_1fr] md:grid-cols-[2rem_110px_1fr] gap-x-5 gap-y-1 group"
-      data-testid={`card-paper-${index}`}
-    >
-      <span className="font-mono text-[10px] text-[#9a9a9a] pt-0.5 self-start">
-        {num}
-      </span>
-
-      <span className="hidden md:block font-mono text-[10px] text-[#4b5563] pt-0.5 self-start leading-relaxed">
-        {paper.venue}{paper.year && ` '${paper.year.slice(2)}`}
-        {paper.status && (
-          <span className="block text-[#9a9a9a] mt-0.5">· {paper.status}</span>
+    <li data-testid={`card-paper-${index}`}>
+      <p className="font-medium leading-snug">
+        {primary ? (
+          <a href={primary.url} target="_blank" rel="noopener noreferrer" className="link">
+            {paper.title}
+          </a>
+        ) : (
+          paper.title
         )}
-      </span>
-
-      <div className="col-start-2 md:col-start-3">
-        <span className="md:hidden font-mono text-[10px] text-[#4b5563] block mb-1.5">
-          {paper.venue}{paper.year && ` ${paper.year}`}{paper.status && ` · ${paper.status}`}
-        </span>
-        <h3 className="text-sm font-semibold text-[#8C1515] leading-snug group-hover:text-[#6f1010] transition-colors mb-2">
-          {paper.title}
-        </h3>
-        <p className="text-xs text-[#4b5563] leading-relaxed mb-3">
-          {paper.authors}
-        </p>
-        {paper.links && paper.links.length > 0 && (
-          <div className="flex flex-wrap gap-4">
-            {paper.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[10px] text-[#4b5563] hover:text-[#8C1515] underline underline-offset-4 decoration-[#d4d4d8]/40 hover:decoration-[#8C1515] transition-colors"
-                data-testid={`link-paper-${index}-${link.label}`}
-              >
-                {link.label} ↗
-              </a>
-            ))}
-          </div>
+      </p>
+      <p className="text-[0.95rem] leading-snug">{paper.authors}</p>
+      <p className="meta text-[0.95rem]">
+        {venue}
+        {paper.status && <> · {paper.status}</>}
+        {paper.links && paper.links.length > 1 && (
+          <>
+            {" "}
+            ·{" "}
+            {paper.links
+              .filter((l) => l !== primary)
+              .map((l) => (
+                <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="link not-italic">
+                  {l.label}
+                </a>
+              ))}
+          </>
         )}
-      </div>
-    </motion.div>
+      </p>
+    </li>
   );
 }
 
@@ -264,30 +245,20 @@ export function ResearchSection() {
   const visiblePapers = expanded ? papers : papers.slice(0, INITIAL_COUNT);
 
   return (
-    <Section id="research" title="Selected Publications">
-      <GlassPanel className="p-6 md:p-8">
-        <div>
-          {visiblePapers.map((paper, i) => (
-            <PaperRow key={i} paper={paper} index={i} />
-          ))}
-        </div>
+    <Section id="research" title="Publications">
+      <ul className="space-y-4">
+        {visiblePapers.map((paper, i) => (
+          <PaperRow key={i} paper={paper} index={i} />
+        ))}
+      </ul>
 
-        {papers.length > INITIAL_COUNT && (
-          <div className="border-t border-[#d4d4d8]/20 pt-6 flex items-center justify-between">
-            <button
-              onClick={() => setExpanded(!expanded)}
-              className="font-mono text-[10px] text-[#4b5563] hover:text-[#8C1515] transition-colors uppercase tracking-widest"
-            >
-              {expanded ? "↑ Show Less" : `Show All ${papers.length} Publications`}
-            </button>
-            {!expanded && (
-              <span className="font-mono text-[10px] text-[#9a9a9a]">
-                {papers.length - INITIAL_COUNT} more
-              </span>
-            )}
-          </div>
-        )}
-      </GlassPanel>
+      {papers.length > INITIAL_COUNT && (
+        <p className="mt-6 text-[0.95rem]">
+          <button onClick={() => setExpanded(!expanded)} className="link italic">
+            {expanded ? "Show fewer" : `Show all ${papers.length} publications`}
+          </button>
+        </p>
+      )}
     </Section>
   );
 }

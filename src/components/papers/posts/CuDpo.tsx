@@ -5,20 +5,20 @@ import { Fig, LineFig, BarFig, R } from "@/components/papers/charts";
 
 /* Light typography helpers, Stanford-red headings on white. */
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="text-2xl font-bold text-[#8C1515] mt-14 mb-4 tracking-[-0.01em]">{children}</h2>;
+  return <h2 className="text-[1.5rem] font-semibold text-[#333333] mt-12 mb-3 leading-[1.25]">{children}</h2>;
 }
 function P({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] leading-[1.75] text-neutral-800 mb-5">{children}</p>;
+  return <p className="leading-[1.6] text-[#333333] mb-5">{children}</p>;
 }
 function S({ children }: { children: ReactNode }) {
-  return <strong className="text-neutral-900 font-semibold">{children}</strong>;
+  return <strong className="text-[#333333] font-semibold">{children}</strong>;
 }
 function M({ children }: { children: ReactNode }) {
-  return <span className="font-mono text-[13px] text-[#8C1515]">{children}</span>;
+  return <span className="font-mono text-[0.8em] text-[#555555]">{children}</span>;
 }
 function Eq({ children }: { children: ReactNode }) {
   return (
-    <div className="my-7 border-l-2 border-[#8C1515] pl-5 py-1 font-mono text-[14px] text-neutral-800 leading-relaxed">
+    <div className="my-7 border-l-2 border-[#D4CBBB] pl-5 py-1 font-mono text-[0.8rem] text-[#555555] leading-relaxed">
       {children}
     </div>
   );
@@ -72,10 +72,10 @@ const alignment = [
 function Table({ head, rows, caption }: { head: string[]; rows: string[][]; caption: ReactNode }) {
   return (
     <figure className="my-9">
-      <div className="overflow-x-auto border border-black/10">
+      <div className="overflow-x-auto border border-[#D4CBBB]">
         <table className="w-full text-[13px] border-collapse">
           <thead>
-            <tr className="bg-[#8C1515] text-white">
+            <tr className="bg-[#D4CBBB] text-[#333333]">
               {head.map((h, i) => (
                 <th key={i} className={`px-3 py-2 font-semibold ${i === 0 ? "text-left" : "text-right"}`}>{h}</th>
               ))}
@@ -83,16 +83,16 @@ function Table({ head, rows, caption }: { head: string[]; rows: string[][]; capt
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={i} className={i % 2 ? "bg-neutral-50" : "bg-white"}>
+              <tr key={i} className={i % 2 ? "bg-[#EFE6D5]" : "bg-[#F7F1E6]"}>
                 {r.map((c, j) => (
-                  <td key={j} className={`px-3 py-2 text-neutral-800 ${j === 0 ? "text-left font-medium" : "text-right font-mono"}`}>{c}</td>
+                  <td key={j} className={`px-3 py-2 text-[#333333] ${j === 0 ? "text-left font-medium" : "text-right font-mono"}`}>{c}</td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <figcaption className="mt-3 text-xs text-neutral-500 leading-relaxed">{caption}</figcaption>
+      <figcaption className="mt-3 text-[0.9rem] text-[#666666] leading-snug">{caption}</figcaption>
     </figure>
   );
 }
@@ -101,10 +101,10 @@ export default function CuDpo() {
   return (
     <div>
       <figure className="mb-12">
-        <div className="border border-black/10 bg-white p-4 md:p-6">
+        <div className="border border-[#D4CBBB] bg-[#F7F1E6] p-4 md:p-6">
           <img src="/papers/cu-dpo-overview.png" alt="CU-DPO overview poster" className="w-full" />
         </div>
-        <figcaption className="mt-3 text-xs text-neutral-500 leading-relaxed">
+        <figcaption className="mt-3 text-[0.9rem] text-[#666666] leading-snug">
           Figure 1. CU-DPO overview. Strategy-conditioned sampling produces K candidate chains. An LLM judge
           scores each chain with a continuous utility. Progressive refinement lifts low-utility chains into
           the high-signal band. Two pair sets drive training, strategy selection in Phase 1 and execution

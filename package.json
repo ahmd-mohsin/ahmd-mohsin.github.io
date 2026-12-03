@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check": "tsc"
+    "check": "tsc",
+    "health:publish": "bash scripts/health/publish.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

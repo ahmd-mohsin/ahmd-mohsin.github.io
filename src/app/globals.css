@@ -1,47 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* EB Garamond runs small, so the root size is scaled up 12.5% (16px → 18px).
+   Every rem-based size on the site follows from this one value. */
+html {
+  font-size: 112.5%;
+  scroll-behavior: smooth;
+}
+
 :root {
-  --font-sans: 'Lora', Georgia, serif;
-  --font-display: 'Lora', Georgia, serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* White + Stanford cardinal red. Section components read these hex values
-     directly (see the palette contract):
-       page bg    #ffffff   surface #f4f4f5
-       heading    #8C1515 (Stanford red)   body #262626   muted #4b5563   faint #9a9a9a
-       accent     #8C1515   accent-hi #6f1010   border #d4d4d8
-       panel      rgba(255,255,255,.72) + blur */
-  --background: 0 0% 100%;          /* white */
-  --foreground: 0 0% 12%;           /* near-black text */
+  /* Palette. Components read these hex values directly:
+       page bg   #EFE6D5  (warm ivory)     surface #F7F1E6
+       text      #333333                   muted   #666666   faint #8a8378
+       link      #0056b3                   rule    #D4CBBB */
+  --c-bg: #EFE6D5;
+  --c-surface: #F7F1E6;
+  --c-text: #333333;
+  --c-muted: #666666;
+  --c-faint: #8a8378;
+  --c-link: #0056b3;
+  --c-rule: #D4CBBB;
 
-  --card: 0 0% 98%;
-  --card-foreground: 0 0% 12%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 12%;
-
-  --primary: 0 73% 31%;             /* #8C1515 Stanford red */
+  /* shadcn tokens, mapped onto the same palette. */
+  --background: 39 45% 89%;
+  --foreground: 0 0% 20%;
+  --card: 39 50% 94%;
+  --card-foreground: 0 0% 20%;
+  --popover: 39 50% 94%;
+  --popover-foreground: 0 0% 20%;
+  --primary: 211 100% 35%;
   --primary-foreground: 0 0% 100%;
-
-  --secondary: 0 0% 96%;
-  --secondary-foreground: 0 0% 12%;
-
-  --muted: 0 0% 96%;
-  --muted-foreground: 220 9% 34%;   /* slate gray */
-
-  --accent: 0 73% 31%;
-  --accent-foreground: 0 0% 100%;
-
-  --destructive: 0 73% 41%;
+  --secondary: 36 24% 78%;
+  --secondary-foreground: 0 0% 20%;
+  --muted: 36 24% 78%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 36 24% 78%;
+  --accent-foreground: 0 0% 20%;
+  --destructive: 0 60% 45%;
   --destructive-foreground: 0 0% 100%;
-
-  --border: 0 0% 85%;
-  --input: 0 0% 85%;
-  --ring: 0 73% 31%;
+  --border: 36 24% 78%;
+  --input: 36 24% 78%;
+  --ring: 211 100% 35%;
   --radius: 0px;
 }
 
@@ -50,38 +57,96 @@
     @apply border-border;
   }
   html {
-    background-color: #ffffff;
+    background-color: #EFE6D5;
   }
   body {
-    /* Transparent so the fixed Pac-Man RL scene shows through every section. */
-    background-color: transparent;
-    color: #262626;
+    background-color: #EFE6D5;
+    color: #333333;
+    line-height: 1.6;
     @apply font-sans antialiased;
-    font-feature-settings: "ss01", "ss02";
+    font-feature-settings: "liga", "kern", "onum";
+    text-rendering: optimizeLegibility;
   }
-
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans;
+    color: #333333;
+  }
+  ::selection {
+    background: #D4CBBB;
+    color: #333333;
   }
 }
 
-@layer utilities {
-  /* Light glass nav bar. */
-  .glass {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+@layer components {
+  /* The single reading column used by every page. */
+  .column {
+    width: 100%;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
-  /* Light floating content panel over the scene. */
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.74);
-    backdrop-filter: blur(16px) saturate(1.05);
-    -webkit-backdrop-filter: blur(16px) saturate(1.05);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow:
-      0 20px 50px -28px rgba(140, 21, 21, 0.25),
-      0 1px 0 0 rgba(255, 255, 255, 0.8) inset;
+  /* Thin warm rule between sections. */
+  .rule {
+    border: 0;
+    height: 1px;
+    background-color: #D4CBBB;
+    margin: 2.5rem 0;
+  }
+
+  /* Plain text links: blue, underlined on hover. */
+  .link {
+    color: #0056b3;
+    text-decoration: none;
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Quiet links: inherit the text colour, blue on hover. */
+  .link-quiet {
+    color: #666666;
+    text-decoration: none;
+  }
+  .link-quiet:hover {
+    color: #0056b3;
+  }
+
+  /* Italic grey meta text (dates, places, roles). */
+  .meta {
+    font-style: italic;
+    color: #666666;
+  }
+
+  /* Small system-sans labels used by the Body dashboard. */
+  .ui-sans {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Grid sprite-sheet player (see components/Sprite.tsx). The x position
+     steps across the columns of one row; the y position steps down one row
+     each time x wraps. Variables are set inline by the component. */
+  .sprite {
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    animation:
+      sprite-x var(--sprite-row-s) steps(var(--sprite-cols)) infinite,
+      sprite-y var(--sprite-total-s) steps(var(--sprite-rows)) infinite;
+  }
+  @keyframes sprite-x {
+    to { background-position-x: calc(-1 * var(--sprite-cols) * var(--sprite-w)); }
+  }
+  @keyframes sprite-y {
+    to { background-position-y: calc(-1 * var(--sprite-rows) * var(--sprite-h)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sprite { animation: none; }
   }
 }

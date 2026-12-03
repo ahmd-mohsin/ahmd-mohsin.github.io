@@ -1,80 +1,73 @@
 import type { Metadata } from "next";
-import { blogPosts, paperPosts } from "@/lib/writing";
+import { blogPosts, paperPosts, type Post } from "@/lib/writing";
+import { Sprite, sprites } from "@/components/Sprite";
 
 export const metadata: Metadata = {
-  title: "Writing — Ahmad Mohsin",
-  description: "Research paper writeups and essays by Muhammad Ahmed Mohsin.",
+  title: "Writing — Muhammad Ahmed Mohsin",
+  description: "Research paper write-ups and essays by Muhammad Ahmed Mohsin.",
 };
+
+function PostItem({ post }: { post: Post }) {
+  const href = post.kind === "paper" ? `/papers/${post.slug}` : `/writing/${post.slug}`;
+  return (
+    <li className="mb-8">
+      <h2 className="text-[1.5rem] font-semibold leading-[1.25] mb-1">
+        <a href={href} className="link">
+          {post.title}
+        </a>
+      </h2>
+      <span className="meta text-[0.95rem] block">
+        {post.date}
+        {post.readingTime && <> · {post.readingTime}</>}
+        {post.kind === "paper" && post.venue && <> · {post.venue}</>}
+      </span>
+      <p className="mt-2">{post.description}</p>
+    </li>
+  );
+}
 
 export default function WritingIndex() {
   return (
-    <main className="max-w-2xl mx-auto px-6 pt-28 pb-28">
-      <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#8C1515] mb-5">
-        Writing
-      </p>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.02em] text-[#8C1515] mb-5">
-        Notes &amp; Essays
-      </h1>
-      <p className="text-sm leading-relaxed text-[#4b5563] italic mb-16 max-w-xl">
-        Research paper writeups and the occasional longer essay on preference
-        optimization, test-time scaling, and agentic systems.
+    <main className="column pt-10 pb-20">
+      <nav className="text-center mb-10">
+        <a
+          href="/"
+          className="italic text-[1.15rem] text-[#333333] underline decoration-1 underline-offset-[0.2em] hover:text-[#0056b3]"
+        >
+          Muhammad Ahmed Mohsin
+        </a>
+      </nav>
+
+      {/* Pixel-art wizard, writing. */}
+      <Sprite
+        sheet={sprites.wizardWriting}
+        width={224}
+        label="Pixel-art animation of a wizard writing a spell"
+        className="mx-auto mb-4"
+      />
+
+      <h1 className="text-center text-[2rem] sm:text-[2.5rem] font-normal leading-[1.2] mb-2">Writing</h1>
+      <p className="text-center italic opacity-75 mb-12">
+        Essays and paper write-ups on preference optimization, test-time scaling, and agents.
       </p>
 
-      {paperPosts.length > 0 && (
-        <section className="mb-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#9a9a9a] mb-6">
-            Research Papers
-          </p>
+      {blogPosts.length > 0 && (
+        <section className="mb-12">
           <ul>
-            {paperPosts.map((p) => (
-              <li key={p.slug}>
-                <a href={`/papers/${p.slug}`} className="group block border-t border-[#d4d4d8]/20 py-6">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="text-lg font-semibold text-[#8C1515] group-hover:text-[#6f1010] transition-colors leading-snug">
-                      {p.title}
-                    </h2>
-                    <span className="font-mono text-[10px] text-[#9a9a9a] shrink-0 whitespace-nowrap">
-                      {p.date}
-                    </span>
-                  </div>
-                  {p.venue && (
-                    <span className="font-mono text-[10px] text-[#8C1515] mt-1.5 inline-block">
-                      {p.venue}
-                    </span>
-                  )}
-                  <p className="text-sm text-[#4b5563] leading-relaxed mt-2">{p.description}</p>
-                </a>
-              </li>
+            {blogPosts.map((p) => (
+              <PostItem key={p.slug} post={p} />
             ))}
           </ul>
         </section>
       )}
 
-      {blogPosts.length > 0 && (
+      {paperPosts.length > 0 && (
         <section>
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#9a9a9a] mb-6">
-            Writing
-          </p>
+          <hr className="rule" />
+          <p className="meta text-center mb-8">Paper write-ups</p>
           <ul>
-            {blogPosts.map((p) => (
-              <li key={p.slug}>
-                <a href={`/writing/${p.slug}`} className="group block border-t border-[#d4d4d8]/20 py-6">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h2 className="text-lg font-semibold text-[#8C1515] group-hover:text-[#6f1010] transition-colors leading-snug">
-                      {p.title}
-                    </h2>
-                    <span className="font-mono text-[10px] text-[#9a9a9a] shrink-0 whitespace-nowrap">
-                      {p.date}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#4b5563] leading-relaxed mt-2">{p.description}</p>
-                  {p.readingTime && (
-                    <span className="font-mono text-[10px] text-[#9a9a9a] mt-2 inline-block">
-                      {p.readingTime}
-                    </span>
-                  )}
-                </a>
-              </li>
+            {paperPosts.map((p) => (
+              <PostItem key={p.slug} post={p} />
             ))}
           </ul>
         </section>

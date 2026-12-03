@@ -1,6 +1,4 @@
 import { Section } from "@/components/Section";
-import { GlassPanel } from "@/components/GlassPanel";
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 const travels = [
@@ -13,77 +11,35 @@ const travels = [
 
 export function ConferenceTravelsSection() {
   const [current, setCurrent] = useState(0);
-
   const prev = () => setCurrent((c) => (c === 0 ? travels.length - 1 : c - 1));
   const next = () => setCurrent((c) => (c === travels.length - 1 ? 0 : c + 1));
+  const t = travels[current];
 
   return (
     <Section id="travels" title="Conference Travels">
-      <GlassPanel className="p-6 md:p-8">
-      <div className="grid md:grid-cols-[1fr_260px] gap-8 items-start">
-        {/* Main image */}
-        <div className="relative overflow-hidden bg-[#f7f7f7] aspect-[4/3] border border-[#d4d4d8]/20">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="absolute inset-0"
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-20 scale-110"
-                style={{ backgroundImage: `url(${travels[current].image})` }}
-              />
-              <img src={travels[current].image} alt={travels[current].event} className="relative w-full h-full object-contain z-10" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff]/50 via-transparent to-transparent z-20" />
-            </motion.div>
-          </AnimatePresence>
+      <figure>
+        <div className="aspect-[4/3] bg-[#F7F1E6] border border-[#D4CBBB]">
+          <img src={t.image} alt={t.event} className="w-full h-full object-contain" />
         </div>
+        <figcaption className="mt-3 text-center text-[0.95rem]">
+          <span className="font-medium">{t.event}</span>
+          <span className="meta">, {t.location}</span>
+          <br />
+          <span className="meta">{t.caption}</span>
+        </figcaption>
+      </figure>
 
-        {/* Sidebar */}
-        <div className="flex flex-col gap-6">
-          <AnimatePresence mode="wait">
-            <motion.div key={current} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-              <p className="text-sm font-semibold text-[#8C1515] mb-1">{travels[current].event}</p>
-              <p className="font-mono text-[11px] text-[#4b5563] mb-3">{travels[current].location}</p>
-              <p className="text-xs text-[#262626] leading-relaxed italic">{travels[current].caption}</p>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Thumbnails */}
-          <div className="grid grid-cols-4 md:grid-cols-2 gap-2">
-            {travels.map((t, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`relative overflow-hidden aspect-square border transition-all duration-200 ${
-                  i === current ? "border-[#8C1515] opacity-100" : "border-[#d4d4d8]/20 opacity-40 hover:opacity-70"
-                }`}
-                aria-label={`View ${t.event}`}
-              >
-                <img src={t.image} alt={t.event} className="w-full h-full object-cover" />
-              </button>
-            ))}
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center gap-3">
-            <button onClick={prev} className="font-mono text-[10px] text-[#4b5563] hover:text-[#8C1515] transition-colors tracking-widest uppercase" aria-label="Previous">
-              ← Prev
-            </button>
-            <span className="text-[#9a9a9a]">·</span>
-            <button onClick={next} className="font-mono text-[10px] text-[#4b5563] hover:text-[#8C1515] transition-colors tracking-widest uppercase" aria-label="Next">
-              Next →
-            </button>
-            <span className="ml-auto font-mono text-[10px] text-[#9a9a9a]">
-              {current + 1} / {travels.length}
-            </span>
-          </div>
-        </div>
-      </div>
-      </GlassPanel>
+      <p className="mt-3 text-center text-[0.95rem]">
+        <button onClick={prev} className="link" aria-label="Previous">
+          ← previous
+        </button>
+        <span className="meta mx-3">
+          {current + 1} of {travels.length}
+        </span>
+        <button onClick={next} className="link" aria-label="Next">
+          next →
+        </button>
+      </p>
     </Section>
   );
 }

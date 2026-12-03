@@ -1,0 +1,66 @@
+name: Update health data
+
+# Keeps src/data/health/*.json current, then redeploys the site.
+#   - Nightly: pull runs from Strava (needs the STRAVA_* secrets).
+#   - On repository_dispatch "health-export": merge a Health Auto Export
+#     payload relayed by scripts/health/relay/worker.js.
+on:
+  schedule:
+    - cron: "17 9 * * *" # 09:17 UTC daily, after most morning runs sync
+  repository_dispatch:
+    types: [health-export]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: health-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Pull runs from Strava
+        if: github.event_name != 'repository_dispatch'
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: node scripts/health/fetch-strava.mjs
+
+      - name: Merge Health Auto Export payload
+        if: github.event_name == 'repository_dispatch'
+        run: |
+          jq '.client_payload' "$GITHUB_EVENT_PATH" > /tmp/payload.json
+          node scripts/health/ingest-health-export.mjs /tmp/payload.json
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "health-bot"
+          git config user.email "health-bot@users.noreply.github.com"
+          git add src/data/health
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Health data: ${{ github.event_name }} $(date -u +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so the
+      # Pages deploy is started explicitly.
+      - name: Redeploy site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
