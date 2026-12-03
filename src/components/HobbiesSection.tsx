@@ -24,12 +24,19 @@ export function HobbiesSection() {
 
   return (
     <Section id="hobbies" title="Hobbies">
-      <Sprite
-        sheet={sprites.benchPress}
-        width={150}
-        label="Pixel-art animation of me bench pressing"
-        className="float-right ml-5 mb-2 -mt-10"
-      />
+      {/* Gym on top, soccer gaming below it; the text wraps around both. */}
+      <div className="float-right ml-5 mb-2 -mt-10 flex flex-col items-center gap-3">
+        <Sprite
+          sheet={sprites.benchPress}
+          width={150}
+          label="Pixel-art animation of me bench pressing"
+        />
+        <Sprite
+          sheet={sprites.soccerGaming}
+          width={150}
+          label="Pixel-art animation of me playing a soccer video game"
+        />
+      </div>
       <p>
         My new hobby is running and the gym. Two goals, tracked in public from my Apple Watch: a
         lean body and abs, and 8 miles in under an hour by the end of 2027.

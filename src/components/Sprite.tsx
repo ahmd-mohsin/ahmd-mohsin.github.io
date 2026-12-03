@@ -70,6 +70,15 @@ export const sprites = {
     frameH: 212,
     fps: 8,
   },
+  /** Playing a soccer video game with a controller, for the Hobbies section. 32 frames, 8 fps. */
+  soccerGaming: {
+    src: "/sprites/soccer-gaming.webp",
+    cols: 8,
+    rows: 4,
+    frameW: 316,
+    frameH: 183,
+    fps: 8,
+  },
 } satisfies Record<string, SpriteSheet>;
 
 /**
