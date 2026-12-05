@@ -24,7 +24,7 @@ export function HeroSection() {
           Muhammad Ahmed Mohsin
         </h1>
         <p className="meta text-[1.05rem] mb-5">
-          CS PhD @ Stanford NLP
+          Alignment and Post-Training @ Stanford University
         </p>
 
         <ul className="inline-flex flex-wrap justify-center gap-x-4 gap-y-1 text-[0.95rem]">

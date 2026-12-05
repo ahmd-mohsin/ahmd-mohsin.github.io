@@ -2,6 +2,7 @@ import { Section } from "@/components/Section";
 import { useState } from "react";
 
 const newsItems = [
+  { date: "2026", content: "Mentoring CS-433 Machine Learning course projects at EPFL." },
   { date: "2026", content: "Two papers accepted at CoLM 2026: MicroVerse (identity drift in long-horizon multi-agent simulations) and PersonaEval (persona-based user simulation for evaluating interactive applications)." },
   { date: "2026", content: "Awarded the MATS Research Fellowship for Winter 2027." },
   { date: "2026", content: "CU-DPO (Continuous-Utility Direct Preference Optimization) accepted at EMNLP 2026." },
