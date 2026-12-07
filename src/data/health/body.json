@@ -1,7 +1,7 @@
 {
   "source": "health-auto-export",
   "sample": false,
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "daily": [
     {
       "date": "2026-11-03",
@@ -25,13 +25,13 @@
     },
     {
       "date": "2026-11-07",
-      "active_kcal": 113,
-      "steps": 6611
+      "active_kcal": 112,
+      "steps": 6585
     },
     {
       "date": "2026-11-08",
-      "active_kcal": 111,
-      "steps": 5001
+      "active_kcal": 110,
+      "steps": 4951
     },
     {
       "date": "2026-11-09",
@@ -50,8 +50,8 @@
     },
     {
       "date": "2026-11-12",
-      "active_kcal": 188,
-      "steps": 10250
+      "active_kcal": 182,
+      "steps": 9930
     },
     {
       "date": "2026-11-13",
@@ -116,7 +116,7 @@
     {
       "date": "2026-11-25",
       "active_kcal": 22,
-      "steps": 1406
+      "steps": 1403
     },
     {
       "date": "2026-11-26",
@@ -137,37 +137,60 @@
       "date": "2026-11-29",
       "active_kcal": 145,
       "resting_hr": 69,
-      "steps": 3982,
+      "steps": 3985,
       "weight_lb": 160
     },
     {
       "date": "2026-11-30",
-      "active_kcal": 579,
+      "active_kcal": 578,
       "resting_hr": 62,
       "sleep_h": 7,
-      "steps": 9632,
+      "steps": 9950,
       "vo2_max": 41.5
     },
     {
       "date": "2026-12-01",
-      "active_kcal": 698,
+      "active_kcal": 696,
       "resting_hr": 59,
       "sleep_h": 7.4,
-      "steps": 12033,
+      "steps": 13005,
       "vo2_max": 40.8
     },
     {
       "date": "2026-12-02",
-      "active_kcal": 919,
+      "active_kcal": 918,
       "resting_hr": 60,
       "sleep_h": 6.4,
-      "steps": 10604,
+      "steps": 11292,
       "vo2_max": 40.2
     },
     {
       "date": "2026-12-03",
-      "resting_hr": 58,
-      "sleep_h": 6
+      "resting_hr": 59,
+      "sleep_h": 6,
+      "active_kcal": 838,
+      "steps": 12893,
+      "vo2_max": 40.4
+    },
+    {
+      "date": "2026-12-04",
+      "active_kcal": 670,
+      "resting_hr": 59,
+      "sleep_h": 6.8,
+      "steps": 9603
+    },
+    {
+      "date": "2026-12-05",
+      "active_kcal": 166,
+      "resting_hr": 60,
+      "sleep_h": 8.1,
+      "steps": 3458
+    },
+    {
+      "date": "2026-12-06",
+      "resting_hr": 57,
+      "sleep_h": 8.1,
+      "vo2_max": 41
     }
   ]
 }

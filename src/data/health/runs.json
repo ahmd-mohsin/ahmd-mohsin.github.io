@@ -1,7 +1,7 @@
 {
   "source": "apple-health",
   "sample": false,
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "runs": [
     {
       "date": "2026-11-30",
@@ -23,6 +23,27 @@
       "distance_mi": 1.31,
       "moving_s": 1004,
       "avg_hr": 149
+    },
+    {
+      "date": "2026-12-03",
+      "name": "Treadmill run",
+      "distance_mi": 1.09,
+      "moving_s": 1368,
+      "avg_hr": 146
+    },
+    {
+      "date": "2026-12-04",
+      "name": "Treadmill run",
+      "distance_mi": 1.13,
+      "moving_s": 853,
+      "avg_hr": 146
+    },
+    {
+      "date": "2026-12-06",
+      "name": "Run",
+      "distance_mi": 1.82,
+      "moving_s": 1137,
+      "avg_hr": 151
     }
   ]
 }
