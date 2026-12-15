@@ -18,10 +18,10 @@ export default function Home() {
       <main className="portfolio-shell pb-8">
         <Navigation />
         <HeroSection />
-        <ResearchSection />
         <ResearchInterestsSection />
-        <WritingSection />
         <ExperienceSection />
+        <ResearchSection />
+        <WritingSection />
         <NewsSection />
         <ReviewerSection />
         <ConferenceTravelsSection />

@@ -71,7 +71,7 @@ html { font-size: 112.5%; scroll-behavior: smooth; }
   .skip-link:focus { top: 1rem; }
   .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; border-bottom: 1px solid var(--c-rule); }
   .nav-mark { font-size: 1.3rem; font-style: italic; color: var(--c-link); letter-spacing: -.05em; }
-  .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 2.5rem; padding-top: 3.75rem; }
+  .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; align-items: center; gap: 2.5rem; padding-top: 3.75rem; }
   .hero-name { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.04; letter-spacing: -.045em; margin-block: .9rem 1.2rem; }
   .hero-description { font-size: 1.2rem; line-height: 1.45; max-width: 32rem; }
   .hero-illustration { align-self: center; text-align: center; padding-top: 1.5rem; }
@@ -94,12 +94,15 @@ html { font-size: 112.5%; scroll-behavior: smooth; }
   @keyframes sprite-x { to { background-position-x: calc(-1 * var(--sprite-cols) * var(--sprite-w)); } }
   @keyframes sprite-y { to { background-position-y: calc(-1 * var(--sprite-rows) * var(--sprite-h)); } }
 }
+@media (max-width: 820px) {
+  .hero-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-illustration { justify-self: center; padding-top: .5rem; }
+}
 @media (max-width: 640px) {
   .portfolio-shell { padding-inline: 1.25rem; }
   .site-nav { flex-direction: column; align-items: flex-start; gap: .25rem; }
   .site-nav > ul { width: 100%; justify-content: space-between; gap: .4rem; font-size: .74rem; }
   .hero-layout { grid-template-columns: 1fr; gap: .5rem; padding-top: 2.5rem; }
-  .hero-illustration { display: none; }
   .hero-name { max-width: 20rem; }
   .home-section { margin-top: 2.75rem; padding-top: 1.5rem; }
   .research-themes, .writing-list { grid-template-columns: 1fr; gap: 1.5rem; }

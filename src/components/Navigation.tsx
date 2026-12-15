@@ -1,7 +1,7 @@
 const navItems = [
-  { name: "Research", href: "#research" },
-  { name: "Writing", href: "#writing" },
+  { name: "Research", href: "#research-interests" },
   { name: "Experience", href: "#experience" },
+  { name: "Writing", href: "#writing" },
   { name: "Body", href: "/body" },
   { name: "Contact", href: "#contact" },
 ];

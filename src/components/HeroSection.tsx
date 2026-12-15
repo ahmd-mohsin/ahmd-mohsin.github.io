@@ -19,7 +19,7 @@ export function HeroSection() {
           <p className="hero-description">I work on post-training language models to reason, adapt, and act reliably.</p>
         </header>
         <div className="hero-illustration">
-          <Sprite sheet={sprites.typingCoffee} width={182} label="Pixel art of Ahmed working at a laptop with a coffee" className="mx-auto" />
+          <Sprite sheet={sprites.typingCoding} width={260} label="Pixel art of Ahmed coding at his workspace with multiple screens" className="mx-auto" />
           <p className="text-label mt-3 text-[var(--c-muted)]">Stanford, California</p>
         </div>
       </div>

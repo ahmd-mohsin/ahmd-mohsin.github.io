@@ -61,7 +61,7 @@ export const sprites = {
     frameH: 239,
     fps: 8,
   },
-  /** Typing with code on screen, for the Experience section. 32 frames, 8 fps. */
+  /** Coding at a workspace with multiple screens, for the home-page hero. 32 frames, 8 fps. */
   typingCoding: {
     src: "/sprites/typing-coding.webp",
     cols: 8,
