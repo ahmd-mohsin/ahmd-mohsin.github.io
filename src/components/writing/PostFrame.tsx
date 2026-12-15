@@ -1,60 +1,31 @@
 import { ReactNode } from "react";
 import type { Post } from "@/lib/writing";
 
-/**
- * PostFrame — the shared chrome for an essay or paper write-up: a centered link
- * home, a centered title, author and date, a thin rule, then the body.
- */
 export function PostFrame({ post, children }: { post: Post; children: ReactNode }) {
   return (
-    <article className="column pt-10 pb-20">
-      <nav className="text-center mb-10">
-        <a
-          href="/"
-          className="italic text-[1.15rem] text-[#333333] underline decoration-1 underline-offset-[0.2em] hover:text-[#0056b3]"
-        >
-          Muhammad Ahmed Mohsin
-        </a>
+    <article className="column pb-20">
+      <nav className="site-nav" aria-label="Page navigation">
+        <a href="/" className="page-home-link"><span className="nav-mark">am.</span> Muhammad Ahmed Mohsin</a>
       </nav>
-
-      <header className="text-center">
-        <h1 className="text-[2rem] sm:text-[2.5rem] font-medium leading-[1.2] mb-4">{post.title}</h1>
-        <p className="text-[1.1rem] my-1">
-          {post.authors ? `By ${post.authors}` : "By Muhammad Ahmed Mohsin"}
+      <header className="article-header">
+        <p className="section-kicker mb-4">{post.kind === "paper" ? "Research notes" : "Essay"}</p>
+        <h1 className="text-[2.1rem] sm:text-[2.65rem] font-normal leading-[1.12] mb-5">{post.title}</h1>
+        <p className="text-[1.05rem] my-1">{post.authors ?? "Muhammad Ahmed Mohsin"}</p>
+        <p className="text-label text-[var(--c-muted)] mt-3">
+          {post.date}{post.readingTime && <> · {post.readingTime}</>}
         </p>
-        <p className="meta my-1">
-          {post.date}
-          {post.readingTime && <> · {post.readingTime}</>}
-        </p>
-        {post.kind === "paper" && (
-          <p className="meta my-1">
-            Paper write-up
-            {post.venue && <>, {post.venue}</>}
-            {post.external && (
-              <>
-                {" "}
-                ·{" "}
-                <a href={post.external} target="_blank" rel="noopener noreferrer" className="link not-italic">
-                  arXiv
-                </a>
-              </>
-            )}
+        {post.kind === "paper" && (post.venue || post.external) && (
+          <p className="text-label text-[var(--c-muted)] mt-2">
+            {post.venue}
+            {post.external && <>{post.venue && " · "}<a href={post.external} target="_blank" rel="noopener noreferrer" className="link">Read the paper</a></>}
           </p>
         )}
       </header>
-
       <hr className="rule" />
-
-      {post.description && <p className="italic text-[#666666] mb-8">{post.description}</p>}
-
+      {post.description && <p className="text-[1.1rem] text-[var(--c-muted)] mb-9 leading-relaxed">{post.description}</p>}
       <div className="post-body">{children}</div>
-
       <hr className="rule" />
-      <p className="text-center text-[0.95rem]">
-        <a href="/writing" className="link">
-          ← All writing
-        </a>
-      </p>
+      <a href="/writing/" className="text-button">All writing</a>
     </article>
   );
 }

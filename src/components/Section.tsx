@@ -10,9 +10,9 @@ interface SectionProps {
 
 export function Section({ id, title, children, className }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-8", className)}>
+    <section id={id} aria-labelledby={title ? `${id}-heading` : undefined} className={cn("home-section", className)}>
       {title && (
-        <h2 className="text-[1.5rem] font-semibold leading-tight mb-5">{title}</h2>
+        <h2 id={`${id}-heading`} className="section-heading">{title}</h2>
       )}
       {children}
     </section>

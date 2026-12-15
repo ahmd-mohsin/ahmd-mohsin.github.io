@@ -1,5 +1,4 @@
 import { Section } from "@/components/Section";
-import { Sprite, sprites } from "@/components/Sprite";
 
 type Experience = {
   org: string;
@@ -7,6 +6,7 @@ type Experience = {
   logo?: { src: string; alt: string; href: string; wide?: boolean };
   dateRange: string;
   advisor?: string;
+  summary: string;
   projects: { name: string; bullets: string[] }[];
 };
 
@@ -16,6 +16,7 @@ const experiences: Experience[] = [
     logo: { src: "/logos/mats.svg", alt: "MATS", href: "https://www.matsprogram.org/" },
     dateRange: "2026 – Present",
     advisor: "Daniel Kang",
+    summary: "Building benchmarks to audit backdoors in coding agents, before deployment and at runtime.",
     projects: [
       {
         name: "Backdoor auditing in coding agents",
@@ -31,6 +32,7 @@ const experiences: Experience[] = [
     logo: { src: "/logos/amazon.svg", alt: "Amazon", href: "https://www.amazon.science/" },
     dateRange: "Jun 2026 – Sep 2026",
     advisor: "Myeongsoo Kim",
+    summary: "Improving coding agents through diverse search, training, and learned verification.",
     projects: [
       {
         name: "Teaching agents to code reliably",
@@ -46,6 +48,7 @@ const experiences: Experience[] = [
     logo: { src: "/logos/sail.png", alt: "Stanford AI Lab", href: "https://ai.stanford.edu/", wide: true },
     dateRange: "Sep 2025 – Present",
     advisor: "Prof. Emily Fox",
+    summary: "Working on adaptive reasoning, preference learning, and teams of evolving agents.",
     projects: [
       {
         name: "Internet of evolving agents",
@@ -72,52 +75,57 @@ const experiences: Experience[] = [
 export function ExperienceSection() {
   return (
     <Section id="experience" title="Experience">
-      {/* Small coding figure beside the first entry; the text wraps around it. */}
-      <Sprite
-        sheet={sprites.typingCoding}
-        width={150}
-        label="Pixel-art animation of me typing with code on screen"
-        className="float-right ml-5 mb-2 -mt-12"
-      />
-      <div className="space-y-8">
+      <div className="divide-y divide-[var(--c-rule)]">
         {experiences.map((exp, i) => (
-          <div key={i} data-testid={`row-experience-${i}`}>
-            <h3 className="flex items-center gap-2.5 text-[1.1rem] font-semibold leading-snug">
-              {exp.logo && (
-                <a
-                  href={exp.logo.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex"
-                  aria-label={exp.logo.alt}
-                >
-                  <img
-                    src={exp.logo.src}
-                    alt={exp.logo.alt}
-                    className={exp.logo.wide ? "h-7 w-auto" : "h-5 w-5 object-contain"}
-                  />
-                </a>
-              )}
-              <span>{exp.org}</span>
-            </h3>
-            <p className="meta text-[0.95rem] mb-3">
+          <article
+            key={exp.org}
+            className="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-7"
+            data-testid={`row-experience-${i}`}
+          >
+            <p className="ui-sans text-[14px] leading-relaxed text-[var(--c-muted)] sm:pt-1">
               {exp.dateRange}
-              {exp.advisor && <> · with {exp.advisor}</>}
             </p>
-
-            <div className="space-y-4">
-              {exp.projects.map((project, j) => (
-                <div key={j}>
-                  <p className="font-medium mb-1">{project.name}</p>
-                  <ul className="space-y-1.5 pl-5 list-disc marker:text-[#8a8378]">
-                    {project.bullets.map((bullet, k) => (
-                      <li key={k}>{bullet}</li>
-                    ))}
-                  </ul>
+            <div>
+              <div className="flex items-start gap-3">
+                <h3 className="min-w-0 flex-1 text-[23px] font-medium leading-tight">{exp.org}</h3>
+                {exp.logo && (
+                  <a
+                    href={exp.logo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-7 shrink-0 items-center pt-0.5"
+                    aria-label={`${exp.logo.alt} website`}
+                  >
+                    <img
+                      src={exp.logo.src}
+                      alt={exp.logo.alt}
+                      loading="lazy"
+                      className={exp.logo.wide ? "h-6 w-auto max-w-[72px] object-contain" : "h-6 w-6 object-contain"}
+                    />
+                  </a>
+                )}
+              </div>
+              {exp.advisor && (
+                <p className="ui-sans mt-1 text-[14px] text-[var(--c-muted)]">With {exp.advisor}</p>
+              )}
+              <p className="mt-3 text-[18px] leading-relaxed">{exp.summary}</p>
+              <details className="mt-3">
+                <summary className="ui-sans w-fit cursor-pointer text-[14px] text-[var(--c-link)] underline-offset-4 hover:underline">
+                  Research details
+                </summary>
+                <div className="mt-4 space-y-4 border-l border-[var(--c-rule)] pl-4 text-[17px]">
+                  {exp.projects.map((project) => (
+                    <div key={project.name}>
+                      <h4 className="mb-1 font-semibold">{project.name}</h4>
+                      <ul className="list-disc space-y-2 pl-5 marker:text-[var(--c-muted)]">
+                        {project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </details>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </Section>

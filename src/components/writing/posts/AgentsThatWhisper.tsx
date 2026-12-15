@@ -5,20 +5,20 @@ import { Fig, LineFig, BarFig, RankBar, C } from "@/components/writing/charts";
 
 /* Typographic helpers, themed to pink-on-black. */
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="text-[1.5rem] font-semibold text-[#333333] mt-12 mb-3 leading-[1.25]">{children}</h2>;
+  return <h2 className="text-[1.5rem] font-semibold text-[#282e29] mt-12 mb-3 leading-[1.25]">{children}</h2>;
 }
 function P({ children }: { children: ReactNode }) {
-  return <p className="leading-[1.6] text-[#333333] mb-5">{children}</p>;
+  return <p className="leading-[1.6] text-[#282e29] mb-5">{children}</p>;
 }
 function S({ children }: { children: ReactNode }) {
-  return <strong className="text-[#333333] font-semibold">{children}</strong>;
+  return <strong className="text-[#282e29] font-semibold">{children}</strong>;
 }
 function M({ children }: { children: ReactNode }) {
-  return <span className="font-mono text-[0.8em] text-[#555555]">{children}</span>;
+  return <span className="font-mono text-[0.8em] text-[#4c584f]">{children}</span>;
 }
 function Pull({ children }: { children: ReactNode }) {
   return (
-    <blockquote className="my-10 border-l-2 border-[#D4CBBB] pl-6 text-[1.35rem] italic text-[#555555] leading-snug">
+    <blockquote className="my-10 border-l-2 border-[#dce1d5] pl-6 text-[1.35rem] italic text-[#4c584f] leading-snug">
       {children}
     </blockquote>
   );

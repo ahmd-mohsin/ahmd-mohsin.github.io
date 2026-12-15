@@ -11,16 +11,16 @@ export function Prose({ content }: { content: string }) {
   return (
     <div
       className="prose max-w-none
-        prose-headings:font-sans prose-headings:text-[#333333] prose-headings:font-semibold
+        prose-headings:font-sans prose-headings:text-[#282e29] prose-headings:font-semibold
         prose-h2:text-[1.5rem] prose-h2:mt-12 prose-h3:text-[1.2rem]
-        prose-p:text-[#333333] prose-p:leading-[1.6]
-        prose-li:text-[#333333] prose-li:marker:text-[#8a8378]
-        prose-strong:text-[#333333]
-        prose-a:text-[#0056b3] prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4
-        prose-code:text-[#555555] prose-code:font-mono prose-code:text-[0.85em]
-        prose-blockquote:border-l-2 prose-blockquote:border-[#D4CBBB] prose-blockquote:text-[#666666] prose-blockquote:not-italic
-        prose-hr:border-[#D4CBBB]
-        prose-img:border prose-img:border-[#D4CBBB]"
+        prose-p:text-[#282e29] prose-p:leading-[1.6]
+        prose-li:text-[#282e29] prose-li:marker:text-[#7b8277]
+        prose-strong:text-[#282e29]
+        prose-a:text-[#3d644b] prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4
+        prose-code:text-[#4c584f] prose-code:font-mono prose-code:text-[0.85em]
+        prose-blockquote:border-l-2 prose-blockquote:border-[#dce1d5] prose-blockquote:text-[#657066] prose-blockquote:not-italic
+        prose-hr:border-[#dce1d5]
+        prose-img:border prose-img:border-[#dce1d5]"
     >
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
     </div>

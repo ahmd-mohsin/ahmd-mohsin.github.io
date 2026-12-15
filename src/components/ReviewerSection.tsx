@@ -35,7 +35,7 @@ const leadership = [
 function Sub({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="text-[1.1rem] font-semibold leading-snug mb-1">{label}</h3>
+      <h3 className="mb-3 text-[22px] font-medium leading-snug">{label}</h3>
       {children}
     </div>
   );
@@ -43,7 +43,7 @@ function Sub({ label, children }: { label: string; children: ReactNode }) {
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="pl-5 list-disc marker:text-[#8a8378] space-y-1">
+    <ul className="list-disc space-y-2 pl-4 text-[17px] marker:text-[var(--c-muted)]">
       {items.map((it) => (
         <li key={it}>{it}</li>
       ))}
@@ -54,27 +54,34 @@ function List({ items }: { items: string[] }) {
 export function ReviewerSection() {
   return (
     <Section id="reviewer" title="Service & Awards">
-      <div className="space-y-6">
-        <Sub label="Reviewing">
-          <p>
-            Conferences: {conferences.join(", ")}.
-            <br />
-            Journals: {journals.join(", ")}.
-          </p>
-        </Sub>
-
-        <Sub label="Program committees and leadership">
-          <p>Technical program committee: {tpc.join(", ")}.</p>
-          <List items={leadership} />
-        </Sub>
-
-        <Sub label="Awards and recognitions">
-          <List items={awards} />
-        </Sub>
-
-        <Sub label="Travel grants">
-          <List items={travelGrants} />
-        </Sub>
+      <div className="grid gap-8 md:grid-cols-2 md:gap-10">
+        <div className="space-y-7">
+          <Sub label="Reviewing">
+            <p className="text-[17px] leading-relaxed">{conferences.join(", ")}.</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-[var(--c-muted)]">{journals.join("; ")}.</p>
+          </Sub>
+          <Sub label="Committees & leadership">
+            <List items={leadership} />
+            <p className="mt-3 text-[17px] leading-relaxed text-[var(--c-muted)]">Technical program committee: {tpc.join(", ")}.</p>
+          </Sub>
+        </div>
+        <div className="space-y-6 border-t border-[var(--c-rule)] pt-7 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <Sub label="Awards & recognition">
+            <List items={awards.slice(0, 3)} />
+            <details className="mt-4">
+              <summary className="ui-sans w-fit cursor-pointer text-[14px] text-[var(--c-link)] underline-offset-4 hover:underline">
+                More recognitions ({awards.length - 3})
+              </summary>
+              <div className="mt-4"><List items={awards.slice(3)} /></div>
+            </details>
+          </Sub>
+          <details className="border-t border-[var(--c-rule)] pt-4">
+            <summary className="ui-sans w-fit cursor-pointer text-[14px] text-[var(--c-link)] underline-offset-4 hover:underline">
+              Travel grants ({travelGrants.length})
+            </summary>
+            <div className="mt-4"><List items={travelGrants} /></div>
+          </details>
+        </div>
       </div>
     </Section>
   );

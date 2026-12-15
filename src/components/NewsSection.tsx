@@ -1,5 +1,4 @@
 import { Section } from "@/components/Section";
-import { useState } from "react";
 
 const newsItems = [
   { date: "2026", content: "Mentoring CS-433 Machine Learning course projects at EPFL." },
@@ -28,30 +27,36 @@ const newsItems = [
   { date: "2021 – 2023", content: "Awarded the NUST scholarship for maintaining a 4.0 GPA." },
 ];
 
-/** Items shown before the reader clicks "Show older news". */
-const INITIAL_COUNT = 6;
+const INITIAL_COUNT = 4;
+
+function NewsList({ start, end }: { start: number; end?: number }) {
+  return (
+    <ul className="divide-y divide-[var(--c-rule)]">
+      {newsItems.slice(start, end).map((item, i) => (
+        <li
+          key={`${item.date}-${item.content}`}
+          className="grid gap-1 py-3.5 first:pt-0 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-x-6"
+          data-testid={`card-news-${start + i}`}
+        >
+          <span className="ui-sans pt-1 text-[14px] text-[var(--c-muted)]">{item.date}</span>
+          <p className="text-[18px] leading-relaxed">{item.content}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function NewsSection() {
-  const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? newsItems : newsItems.slice(0, INITIAL_COUNT);
-
   return (
-    <Section id="news" title="News">
-      <ul className="space-y-2">
-        {visible.map((item, i) => (
-          <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-x-4" data-testid={`card-news-${i}`}>
-            <span className="meta text-[0.95rem] pt-[1px]">{item.date}</span>
-            <p>{item.content}</p>
-          </li>
-        ))}
-      </ul>
-
+    <Section id="news" title="Recently">
+      <NewsList start={0} end={INITIAL_COUNT} />
       {newsItems.length > INITIAL_COUNT && (
-        <p className="mt-5 text-[0.95rem]">
-          <button onClick={() => setExpanded(!expanded)} className="link italic">
-            {expanded ? "Show less" : `Show older news (${newsItems.length - INITIAL_COUNT} more)`}
-          </button>
-        </p>
+        <details className="mt-3">
+          <summary className="ui-sans w-fit cursor-pointer text-[14px] text-[var(--c-link)] underline-offset-4 hover:underline">
+            Earlier updates <span className="text-[var(--c-muted)]">({newsItems.length - INITIAL_COUNT})</span>
+          </summary>
+          <div className="mt-6"><NewsList start={INITIAL_COUNT} /></div>
+        </details>
       )}
     </Section>
   );

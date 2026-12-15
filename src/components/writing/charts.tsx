@@ -20,33 +20,33 @@ import { ReactNode } from "react";
 // files need no changes: `pink` is the primary series, `white` the dark
 // reference series, `mauve`/`faint` the secondary ones.
 export const C = {
-  pink: "#0056b3",
-  pinkHi: "#5b8fd6",
-  white: "#333333",
+  pink: "#3d644b",
+  pinkHi: "#73957b",
+  white: "#282e29",
   mauve: "#b5651d",
-  faint: "#8a8378",
-  deep: "#003f80",
-  axis: "#8a8378",
-  grid: "#e3dac8",
-  text: "#333333",
+  faint: "#7b8277",
+  deep: "#284532",
+  axis: "#7b8277",
+  grid: "#e3e7dd",
+  text: "#282e29",
 };
 
 const tooltipStyle = {
-  background: "#F7F1E6",
-  border: "1px solid #D4CBBB",
+  background: "#fffdf8",
+  border: "1px solid #dce1d5",
   borderRadius: 0,
-  color: "#333333",
+  color: "#282e29",
   fontFamily: "inherit",
-  fontSize: 12,
+  fontSize: 14,
 };
-const tooltipLabel = { color: "#666666" };
-const legendStyle = { fontSize: 11, color: C.text, fontFamily: "inherit" };
+const tooltipLabel = { color: "#657066" };
+const legendStyle = { fontSize: 14, color: C.text, fontFamily: "inherit" };
 
 export function Fig({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
     <figure className="my-10 not-prose">
-      <div className="border border-[#D4CBBB] bg-[#F7F1E6] p-4 pt-5">{children}</div>
-      <figcaption className="mt-3 text-[0.9rem] text-[#666666] leading-snug">{caption}</figcaption>
+      <div className="border border-[#dce1d5] bg-[#fffdf8] p-4 pt-5">{children}</div>
+      <figcaption className="mt-3 text-[0.9rem] text-[#657066] leading-snug">{caption}</figcaption>
     </figure>
   );
 }
@@ -75,7 +75,7 @@ export function LineFig({
   return (
     <div>
       {title && (
-        <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>
+        <p className="italic text-[0.9rem] text-[#657066] mb-3">{title}</p>
       )}
       <ResponsiveContainer width="100%" height={264}>
         <LineChart data={data} margin={{ top: 26, right: 18, bottom: 20, left: 2 }}>
@@ -83,20 +83,20 @@ export function LineFig({
           <XAxis
             dataKey={xKey}
             stroke={C.axis}
-            tick={{ fill: C.axis, fontSize: 11 }}
+            tick={{ fill: C.axis, fontSize: 12 }}
             tickLine={{ stroke: C.axis }}
-            label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: C.axis, fontSize: 11 } : undefined}
+            label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: C.axis, fontSize: 12 } : undefined}
           />
           <YAxis
             domain={yDomain}
             stroke={C.axis}
-            tick={{ fill: C.axis, fontSize: 11 }}
+            tick={{ fill: C.axis, fontSize: 12 }}
             tickLine={{ stroke: C.axis }}
             width={42}
-            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 11 } : undefined}
+            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 12 } : undefined}
           />
           <Tooltip contentStyle={tooltipStyle} labelStyle={tooltipLabel} cursor={{ stroke: C.faint, strokeDasharray: "3 3" }} />
-          <Legend wrapperStyle={legendStyle} iconType="plainline" verticalAlign="top" align="right" height={22} />
+          <Legend wrapperStyle={legendStyle} iconType="plainline" verticalAlign="top" align="right" height={32} />
           {crossoverAt !== undefined && (
             <ReferenceLine x={crossoverAt} stroke={C.deep} strokeDasharray="4 4" />
           )}
@@ -143,17 +143,17 @@ export function BarFig({
   return (
     <div>
       {title && (
-        <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>
+        <p className="italic text-[0.9rem] text-[#657066] mb-3">{title}</p>
       )}
       <ResponsiveContainer width="100%" height={264}>
         <BarChart data={data} margin={{ top: 26, right: 18, bottom: 20, left: 2 }}>
           <CartesianGrid stroke={C.grid} strokeDasharray="2 3" vertical={false} />
-          <XAxis dataKey={xKey} stroke={C.axis} tick={{ fill: C.axis, fontSize: 11 }} tickLine={{ stroke: C.axis }}
-            label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: C.axis, fontSize: 11 } : undefined} />
-          <YAxis domain={yDomain} stroke={C.axis} tick={{ fill: C.axis, fontSize: 11 }} tickLine={{ stroke: C.axis }} width={42}
-            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={tooltipLabel} cursor={{ fill: "rgba(0,86,179,0.08)" }} />
-          <Legend wrapperStyle={legendStyle} verticalAlign="top" align="right" height={22} />
+          <XAxis dataKey={xKey} stroke={C.axis} tick={{ fill: C.axis, fontSize: 12 }} tickLine={{ stroke: C.axis }}
+            label={xLabel ? { value: xLabel, position: "insideBottom", offset: -8, fill: C.axis, fontSize: 12 } : undefined} />
+          <YAxis domain={yDomain} stroke={C.axis} tick={{ fill: C.axis, fontSize: 12 }} tickLine={{ stroke: C.axis }} width={42}
+            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 12 } : undefined} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={tooltipLabel} cursor={{ fill: "rgba(61,100,75,0.08)" }} />
+          <Legend wrapperStyle={legendStyle} verticalAlign="top" align="right" height={32} />
           {series.map((s) => (
             <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} isAnimationActive={false} />
           ))}
@@ -178,15 +178,15 @@ export function RankBar({
   return (
     <div>
       {title && (
-        <p className="italic text-[0.9rem] text-[#666666] mb-3">{title}</p>
+        <p className="italic text-[0.9rem] text-[#657066] mb-3">{title}</p>
       )}
       <ResponsiveContainer width="100%" height={264}>
         <BarChart data={data} margin={{ top: 6, right: 18, bottom: 20, left: 2 }}>
           <CartesianGrid stroke={C.grid} strokeDasharray="2 3" vertical={false} />
-          <XAxis dataKey="name" stroke={C.axis} tick={{ fill: C.axis, fontSize: 10 }} tickLine={{ stroke: C.axis }} interval={0} />
-          <YAxis domain={yDomain} stroke={C.axis} tick={{ fill: C.axis, fontSize: 11 }} tickLine={{ stroke: C.axis }} width={42}
-            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 11 } : undefined} />
-          <Tooltip contentStyle={tooltipStyle} labelStyle={tooltipLabel} cursor={{ fill: "rgba(0,86,179,0.08)" }} />
+          <XAxis dataKey="name" stroke={C.axis} tick={{ fill: C.axis, fontSize: 12 }} tickLine={{ stroke: C.axis }} interval={0} />
+          <YAxis domain={yDomain} stroke={C.axis} tick={{ fill: C.axis, fontSize: 12 }} tickLine={{ stroke: C.axis }} width={42}
+            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", fill: C.axis, fontSize: 12 } : undefined} />
+          <Tooltip contentStyle={tooltipStyle} labelStyle={tooltipLabel} cursor={{ fill: "rgba(61,100,75,0.08)" }} />
           <ReferenceLine y={0} stroke={C.faint} />
           <Bar dataKey="value" isAnimationActive={false}>
             {data.map((d, i) => (

@@ -1,22 +1,19 @@
 const navItems = [
-  { name: "About", href: "#about" },
+  { name: "Research", href: "#research" },
+  { name: "Writing", href: "#writing" },
   { name: "Experience", href: "#experience" },
-  { name: "Publications", href: "#research" },
-  { name: "Writing", href: "/writing" },
   { name: "Body", href: "/body" },
-  { name: "News", href: "#news" },
-  { name: "Service", href: "#reviewer" },
   { name: "Contact", href: "#contact" },
 ];
 
-/** A single centered line of plain text links at the top of the page. */
 export function Navigation() {
   return (
-    <nav className="text-center mb-12" data-testid="navbar">
-      <ul className="inline-flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.95rem]">
+    <nav className="site-nav" aria-label="Main navigation" data-testid="navbar">
+      <a href="#about" className="nav-mark shrink-0" aria-label="Ahmed Mohsin, about">am.</a>
+      <ul className="flex flex-wrap justify-end gap-x-5 gap-y-1 text-label">
         {navItems.map((item) => (
           <li key={item.name}>
-            <a href={item.href} className="link-quiet" data-testid={`link-nav-${item.name.toLowerCase()}`}>
+            <a href={item.href} className="link-quiet inline-flex min-h-[36px] items-center" data-testid={`link-nav-${item.name.toLowerCase()}`}>
               {item.name}
             </a>
           </li>

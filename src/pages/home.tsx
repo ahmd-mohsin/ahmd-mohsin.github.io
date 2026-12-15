@@ -14,26 +14,18 @@ import { Footer } from "@/components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <main className="column pt-10 pb-16">
+      <a href="#about" className="skip-link">Skip to content</a>
+      <main className="portfolio-shell pb-8">
         <Navigation />
         <HeroSection />
-        <hr className="rule" />
-        <ResearchInterestsSection />
-        <hr className="rule" />
-        <ExperienceSection />
-        <hr className="rule" />
         <ResearchSection />
-        <hr className="rule" />
+        <ResearchInterestsSection />
         <WritingSection />
-        <hr className="rule" />
+        <ExperienceSection />
         <NewsSection />
-        <hr className="rule" />
-        <ConferenceTravelsSection />
-        <hr className="rule" />
         <ReviewerSection />
-        <hr className="rule" />
+        <ConferenceTravelsSection />
         <HobbiesSection />
-        <hr className="rule" />
         <ContactSection />
         <Footer />
       </main>

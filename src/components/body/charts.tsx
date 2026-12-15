@@ -8,12 +8,12 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-export const ACCENT = "#8b6539";
-export const ACCENT_MUTED = "#b49a78";
-export const INK_SOFT = "#5f5142";
-export const MUTED = "#756d62";
-export const LINE = "#D4CBBB";
-export const PAPER = "#EFE6D5";
+export const ACCENT = "#3d644b";
+export const ACCENT_MUTED = "#92a58b";
+export const INK_SOFT = "#354c3b";
+export const MUTED = "#657066";
+export const LINE = "#dce1d5";
+export const PAPER = "#f7f5ef";
 export const GOOD = "#2f704e";
 export const BAD = "#b04b40";
 
@@ -86,13 +86,13 @@ export function LineChart({
   const [hover, setHover] = useState<number | null>(null);
 
   const padX = dots ? 6 : 2;
-  const padTop = 8;
+  const padTop = 18;
   const padBottom = 6;
 
   if (points.length === 0) {
     return (
       <div ref={ref} className="w-full" style={{ height }}>
-        <p className="ui-sans text-[10px] mt-6" style={{ color: MUTED }}>{emptyText}</p>
+        <p className="ui-sans text-[14px] mt-6" style={{ color: MUTED }}>{emptyText}</p>
       </div>
     );
   }
@@ -144,7 +144,6 @@ export function LineChart({
 
   const h = hover != null ? points[hover] : null;
   const hx = h ? xs(h.date) : 0;
-  const hoverLeft = hx > width / 2;
 
   return (
     <div ref={ref} className="w-full">
@@ -175,7 +174,7 @@ export function LineChart({
 
         {valueLabels && (
           <>
-            <text x={padX} y={padTop - 1} className="ui-sans" fontSize={9} fill={MUTED}>{fmt(hi - padV)}</text>
+            <text x={padX} y={padTop - 1} className="ui-sans" fontSize={12} fill={MUTED}>{fmt(hi - padV)}</text>
           </>
         )}
 
@@ -184,11 +183,11 @@ export function LineChart({
             <line x1={hx} x2={hx} y1={padTop - 4} y2={height - padBottom} stroke={ACCENT_MUTED} strokeWidth={1} strokeDasharray="2 3" />
             <circle cx={hx} cy={ys(h.v)} r={3.2} fill={ACCENT} stroke={PAPER} strokeWidth={2} />
             <text
-              x={hoverLeft ? hx - 6 : hx + 6}
+              x={padX}
               y={padTop + 2}
-              textAnchor={hoverLeft ? "end" : "start"}
+              textAnchor="start"
               className="ui-sans"
-              fontSize={10}
+              fontSize={14}
               fill={INK_SOFT}
             >
               {fmt(h.v)}
@@ -197,7 +196,7 @@ export function LineChart({
           </g>
         )}
       </svg>
-      <div className="ui-sans flex justify-between text-[9px] mt-1" style={{ color: MUTED }}>
+      <div className="ui-sans flex justify-between text-[12px] mt-1" style={{ color: MUTED }}>
         {single ? (
           <span className="mx-auto">{shortDate(points[0].date)}</span>
         ) : (
@@ -222,7 +221,7 @@ export function Delta({ pct, goodWhen }: { pct: number | null; goodWhen: "up" | 
   const up = pct > 0;
   const good = goodWhen === "up" ? up : !up;
   return (
-    <span className="ui-sans text-[11px] whitespace-nowrap" style={{ color: good ? GOOD : BAD }}>
+    <span className="ui-sans text-[14px] whitespace-nowrap" style={{ color: good ? GOOD : BAD }}>
       {up ? "↑" : "↓"} {up ? "+" : "−"}
       {Math.abs(pct).toFixed(1)}%
     </span>

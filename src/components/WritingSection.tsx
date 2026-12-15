@@ -1,42 +1,28 @@
 import { Section } from "@/components/Section";
-import { Sprite, sprites } from "@/components/Sprite";
 import { posts } from "@/lib/writing";
 
-/** Recent essays and paper write-ups, listed like a blog index. */
+const summaries: Record<string, string> = {
+  "plvr": "Turning expert traces into reusable programs for long, multi-step tasks.",
+  "cu-dpo": "Learning from continuous preferences across a portfolio of reasoning strategies.",
+  "agents-that-whisper": "When agents develop private codes, and what keeps communication auditable.",
+  "coverage-preservation-rlvr": "Why reinforcement learning forgets useful answers, and how to preserve them.",
+};
+
 export function WritingSection() {
   return (
-    <Section id="writing" title="Writing">
-      {/* Small wizard beside the first entries; the list wraps around him. */}
-      <Sprite
-        sheet={sprites.wizardWriting}
-        width={112}
-        label="Pixel-art animation of a wizard writing a spell"
-        className="float-right ml-5 mb-2 -mt-14"
-      />
-      <ul className="space-y-5">
-        {posts.map((p) => {
-          const href = p.kind === "paper" ? `/papers/${p.slug}` : `/writing/${p.slug}`;
-          return (
-            <li key={p.slug}>
-              <p className="font-medium leading-snug">
-                <a href={href} className="link">
-                  {p.title}
-                </a>
-              </p>
-              <p className="meta text-[0.95rem]">
-                {p.date}
-                {p.kind === "paper" && <> · paper write-up</>}
-              </p>
-              <p className="text-[0.95rem] leading-snug mt-1">{p.description}</p>
-            </li>
-          );
-        })}
+    <Section id="writing" title="Writing & research notes">
+      <ul className="writing-list">
+        {posts.map((post) => (
+          <li key={post.slug} className="writing-entry">
+            <p className="text-label mb-2 text-[var(--c-muted)]">{post.kind === "paper" ? "Paper notes" : "Essay"} · {post.date}</p>
+            <h3 className="text-[1.25rem] font-medium leading-tight">
+              <a href={post.kind === "paper" ? `/papers/${post.slug}/` : `/writing/${post.slug}/`} className="link">{post.title}</a>
+            </h3>
+            <p className="mt-3 text-[.95rem] leading-relaxed text-[var(--c-muted)]">{summaries[post.slug] ?? post.description}</p>
+          </li>
+        ))}
       </ul>
-      <p className="mt-6 text-[0.95rem]">
-        <a href="/writing" className="link italic">
-          All writing
-        </a>
-      </p>
+      <p className="mt-7"><a href="/writing/" className="text-button">All writing</a></p>
     </Section>
   );
 }

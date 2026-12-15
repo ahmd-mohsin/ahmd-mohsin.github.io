@@ -1,0 +1,236 @@
+[
+  {
+    "id": "gprl",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2605.18721v3",
+    "page": 4,
+    "figure": 2,
+    "crop": [
+      148,
+      96,
+      554,
+      170
+    ],
+    "alt": "GPRL pipeline from policy samples through multidimensional preferences to a drift-monitored policy update.",
+    "cropDpi": 100
+  },
+  {
+    "id": "cu-dpo",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2602.00931v3",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      96,
+      97,
+      635,
+      162
+    ],
+    "alt": "CU-DPO overview: strategy sampling, continuous utility scoring, refinement, pair construction, and two-phase optimization.",
+    "cropDpi": 100
+  },
+  {
+    "id": "active-alignment",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Illustration of selecting a preference query and updating a belief; no empirical or algorithm-specific claims.",
+    "alt": "Concept illustration of preference comparisons feeding an updated belief."
+  },
+  {
+    "id": "sycophancy",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2604.05279v1",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      148,
+      108,
+      554,
+      244
+    ],
+    "alt": "Three panels from the paper showing semantic drift under pressure before and after training, with the associated divergence distribution.",
+    "cropDpi": 100
+  },
+  {
+    "id": "coverage",
+    "kind": "conceptual",
+    "basis": "src/components/writing/posts/CoveragePreservation.tsx: an off-policy support floor preserves alternative reasoning paths.",
+    "alt": "Concept illustration of a support floor preserving several branching reasoning paths."
+  },
+  {
+    "id": "plvr",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2610.19148v3",
+    "localFile": "2610.19148v3.pdf",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      98,
+      112,
+      654,
+      383
+    ],
+    "alt": "PLVR figure showing teacher traces, verified primitives, a reference process, and program search.",
+    "cropDpi": 100
+  },
+  {
+    "id": "reliable-code",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Generic code-generation and verification loop, not a claim about an unpublished architecture.",
+    "alt": "Concept illustration of a code-writing agent checking and revising a program."
+  },
+  {
+    "id": "lore-kv",
+    "kind": "conceptual",
+    "basis": "Existing publication title: lookahead output perturbation and response-entropy weighting for KV cache eviction.",
+    "alt": "Concept illustration of a token cache, a lookahead branch, and selected retained entries."
+  },
+  {
+    "id": "uncertainty",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2605.11328v1",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      148,
+      102,
+      552,
+      307
+    ],
+    "alt": "UG-TTT paper figure showing the training objective and reported algorithmic diversity across discovery tasks.",
+    "cropDpi": 100
+  },
+  {
+    "id": "s3",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2604.06260v1",
+    "page": 4,
+    "figure": 2,
+    "crop": [
+      147,
+      119,
+      555,
+      256
+    ],
+    "alt": "S\u00b3 algorithm diagram: expand diffusion trajectories, score with a verifier, and resample selected particles.",
+    "cropDpi": 100
+  },
+  {
+    "id": "adaptive-compute",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2602.01070v5",
+    "page": 3,
+    "figure": 1,
+    "crop": [
+      125,
+      95,
+      571,
+      289
+    ],
+    "alt": "Adaptive reasoning agent architecture with planning, tool selection, compute selection, and process-reward verification.",
+    "cropDpi": 100
+  },
+  {
+    "id": "matraix",
+    "kind": "conceptual",
+    "basis": "Existing publication title. A network of persona agents around a shared world, without invented population measurements.",
+    "alt": "Concept illustration of diverse persona agents connected through a simulated world."
+  },
+  {
+    "id": "microverse",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Self-authored agent identity observed over successive simulation steps; positions are illustrative, not measured.",
+    "alt": "Concept illustration of agent identity recorded across three moments in a simulation."
+  },
+  {
+    "id": "personaeval",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Different simulated personas interacting with the same application.",
+    "alt": "Concept illustration of three personas evaluating one interactive application."
+  },
+  {
+    "id": "causal-priors",
+    "kind": "conceptual",
+    "basis": "Existing publication title. A partially oriented causal graph with a separate semantic-prior input; not an inferred experimental result.",
+    "alt": "Concept illustration of an ambiguous causal graph receiving semantic information."
+  },
+  {
+    "id": "medical-prompts",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Prompt variants flowing into a medical benchmark. OpenReview PDF returned HTTP 403 on 2026-12-14.",
+    "url": "https://openreview.net/forum?id=PfjLpuLJi0",
+    "alt": "Concept illustration of prompt variations tested against a shared medical benchmark."
+  },
+  {
+    "id": "limits",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2511.12869v2",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      100,
+      111,
+      650,
+      495
+    ],
+    "alt": "Five fronts of model reliability from the paper: long context, reasoning, hallucination, retrieval, and multimodality.",
+    "cropDpi": 100
+  },
+  {
+    "id": "gnn-sdp",
+    "kind": "conceptual",
+    "basis": "Existing publication title. A graph representation leading to a low-rank factorization, without measured acceleration claims.",
+    "alt": "Concept illustration of a graph neural network and a low-rank matrix factorization."
+  },
+  {
+    "id": "ngrf",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2508.11668v3",
+    "page": 1,
+    "figure": 1,
+    "crop": [
+      73,
+      309,
+      705,
+      222
+    ],
+    "alt": "Neural Gaussian radio fields overview showing a 3D radio environment, neural attributes, and channel aggregation.",
+    "cropDpi": 100
+  },
+  {
+    "id": "continual-wireless",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2506.22471v1",
+    "page": 3,
+    "figure": 1,
+    "crop": [
+      100,
+      108,
+      628,
+      270
+    ],
+    "alt": "The paper\u2019s three continual-learning approaches for wireless channel prediction: replay, regularization, and learning without forgetting.",
+    "cropDpi": 100
+  },
+  {
+    "id": "audio",
+    "kind": "extracted",
+    "url": "https://arxiv.org/pdf/2501.17879v1",
+    "page": 2,
+    "figure": 1,
+    "crop": [
+      91,
+      84,
+      669,
+      191
+    ],
+    "alt": "Distributed speech coding pipeline from audio preprocessing through source coding and perceptual loss.",
+    "cropDpi": 100
+  },
+  {
+    "id": "pyramidtabnet",
+    "kind": "conceptual",
+    "basis": "Existing publication title. Multiscale document features mapped to table structure. The linked institutional PDF did not respond on 2026-12-14.",
+    "url": "https://tukl.seecs.nust.edu.pk/members/projects/conference/PyramidTabNet-Transformer-based-Table-Recognition-in-Image-based-Documents.pdf",
+    "alt": "Concept illustration of a document table, a feature pyramid, and recovered table cells."
+  }
+]

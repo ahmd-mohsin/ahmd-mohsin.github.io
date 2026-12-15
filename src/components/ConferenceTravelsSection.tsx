@@ -16,30 +16,46 @@ export function ConferenceTravelsSection() {
   const t = travels[current];
 
   return (
-    <Section id="travels" title="Conference Travels">
-      <figure>
-        <div className="aspect-[4/3] bg-[#F7F1E6] border border-[#D4CBBB]">
-          <img src={t.image} alt={t.event} className="w-full h-full object-contain" />
+    <Section id="travels" title="Notes from the road">
+      <figure className="grid overflow-hidden rounded-sm border border-[var(--c-rule)] bg-[var(--c-surface)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="flex h-[280px] items-center justify-center border-b border-[var(--c-rule)] bg-[var(--c-bg)] p-3 sm:h-[340px] md:border-b-0 md:border-r">
+          <img
+            src={t.image}
+            alt={`Conference photograph from ${t.event} in ${t.location}`}
+            className="h-full w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
-        <figcaption className="mt-3 text-center text-[0.95rem]">
-          <span className="font-medium">{t.event}</span>
-          <span className="meta">, {t.location}</span>
-          <br />
-          <span className="meta">{t.caption}</span>
+        <figcaption className="flex flex-col p-5 sm:p-6">
+          <div aria-live="polite" aria-atomic="true">
+            <p className="ui-sans mb-5 text-[14px] text-[var(--c-muted)]">Conference journal · {current + 1} / {travels.length}</p>
+            <h3 className="text-[25px] font-medium leading-tight">{t.event}</h3>
+            <p className="ui-sans mt-2 text-[14px] text-[var(--c-muted)]">{t.location}</p>
+            <p className="mt-4 text-[18px] leading-relaxed">{t.caption}.</p>
+          </div>
+          <div className="mt-auto pt-6">
+            <div className="flex items-center gap-1" role="group" aria-label="Choose a conference photograph">
+              {travels.map((travel, index) => (
+                <button
+                  key={travel.image}
+                  type="button"
+                  onClick={() => setCurrent(index)}
+                  aria-label={`Photograph ${index + 1}: ${travel.event}, ${travel.location}`}
+                  aria-pressed={current === index}
+                  className="flex h-7 w-7 items-center justify-center rounded-full"
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${current === index ? "bg-[var(--c-link)]" : "bg-[var(--c-rule)]"}`} />
+                </button>
+              ))}
+            </div>
+            <div className="ui-sans mt-3 flex items-center justify-between border-t border-[var(--c-rule)] pt-3 text-[14px]">
+              <button type="button" onClick={prev} className="link" aria-label="Previous conference photograph">Previous</button>
+              <button type="button" onClick={next} className="link" aria-label="Next conference photograph">Next</button>
+            </div>
+          </div>
         </figcaption>
       </figure>
-
-      <p className="mt-3 text-center text-[0.95rem]">
-        <button onClick={prev} className="link" aria-label="Previous">
-          ← previous
-        </button>
-        <span className="meta mx-3">
-          {current + 1} of {travels.length}
-        </span>
-        <button onClick={next} className="link" aria-label="Next">
-          next →
-        </button>
-      </p>
     </Section>
   );
 }

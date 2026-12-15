@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { blogPosts, paperPosts, type Post } from "@/lib/writing";
-import { Sprite, sprites } from "@/components/Sprite";
 
 export const metadata: Metadata = {
   title: "Writing — Muhammad Ahmed Mohsin",
@@ -8,68 +7,39 @@ export const metadata: Metadata = {
 };
 
 function PostItem({ post }: { post: Post }) {
-  const href = post.kind === "paper" ? `/papers/${post.slug}` : `/writing/${post.slug}`;
+  const href = post.kind === "paper" ? `/papers/${post.slug}/` : `/writing/${post.slug}/`;
   return (
-    <li className="mb-8">
-      <h2 className="text-[1.5rem] font-semibold leading-[1.25] mb-1">
-        <a href={href} className="link">
-          {post.title}
-        </a>
-      </h2>
-      <span className="meta text-[0.95rem] block">
-        {post.date}
-        {post.readingTime && <> · {post.readingTime}</>}
-        {post.kind === "paper" && post.venue && <> · {post.venue}</>}
-      </span>
-      <p className="mt-2">{post.description}</p>
+    <li className="border-t border-[var(--c-rule)] py-7 first:pt-5">
+      <p className="text-label mb-3 text-[var(--c-muted)]">{post.date}{post.readingTime && <> · {post.readingTime}</>}</p>
+      <h3 className="text-[1.5rem] font-medium leading-tight tracking-[-.02em]">
+        <a href={href} className="link">{post.title}</a>
+      </h3>
+      <p className="mt-3 text-[var(--c-muted)]">{post.description}</p>
     </li>
   );
 }
 
 export default function WritingIndex() {
   return (
-    <main className="column pt-10 pb-20">
-      <nav className="text-center mb-10">
-        <a
-          href="/"
-          className="italic text-[1.15rem] text-[#333333] underline decoration-1 underline-offset-[0.2em] hover:text-[#0056b3]"
-        >
-          Muhammad Ahmed Mohsin
-        </a>
+    <main className="column pb-16">
+      <nav className="site-nav" aria-label="Page navigation">
+        <a href="/" className="page-home-link"><span className="nav-mark">am.</span> Muhammad Ahmed Mohsin</a>
       </nav>
-
-      {/* Pixel-art wizard, writing. */}
-      <Sprite
-        sheet={sprites.wizardWriting}
-        width={224}
-        label="Pixel-art animation of a wizard writing a spell"
-        className="mx-auto mb-4"
-      />
-
-      <h1 className="text-center text-[2rem] sm:text-[2.5rem] font-normal leading-[1.2] mb-2">Writing</h1>
-      <p className="text-center italic opacity-75 mb-12">
-        Essays and paper write-ups on preference optimization, test-time scaling, and agents.
-      </p>
-
+      <header className="article-header mb-12">
+        <p className="section-kicker mb-4">Notes from my research</p>
+        <h1 className="text-[3rem] font-normal leading-tight mb-4">Writing</h1>
+        <p className="text-[1.15rem] text-[var(--c-muted)]">Essays and paper notes on how language models learn, reason, and act.</p>
+      </header>
       {blogPosts.length > 0 && (
-        <section className="mb-12">
-          <ul>
-            {blogPosts.map((p) => (
-              <PostItem key={p.slug} post={p} />
-            ))}
-          </ul>
+        <section className="mb-10" aria-labelledby="essays-heading">
+          <h2 id="essays-heading" className="section-heading">Essays</h2>
+          <ul>{blogPosts.map((post) => <PostItem key={post.slug} post={post} />)}</ul>
         </section>
       )}
-
       {paperPosts.length > 0 && (
-        <section>
-          <hr className="rule" />
-          <p className="meta text-center mb-8">Paper write-ups</p>
-          <ul>
-            {paperPosts.map((p) => (
-              <PostItem key={p.slug} post={p} />
-            ))}
-          </ul>
+        <section aria-labelledby="paper-notes-heading">
+          <h2 id="paper-notes-heading" className="section-heading">Paper notes</h2>
+          <ul>{paperPosts.map((post) => <PostItem key={post.slug} post={post} />)}</ul>
         </section>
       )}
     </main>

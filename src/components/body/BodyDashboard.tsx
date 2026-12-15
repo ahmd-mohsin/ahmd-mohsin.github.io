@@ -22,6 +22,7 @@ import {
 } from "@/lib/health";
 import {
   ACCENT,
+  ACCENT_MUTED,
   INK_SOFT,
   LINE,
   MUTED,
@@ -49,7 +50,7 @@ const RANGE_LABEL: Record<Range, string> = { W: "Week", M: "Month", ALL: "All" }
 
 function RangePills({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
-    <div className="ui-sans flex gap-[3px]">
+    <div className="ui-sans flex flex-wrap gap-[3px]" role="group" aria-label="Chart time range">
       {(Object.keys(RANGE_LABEL) as Range[]).map((r) => {
         const active = r === value;
         return (
@@ -57,10 +58,10 @@ function RangePills({ value, onChange }: { value: Range; onChange: (r: Range) =>
             key={r}
             onClick={() => onChange(r)}
             aria-pressed={active}
-            className="text-[11px] px-[11px] py-[6px] rounded-[3px] transition-colors"
+            className="text-[14px] px-[11px] py-[6px] rounded-[3px] transition-colors"
             style={{
               background: active ? INK_SOFT : "transparent",
-              color: active ? "#EFE6D5" : MUTED,
+              color: active ? "#f7f5ef" : MUTED,
             }}
           >
             {RANGE_LABEL[r]}
@@ -73,9 +74,9 @@ function RangePills({ value, onChange }: { value: Range; onChange: (r: Range) =>
 
 function Legend() {
   return (
-    <div className="ui-sans flex gap-4 text-[10px] mb-5" style={{ color: MUTED }}>
+    <div className="ui-sans mb-5 flex flex-wrap gap-x-4 gap-y-2 text-[14px]" style={{ color: MUTED }}>
       <span className="inline-flex items-center gap-[6px]">
-        <span className="inline-block w-4 border-t" style={{ borderColor: "#b49a78" }} /> Daily
+        <span className="inline-block w-4 border-t" style={{ borderColor: ACCENT_MUTED }} /> Daily
       </span>
       <span className="inline-flex items-center gap-[6px]">
         <span className="inline-block w-4 border-t-2 border-dashed" style={{ borderColor: ACCENT }} /> 7-day trend
@@ -96,8 +97,8 @@ type CardProps = {
 function Card({ label, value, unit, delta, detail, children }: CardProps) {
   return (
     <div className="min-w-0 pt-3 border-t" style={{ borderColor: LINE }}>
-      <div className="flex justify-between items-baseline gap-2">
-        <h3 className="ui-sans text-[12px] font-normal m-0" style={{ color: MUTED }}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+        <h3 className="ui-sans text-[14px] font-normal m-0" style={{ color: MUTED }}>
           {label}
         </h3>
         {delta && <Delta pct={delta.pct} goodWhen={delta.goodWhen} />}
@@ -105,14 +106,14 @@ function Card({ label, value, unit, delta, detail, children }: CardProps) {
       <p className="m-0 mt-1 text-[2.1rem] leading-[1.15] tracking-[-0.02em]" style={{ color: INK_SOFT }}>
         {value}
         {unit && (
-          <small className="ui-sans text-[11px] ml-1 tracking-normal" style={{ color: MUTED }}>
+          <small className="ui-sans text-[14px] ml-1 tracking-normal" style={{ color: MUTED }}>
             {unit}
           </small>
         )}
       </p>
       <div className="mt-3">{children}</div>
       {detail && (
-        <p className="ui-sans m-0 mt-[7px] text-[10px] leading-[1.4]" style={{ color: MUTED }}>
+        <p className="ui-sans m-0 mt-[7px] text-[14px] leading-[1.4]" style={{ color: MUTED }}>
           {detail}
         </p>
       )}
@@ -130,15 +131,15 @@ function CardGrid({ cards, figure }: { cards: ReactNode[]; figure?: ReactNode })
     return <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">{cards}</div>;
   }
   const rows = Math.ceil(cards.length / 2);
-  const ROW = ["sm:row-start-1", "sm:row-start-2", "sm:row-start-3", "sm:row-start-4", "sm:row-start-5"];
-  const SPAN = ["", "sm:row-span-1", "sm:row-span-2", "sm:row-span-3", "sm:row-span-4", "sm:row-span-5"];
+  const ROW = ["lg:row-start-1", "lg:row-start-2", "lg:row-start-3", "lg:row-start-4", "lg:row-start-5"];
+  const SPAN = ["", "lg:row-span-1", "lg:row-span-2", "lg:row-span-3", "lg:row-span-4", "lg:row-span-5"];
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_clamp(180px,30%,240px)_minmax(0,1fr)] gap-x-4 gap-y-8">
-      <div className={`order-first sm:order-none justify-self-center self-center sm:col-start-2 sm:row-start-1 ${SPAN[rows]}`}>
+    <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_180px_minmax(0,1fr)]">
+      <div className={`order-first justify-self-center self-center sm:col-span-2 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1 ${SPAN[rows]}`}>
         {figure}
       </div>
       {cards.map((c, i) => (
-        <div key={i} className={`min-w-0 ${i % 2 === 0 ? "sm:col-start-1" : "sm:col-start-3"} ${ROW[Math.floor(i / 2)]}`}>
+        <div key={i} className={`min-w-0 ${i % 2 === 0 ? "lg:col-start-1" : "lg:col-start-3"} ${ROW[Math.floor(i / 2)]}`}>
           {c}
         </div>
       ))}
@@ -330,14 +331,14 @@ export function BodyDashboard() {
   return (
     <div>
       {isSample && (
-        <p className="ui-sans text-[11px] italic mb-6" style={{ color: MUTED }}>
+        <p className="ui-sans text-[14px] italic mb-6" style={{ color: MUTED }}>
           Sample data — the Apple Watch export has not been ingested yet.
         </p>
       )}
 
       {/* Status line */}
-      <div className="ui-sans flex items-baseline gap-[9px] text-[11px] py-3" style={{ color: MUTED }}>
-        <span className="inline-block w-[5px] h-[5px] rounded-full translate-y-[-1px]" style={{ background: ACCENT }} />
+      <div className="ui-sans flex items-baseline gap-[9px] text-[14px] py-3" style={{ color: MUTED }}>
+        <span className="inline-block h-[5px] w-[5px] shrink-0 translate-y-[-1px] rounded-full" style={{ background: ACCENT }} />
         <span>
           Apple Watch · Updated {longDate(updated)}
           {watchSince ? ` · worn since ${shortDate(watchSince)}` : ""}
@@ -345,8 +346,8 @@ export function BodyDashboard() {
       </div>
 
       {/* Toolbar */}
-      <div className="flex justify-between items-center gap-4 mt-3 mb-3">
-        <p className="ui-sans text-[11px] m-0" style={{ color: MUTED }}>
+      <div className="mb-3 mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="ui-sans text-[14px] m-0" style={{ color: MUTED }}>
           {shortDate(startDate)} – {longDate(endDate)}
         </p>
         <RangePills value={range} onChange={setRange} />
@@ -354,9 +355,9 @@ export function BodyDashboard() {
       <Legend />
 
       {/* Running */}
-      <div className="flex justify-between items-baseline gap-4 mb-5">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h2 className="text-[1.5rem] font-semibold leading-tight m-0">Run 8 miles in under an hour</h2>
-        <p className="ui-sans text-[11px] m-0 whitespace-nowrap" style={{ color: MUTED }}>
+        <p className="ui-sans text-[14px] m-0 whitespace-nowrap" style={{ color: MUTED }}>
           {daysUntil(GOAL.deadline)} days left
         </p>
       </div>
@@ -383,7 +384,7 @@ export function BodyDashboard() {
 
       <CardGrid
         cards={bodyCards}
-        figure={<Sprite sheet={sprites.benchPress} width={230} label="Pixel-art me, bench pressing with a drink in reach" />}
+        figure={<Sprite sheet={sprites.benchPress} width={180} label="Pixel-art me, bench pressing with a drink in reach" />}
       />
 
       <hr className="rule my-12" />
@@ -392,7 +393,7 @@ export function BodyDashboard() {
       <h2 className="text-[1.5rem] font-semibold leading-tight mb-4">Recent runs</h2>
       <RecentRuns runs={runsAll.slice(-8).reverse()} />
 
-      <p className="ui-sans text-[10px] mt-10" style={{ color: MUTED }}>
+      <p className="ui-sans text-[14px] mt-10" style={{ color: MUTED }}>
         Runs from {runsData.source === "strava" ? "Strava" : "the Apple Watch"}; body metrics from Apple Health. Daily
         summaries only; nothing here identifies a location.
       </p>
@@ -405,7 +406,7 @@ function RecentRuns({ runs }: { runs: Run[] }) {
   return (
     <table className="w-full">
       <thead>
-        <tr className="ui-sans text-[11px] text-left" style={{ color: MUTED }}>
+        <tr className="ui-sans text-[14px] text-left" style={{ color: MUTED }}>
           <th className="font-normal pb-2">Date</th>
           <th className="font-normal pb-2 text-right">Miles</th>
           <th className="font-normal pb-2 text-right">Time</th>
@@ -419,7 +420,7 @@ function RecentRuns({ runs }: { runs: Run[] }) {
             <td className="py-1.5">
               {shortDate(r.date)}
               {r.name && (
-                <span className="ui-sans text-[10px] ml-2" style={{ color: MUTED }}>
+                <span className="ui-sans block pr-3 text-[14px] sm:ml-2 sm:inline" style={{ color: MUTED }}>
                   {r.name}
                 </span>
               )}
