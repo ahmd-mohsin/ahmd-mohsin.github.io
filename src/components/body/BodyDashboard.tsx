@@ -381,6 +381,10 @@ export function BodyDashboard() {
         Weight and body fat from the scale; resting heart rate, sleep, steps and energy from the Watch.
         The target is a lower body-fat percentage while keeping strength, not a number on the scale.
       </p>
+      <p className="ui-sans text-[14px] -mt-4 mb-7">
+        <a href="/body/gym/" className="link font-semibold">Open my gym log →</a>
+        <span style={{ color: MUTED }}> The weekly plan, exercise demos and set logging I use at the gym.</span>
+      </p>
 
       <CardGrid
         cards={bodyCards}

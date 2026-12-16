@@ -1,0 +1,88 @@
+/* Site theme for Formbook, layered over its own CSS.
+   Colours and type follow src/app/globals.css: cream paper, sage green,
+   EB Garamond headings, system sans for controls and numbers. */
+:root{
+ --ink:#282e29;--ink2:#36443a;--green:#3d644b;--lime:#dce7d7;--hint:#e6ede0;--paper:#f7f5ef;
+ --stroke:#dce1d5;--muted:#657066;--orange:#b5653d;--wash:#f1f0e8;--r:8px;
+ --surface:#fffdf8;--tint:#eef1e8;--pale:#e8f0de;
+ --serif:'EB Garamond',Georgia,'Times New Roman',serif;
+ --ui:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ font:15px/1.5 var(--ui);color:var(--ink);background:var(--paper);
+}
+body{background:var(--paper)}
+::selection{background:#dce7d7;color:#243a2a}
+a,.mini{color:var(--green)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+select,input,textarea{border-radius:6px;background:var(--surface);border-color:var(--stroke)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #3d644b24}
+
+/* Type */
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+h1,.wordmark{font-family:var(--serif);font-style:normal;text-transform:none;font-weight:500;letter-spacing:-.025em;line-height:1.1}
+h1{font-size:clamp(34px,4vw,48px)}
+h2{font-size:26px}h3{font-size:21px}h4{font-size:17px}
+.big{font-family:var(--ui);font-style:normal;text-transform:none;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kicker,.eyebrow{font-family:var(--ui)}
+.kicker{color:var(--green)}
+.kicker:before{transform:none;height:1px;width:22px;background:var(--green)}
+
+/* Header: light bar like the site nav, with the am. mark linking back */
+.bar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--stroke)}
+.bar .small{color:var(--muted)}
+.homelink{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1;color:var(--green);letter-spacing:-.05em;text-decoration:none;padding-right:14px;border-right:1px solid var(--stroke)}
+.mark{display:none}
+.wordmark{font-size:27px;color:var(--ink)}
+.navbtn{color:var(--muted);border-radius:6px;font-weight:500}
+.navbtn:hover,.navbtn.on{background:#eceee4;color:var(--ink)}
+.navbtn.on svg{color:var(--green)}
+#saved:before{background:#799176}
+
+/* Buttons */
+.button,.iconbtn{background:var(--surface);border-radius:6px;font-weight:600}
+.button:hover:not(:disabled),.iconbtn:hover:not(:disabled),.tile:hover,.day:hover,.filter:hover{background:#eef0e6}
+.dark,.dark:hover:not(:disabled),.lime{background:var(--green);color:var(--surface);border-color:transparent}
+.dark:hover:not(:disabled),.lime:hover:not(:disabled){background:#33553f}
+
+/* Highlight surfaces (timer, targets, selected day): sage green instead of near-black */
+.day.on,.day.on:hover{background:var(--green);border-color:var(--green);color:var(--surface)}
+.day.on .when,.day.on .when b{color:var(--pale)}
+.day.on small{color:#d3dccd}
+.day.done:after{background:var(--lime);color:var(--green)}
+.target,.clock,.statDark,.panel.statDark,.countdown,.toast{background:var(--green);color:var(--surface)}
+.clock.cool{background:#4f6f67}
+.target .big,.clock .big,.statDark .big,.timer.run,.countdown{color:var(--pale)}
+.statDark{color:var(--surface)}
+.target small,.clock .eyebrow,.statDark .eyebrow{color:#d3dccd}
+.timer{border-color:#ffffff40}
+.clock .iconbtn{color:var(--green)}
+.clock .lime,.target .lime{background:var(--surface);color:var(--green)}
+.clock .lime:hover:not(:disabled),.target .lime:hover:not(:disabled){background:#eef3ea}
+.toast,.countdown{border-radius:6px;box-shadow:0 8px 28px #282e2924}
+
+/* Panels, tiles and fills */
+.panel{background:var(--surface);border-color:var(--stroke);box-shadow:none}
+.day{background:var(--surface);border-radius:6px}
+.tile{border-radius:6px}
+.tile.active{background:#eef3ea;border-color:#c9d6c3}
+.thumb{background:#f0efe7;border-radius:5px}
+.active .thumb{background:#e1eadb}
+.aside,.budget,.status,.extraNote{background:var(--tint);color:#34463a;border-radius:6px}
+.stage{border-radius:6px;background:radial-gradient(ellipse at 50% 43%,#fbfaf5,#e9ebe1 93%)}
+.card canvas{border-radius:5px;background:linear-gradient(145deg,#fbfaf5,#e9ebe1)}
+.track{background:#ebeae2}
+.track i{background:#799176}
+.check{border-radius:6px;background:var(--wash)}
+.check.yes{background:var(--green);border-color:var(--green)}
+.setrow input{background:#fbfaf6}
+.setrow.complete input{background:#eef3ea;border-color:#c9d6c3}
+.cues li:before,.speed{background:#eceee4}
+.speed{border-radius:5px}
+.playDot,.rotrow.here,.stations button.sel{background:#e6ede0}
+.rotrow,.stations button{border-radius:5px}
+.filter{background:var(--surface)}
+.filter.on,.filter.on:hover{background:var(--green);color:var(--surface);border-color:var(--green)}
+.pill{background:#fffdf8d9}
+.none{background:#faf9f4;border-color:#d3d9cc;border-radius:6px}
+.info.warn{background:#f8efe4;border-color:#ead8c2}
+.layout .demo .cues,.layout .demo .movie,.coreLayout #coreList{background:var(--surface)}
+@media(max-width:760px){.homelink{font-size:21px;padding-right:10px}.wordmark{font-size:23px}}
