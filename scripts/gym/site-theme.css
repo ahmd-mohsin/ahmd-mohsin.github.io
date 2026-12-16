@@ -86,3 +86,23 @@ h2{font-size:26px}h3{font-size:21px}h4{font-size:17px}
 .info.warn{background:#f8efe4;border-color:#ead8c2}
 .layout .demo .cues,.layout .demo .movie,.coreLayout #coreList{background:var(--surface)}
 @media(max-width:760px){.homelink{font-size:21px;padding-right:10px}.wordmark{font-size:23px}}
+
+/* Exercise picker, choice bar and preview dialog (Formbook v4) */
+.choicebar{background:var(--green);color:var(--surface);border-radius:8px;box-shadow:0 6px 24px #282e2924}
+.choicebar span{color:#d3dccd}
+.choicebar .lime,.choicebar .dark{background:var(--surface);color:var(--green)}
+.pick{border-radius:6px}
+.pick:hover{background:#f4f3ec}
+.pick[aria-pressed=true]{background:#eef3ea;border-color:#c9d6c3}
+.pick[aria-pressed=true] .thumb{background:#e1eadb}
+.pick .thumb{background:#f0efe7}
+.pick em{color:var(--green)}
+.checkmark{border-radius:4px;background:var(--surface);border-color:#b9c3b2}
+.pickjump button{border-radius:5px;background:#e6ede0;color:#34463a}
+.pickjump button:active,.try:hover{background:#d8e3d2}
+.try{border-radius:6px}
+.pickset .small{background:var(--tint);border-radius:999px}
+.schedule details{background:var(--tint);border-radius:6px}
+dialog{border-radius:8px;background:var(--surface);box-shadow:0 15px 60px #282e2940}
+dialog::backdrop{background:#282e29a6;backdrop-filter:blur(3px)}
+.previewfoot{background:var(--surface)}

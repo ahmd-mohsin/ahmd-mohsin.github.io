@@ -29,7 +29,60 @@
 @media(max-width:410px){.coreLayout .clock{grid-template-columns:1fr 1fr;padding:10px;gap:2px 9px}.clock .big{font-size:30px}.clock .phaseText,.clock .phaseText b{font-size:10.5px}.coreLayout .clock .line{gap:4px}.clock .line .button{font-size:12px}}
 .budget{flex-wrap:wrap}.gymWrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.budget #gymControls{gap:9px}.budget #gymElapsed{flex:0 0 100%;font-weight:bold;font-size:14px}.budget #gymElapsed:empty{display:none}.budget .gymWrap .mini{font-size:13px}.budget #gymControls .ico{width:16px}.coreLayout #coreList{overflow-wrap:anywhere}
 @media(max-width:760px){.budget{display:flex;flex-wrap:wrap;gap:8px}.budget>.line{width:100%;display:flex;align-items:flex-start;gap:15px}.budget .gymWrap{width:100%;justify-content:space-between;gap:6px}.budget #gymControls{display:flex;width:auto}.budget .gymWrap .mini{font-size:12px}.budget #gymElapsed{font-size:13px}} 
-.extraNote{padding:12px 14px;margin:12px 0;border-radius:12px;background:#ecf6df;color:#264d38;font-size:13px}.extraNote p{margin:5px 0 9px}.rotrow{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:13px;border-radius:13px;background:var(--wash);font-size:13px}.rotrow .eyebrow{grid-column:1/-1}.rotrow b{color:var(--green);margin-right:5px}.rotrow.here{background:#e6f4d4}.rotrow.here .eyebrow{color:var(--green)}@media(max-width:590px){.rotrow{grid-template-columns:1fr}.list .tile{padding:9px}}
+.pickerhead,.quick,.choicebar,.picklink,.previewhead{display:flex;align-items:center;justify-content:space-between}
+.pickerhead{margin:22px 0 16px;flex-wrap:wrap}
+.pickerhead p,.pickhelp{font-size:14px;color:var(--muted);margin:6px 0 0}
+.quick{margin:4px 0;flex-wrap:wrap}.quick>*+*{margin-left:18px}.quick .mini{min-height:38px}.quick .button{font-size:13px}
+.pickgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+.pickset{padding:9px}.pickset h3{font-size:21px}.pickset>.between{padding:10px 10px 14px}
+.pickset .small{font-weight:bold;color:var(--green);background:var(--wash);border-radius:18px;padding:4px 11px}
+.pickrow{position:relative}.pickrow+.pickrow{margin-top:4px}
+.pick{width:100%;border-radius:13px;display:grid;grid-template-columns:22px 49px 1fr;gap:10px;align-items:center;text-align:left;border:1px solid transparent;padding:8px 47px 8px 10px;min-height:68px;line-height:1.2}
+.pick .thumb{height:49px;width:49px;background:#edf2ee}.picktext{font-size:14px;letter-spacing:-.012em}.picktext small{display:block;font-size:12px;margin-top:5px;font-weight:400;letter-spacing:0}
+.pick em{font-style:normal;color:#206347;font-weight:bold}
+.pick:hover{background:#f4f6f2}.pick[aria-pressed=true]{background:#eef7df;border-color:#c2dcab}.pick[aria-pressed=true] .thumb{background:#dcebcf}
+.checkmark{width:22px;height:22px;border-radius:7px;background:white;border:1.5px solid #afbeb2;display:grid;place-items:center;color:transparent}.checkmark .ico{width:15px;height:15px;stroke-width:3}
+.pick[aria-pressed=true] .checkmark{background:var(--green);border-color:var(--green);color:white}
+.try{width:40px;height:44px;position:absolute;top:50%;right:4px;transform:translateY(-50%);border-radius:10px;color:var(--green)}.try .ico{width:16px;height:16px}.try:hover{background:#dceaca}.try:focus-visible{outline-offset:-2px}
+.pickhelp{text-align:center;margin:16px auto 4px;max-width:840px}
+.choicebar{position:sticky;z-index:4;bottom:max(12px,env(safe-area-inset-bottom));background:var(--ink);border-radius:17px;padding:12px 15px 12px 22px;color:white;box-shadow:0 6px 26px #16392d29;margin:15px auto 4px;max-width:740px}
+.choicebar b{font-size:16px}.choicebar span{color:#c6d7ce;font-size:14px;margin-left:4px}
+.choicebar .button{padding:10px 20px;min-height:45px}
+.picklink{font-size:14px;margin:-4px 0 14px}.picklink span{color:var(--muted)}.picklink .button{min-height:36px;font-size:13px;padding:6px 13px}.picklink.more{font-size:13px}
+.schedule details{margin:8px 0;background:#f3f6f1;padding:8px 10px;border-radius:9px}.schedule summary{color:var(--green);font-weight:700}.schedule .mini{padding:5px 0}.schedule details p{margin:6px 0 9px}
+.info .week select{max-width:198px}.worktitle .mini{white-space:nowrap}
+dialog{border:0;padding:0;border-radius:20px;color:var(--ink);max-height:91vh;width:min(94vw,565px);box-shadow:0 15px 70px #152f295e;margin:auto;background:white}
+dialog:not([open]){display:none}dialog[open]{position:fixed;top:0;bottom:0;z-index:9;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0c201bb5;backdrop-filter:blur(3px)}.previewing{overflow:hidden}
+.previewhead{padding:18px 20px}.previewhead h2{font-size:22px;margin-top:4px}.previewhead .iconbtn{margin-left:12px}
+#preview .stage canvas{max-height:35vh;object-fit:contain}#preview .cues{padding:14px 20px}.previewfoot{position:sticky;bottom:0;background:white;border-top:1px solid var(--stroke);padding:12px 18px}
+.toast{z-index:15}.stagehead .pill{line-height:1.22}
+@media(max-width:1160px){.pickgroups{gap:10px}.pick{grid-template-columns:20px 41px 1fr;gap:8px;padding:8px 40px 8px 7px}.pick .thumb{width:41px;height:45px}.try{right:0}.pickset{padding:6px}.picktext{font-size:13.5px}.pickerhead p{max-width:500px}.checkmark{width:20px;height:20px}}
+@media(max-width:980px){.pickgroups{grid-template-columns:1fr}.pickset{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:10px}.pickset>.between{grid-column:1/-1;padding:8px 9px}.pickrow+.pickrow{margin:0}.pick{height:100%}.pickerhead p{max-width:none}.quick{margin:12px 0 0}.pickerhead{margin-top:16px}.info .week{width:100%;margin-top:10px}.info .week select{flex:1;max-width:none}.info>.between{flex-wrap:wrap}}
+@media(max-width:650px){.pickerhead h2{font-size:22px}.pickerhead p{font-size:13px}.pickerhead{margin:15px 0 12px}.quick{width:100%;display:grid;grid-template-columns:auto auto auto;gap:8px;margin:10px 0 0}.quick>*+*{margin:0}.quick .mini,.quick .button{font-size:12px}.quick .button{padding:6px 9px;min-height:37px}.quick .button .ico{display:none}.pickset{display:block;padding:7px}.pickset>.between{padding:8px 8px 10px}.pickrow+.pickrow{margin-top:3px}.pick{grid-template-columns:22px 48px 1fr;gap:10px;min-height:62px;padding:6px 45px 6px 9px}.try{right:3px}.pick .thumb{width:48px;height:48px}.picktext{font-size:14px}.pickset h3{font-size:19px}.choicebar{bottom:max(8px,env(safe-area-inset-bottom));padding:9px 10px 9px 14px;border-radius:15px}.choicebar span{display:block;font-size:12px;margin:0}.choicebar b{font-size:14px}.choicebar .button{font-size:13px;padding:8px 12px}.choicebar .button .ico{width:16px}.pickhelp{font-size:13px}.picklink{font-size:13px;margin:0 0 10px}.picklink .button{font-size:12px;padding:6px 9px}.picklink.more{font-size:12px}.worktitle .mini{font-size:12px}.foot{padding-bottom:36px}#preview .stage canvas{max-height:27vh}}
+@media(max-width:370px){.quick{gap:4px}.quick .mini,.quick .button{font-size:11.5px}.quick .button{padding:6px}.picklink span:not(:first-child){display:none}.choicebar .button .ico{display:none}.pick{gap:6px;grid-template-columns:20px 41px 1fr;padding-left:6px}.pick .thumb{width:41px;height:46px}.picktext{font-size:13.5px}.picklink.more .ico{display:none}}
+/* Keep compact controls readable in older embedded web views. */
+@supports not (aspect-ratio:1 / 1){
+ .brand .wordmark,.button .ico:first-child,.line>svg:first-child,.aside>.ico,.camera .ico,.navbtn .ico,.timer .ico,.thumb+.description,.day .what,.clock .line .iconbtn,.week select,.week .iconbtn:last-child,.history b,.history .ico,.kicker:before,.pill:before,.cues li:before,.player>*,.stations button span,.mark i+i,.gymWrap>.mini,#gymControls .mini+.mini{margin-inline-start:6px}
+ .button .ico:first-child,.line>svg:first-child,.camera .ico,.navbtn .ico,.timer .ico,.kicker:before,.pill:before,.cues li:before,.aside>.ico,.stations button span{margin-inline-start:0;margin-inline-end:7px}
+ .savebox .small,.budget>.line>b,.split span,.gymWrap>.mini,.history b,.line>.mini,.button .ico:last-child{margin-inline-end:12px}
+ .button .ico:last-child{margin-inline-end:0;margin-inline-start:7px}
+ .pagehead>div+div,.toolbar nav{margin-top:6px}.toolbar nav{margin-bottom:6px}.filters button{margin:0 6px 6px 0}.split span{margin-top:1px;margin-bottom:1px}
+ .gymWrap>.mini{margin-left:12px}.tile .description{margin-left:10px}.navbtn .ico{margin-right:7px}.clock .line>.button{width:auto;flex:1}
+ @media(max-width:760px){.day .what{margin:4px 0 0}.navbtn{padding:9px 4px}.layout .movie,.coreLayout #coreClock,.layout .log,.coreLayout #coreList,.coreLayout #log,.two>.stack,.guide>.panel,.selectMove,.layout>.log>.mobile{margin-bottom:12px}
+ .layout .stack.mobile,.layout .stack.desktoplist{display:none}.budget>.gymWrap{margin-top:8px}.gymWrap>.mini{margin:0}.selectMove select{margin:0 6px}.layout>.log>div,.coreLayout #coreClock,.coreLayout #coreList,.coreLayout #log,.layout .movie,.coreCues,.layout .cues{width:100%}.coreLayout .log{display:contents}.coreLayout .clock{width:100%}.layout .log .mobile{margin-top:12px}.foot .line{margin-top:9px}.week{margin-top:9px}}
+}
+@media(max-width:760px){.layout .log>div,.coreLayout #coreClock,.coreLayout #coreList,.coreLayout #log,.layout .movie,.coreCues,.layout .cues{width:100%}.coreLayout .log>.mobile{order:5}.coreLayout .clock .line .button{flex:1;width:auto}}
+.pickjump{display:none}.pickset{scroll-margin-top:59px}.picklink,.selectMove,.worktitle{scroll-margin-top:10px}
+.info .week select{max-width:240px}.week select{padding:8px}.pickrow{scroll-margin-bottom:92px}
+#importBackup{position:absolute;left:-9999px;width:1px;height:1px}.importLabel{display:inline-flex;margin:12px 0 3px;cursor:pointer;font-weight:700}
+#importBackup:focus+.importLabel{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:980px){.pickjump{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:auto auto auto;gap:6px;background:var(--paper);padding:8px 0;margin:-8px 0 4px}
+.pickjump button{border-radius:9px;background:#dfead9;min-height:37px;font-size:13px;color:#234c38;padding:5px 8px;line-height:1.2}
+.info .week select{max-width:none}.pickjump button:active{background:#c5ec9c}}
+@media(max-width:1100px){.info .week select{font-size:13px}.info>.between{flex-wrap:wrap}.info .week{margin:8px 0}}
+@media(max-width:460px){.pickjump button{font-size:12px;padding:5px}.week select,.info .week select{font-size:13px;padding:6px 3px}.pickerhead p{line-height:1.4}.pickerhead{margin:12px 0 10px}.quick{margin-top:6px}.pickerhead .quick .button{min-height:38px}}
+@media(max-width:360px){.week select,.info .week select{font-size:12px}.week .iconbtn{width:34px}.pickjump button{font-size:11.5px}.info .week{gap:3px}}
 /* Site theme for Formbook, layered over its own CSS.
    Colours and type follow src/app/globals.css: cream paper, sage green,
    EB Garamond headings, system sans for controls and numbers. */
@@ -118,6 +171,26 @@ h2{font-size:26px}h3{font-size:21px}h4{font-size:17px}
 .info.warn{background:#f8efe4;border-color:#ead8c2}
 .layout .demo .cues,.layout .demo .movie,.coreLayout #coreList{background:var(--surface)}
 @media(max-width:760px){.homelink{font-size:21px;padding-right:10px}.wordmark{font-size:23px}}
+
+/* Exercise picker, choice bar and preview dialog (Formbook v4) */
+.choicebar{background:var(--green);color:var(--surface);border-radius:8px;box-shadow:0 6px 24px #282e2924}
+.choicebar span{color:#d3dccd}
+.choicebar .lime,.choicebar .dark{background:var(--surface);color:var(--green)}
+.pick{border-radius:6px}
+.pick:hover{background:#f4f3ec}
+.pick[aria-pressed=true]{background:#eef3ea;border-color:#c9d6c3}
+.pick[aria-pressed=true] .thumb{background:#e1eadb}
+.pick .thumb{background:#f0efe7}
+.pick em{color:var(--green)}
+.checkmark{border-radius:4px;background:var(--surface);border-color:#b9c3b2}
+.pickjump button{border-radius:5px;background:#e6ede0;color:#34463a}
+.pickjump button:active,.try:hover{background:#d8e3d2}
+.try{border-radius:6px}
+.pickset .small{background:var(--tint);border-radius:999px}
+.schedule details{background:var(--tint);border-radius:6px}
+dialog{border-radius:8px;background:var(--surface);box-shadow:0 15px 60px #282e2940}
+dialog::backdrop{background:#282e29a6;backdrop-filter:blur(3px)}
+.previewfoot{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -129,8 +202,9 @@ h2{font-size:26px}h3{font-size:21px}h4{font-size:17px}
 <noscript><style>.savebox,.foot{display:none}</style></noscript>
 <main class="wrap" id="app"><section class="panel pad" style="margin:24px auto;max-width:720px"><h2>Gym log</h2><p style="margin-top:10px">Turn on JavaScript to log sets and see the exercise demos.</p></section></main>
 <footer class="wrap foot"><div id="notice"></div><div class="line"><button data-action="export" class="mini">Export CSV</button> · <button data-go="plan" class="mini">Saving &amp; help</button></div></footer>
+<dialog id="preview" aria-label="Exercise preview"></dialog>
 <div id="countdown" class="countdown"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="seed">{"uid":"base-151226","log":{},"body":{},"weeks":8,"changes":{},"last":0}</script>
+<script type="application/json" id="seed">{"uid":"base-151226","log":{},"body":{},"weeks":8,"defaults":{},"picks":{},"format":4,"last":0}</script>
 <script>
 'use strict';
 const START='2026-12-15';
@@ -298,23 +372,24 @@ move('onepush','Single-arm cable pushdown','Triceps','Triceps',cab,12,15,75,81,1
 unilateral.push('front','kick','onepush');
 const added=Object.keys(E).filter(k=>!priorExercises.includes(k));
 const shown=['seatpress','lat','front','revpec','upright','shrug','down','cabrow','pullup','pullover','hammer','bb','pec','cross','pushup','skull','kick','twentyone','ezcurl','ext','onepush'];
-const strengthAdditions={
- 0:['pec','cross','pec','pushup'],
- 2:['hammer','pullover','cabrow','ezcurl'],
- 3:['kick','front','onepush','skull'],
- 6:['shrug','pullup','revpec','hammer']
-};
-const blockNumber=n=>Math.floor(n/14)%4;
-const extraDefault=n=>strengthAdditions[n%7]?.[blockNumber(n)];
-const swapMap={ohp:['seatpress'],lat:['upright','front'],row:['cabrow'],rear:['revpec'],down:['pullup'],pressdown:['onepush','skull','kick'],ext:['onepush','skull','kick'],curl:['hammer','ezcurl','twentyone'],icurl:['hammer','ezcurl','twentyone']};
-for (const [k,rotation] of Object.entries(strengthAdditions)){
- let d=days[k];
- for(let sl of d.slots)if(swapMap[sl.id])sl.opts=[...sl.opts,...swapMap[sl.id]];
- const choices=([0,3].includes(+k)?['pec','cross','pushup','kick','front','skull','onepush','upright','seatpress']:['hammer','shrug','cabrow','pullup','revpec','pullover','ezcurl','twentyone']);
- d.slots.splice(4,0,{...slot(rotation[0],choices),extra:true});
+// Every instance of a weekday has the same exercise menu and starting sets.
+const chest=['Chest',['flat','inc','bb','ibb','pec','cross','pushup']];
+const delts=['Shoulders',['ohp','seatpress','lat','front','upright','rear','revpec','shrug']];
+const triceps=['Triceps',['pressdown','ext','skull','kick','onepush','close','iclose']];
+const back=['Back',['down','row','cabrow','pullup','pullover']];
+const biceps=['Biceps',['icurl','curl','hammer','spider','single','barcurl','ezcurl','twentyone']];
+const rearGroup=['Rear delts & traps',['rear','revpec','shrug']];
+const dayMenus={0:[chest,delts,triceps],2:[back,biceps,rearGroup],3:[delts,chest,triceps],6:[back,rearGroup,biceps]};
+for(const [i,groups] of Object.entries(dayMenus)){
+ const d=days[i];
+ d.starters=d.slots.slice(0,4).map(s=>s.id);
+ d.groups=groups;
+ d.ids=groups.flatMap(g=>g[1]);
+ d.slots=[...d.ids.map(id=>slot(id)),d.slots[d.slots.length-1]];
 }
-days[6].note='Start with the supported row. Keep your regular curl consistent to compare sessions. The fifth lift is optional.';
-
+days[0].note='Warm up for 5 minutes. Include one or two light practice sets in the lifting block. Keep time for core.';
+days[6].note='Start with a supported row if you picked one. Keep your curl setup consistent when comparing results.';
+const fullDays=['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Monday'];
 
 /* Local orthographic renderer. The articulated model is measured in metres. */
 const pi=Math.PI, D=pi/180, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), X=[1,0,0],Y=[0,1,0],Z=[0,0,1],O=[0,0,0];
@@ -730,9 +805,9 @@ const icons={work:'M3 7v10m4-13v16M1 12h22M17 4v16m4-13v10',guide:'M5 3h14a2 2 0
 function icon(id){return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${id==='pause'?3:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`}
 const ib=(action,label,ico,disabled=false)=>`<button class="iconbtn" data-action="${action}" aria-label="${label}" title="${label}" ${disabled?'disabled':''}>${icon(ico)}</button>`;
 function options(items,value){return items.map(([v,n])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(n)}</option>`).join('')}
-const seed=JSON.parse($('seed').textContent),storageKey='formbook-v1-'+seed.uid;
-let S=seed,localOK=true;
-try{const stored=localStorage.getItem(storageKey);if(stored)S=JSON.parse(stored);localStorage.setItem(storageKey,JSON.stringify(S))}catch{localOK=false}
+const seed=JSON.parse($('seed').textContent),storageKey='formbook-v4-'+seed.uid;
+let S=normalizePlan(seed),localOK=true;
+try{const stored=localStorage.getItem(storageKey)||localStorage.getItem('formbook-v1-'+seed.uid);if(stored)S=normalizePlan(JSON.parse(stored));localStorage.setItem(storageKey,JSON.stringify(S))}catch{localOK=false}
 function storageMessage(){
  $('saved').textContent=localOK?'Saved locally':'Use Save a copy';
  $('notice').textContent=localOK?'Entries stay in this browser. Use Save a copy after each workout to keep a portable backup.':'Browser storage unavailable. Use Save a copy before closing to keep your entries.';
@@ -757,7 +832,7 @@ function csv(){
  for(let n=0;n<S.weeks*7;n++){
   let w=Math.floor(n/7),d=days[n%7];
   if(n%7===0&&S.body[w]){let b=S.body[w];rows.push([iso(n),w+1,'Check-in','','','','','','','','','','',b.kg,b.waist,b.chest,b.arm,b.energy,b.memo])}
-  d.slots.forEach((slot,j)=>{
+  activeSlots(n).forEach(j=>{
    let e=at(n,j),l=read(n,j);
    l.sets.forEach((s,k)=>{if(s.r||s.w||s.ok||(!k&&(l.note||l.rir)))rows.push([iso(n),w+1,d.kind,e.name,k+1,s.w,e.unit,e.unit===mins?'':s.r,unilateral.includes(e.id)?'Yes':'',e.unit===mins?s.r:'',s.ok?'Yes':'No',effort(l.rir),l.note,'','','','','',''])});
   });
@@ -769,85 +844,227 @@ let tt;function toast(t){$('toast').textContent=t;clearTimeout(tt);tt=setTimeout
 const asDate=n=>new Date(Date.parse(START+'T12:00:00Z')+86400000*n),iso=n=>asDate(n).toISOString().slice(0,10),dt=(n,opts={month:'short',day:'numeric'})=>asDate(n).toLocaleDateString('en-US',{...opts,timeZone:'UTC'});
 const now=new Date(),today=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.parse(START+'T00:00:00Z'))/86400000);
 let index=clamp(today>=0&&today<S.weeks*7?today:S.last,0,S.weeks*7-1),slotIndex=0,page='work',filter='All',guideId=null,metric='flat';
-const week=()=>Math.floor(index/7),day=()=>days[index%7],idkey=(n,j)=>n+'-'+(days[n%7].slots[j]?.id==='daily'?'core':isExtra(n,j)?'extra':j);
-
-function occupied(l){return !!(l&&(l.note||l.rir||l.sets.some(s=>s.ok||s.r||s.w)))}
-function isExtra(n,j){return !!days[n%7].slots[j]?.extra}
-function defaultMove(n,j){return isExtra(n,j)?extraDefault(n):days[n%7].slots[j].id}
-function skipExtra(){
- const l=edit();
- if(occupied(l)){toast('Keep recorded work. Skip only an empty extra lift.');return}
- l.skip=!l.skip;save();render();toast(l.skip?'Extra skipped for this date.':'Extra restored.')
+const week=()=>Math.floor(index/7),day=()=>days[index%7];
+function idkey(n,j){
+ const d=days[n%7],id=d.slots[j].id;
+ return n+'-'+(id==='daily'?'core':d.groups?id:j)
 }
-function availableHere(id,n,j){
- return !days[n%7].slots.some((s,k)=>k!==j&&s.id!=='daily'&&at(n,k).id===id&&!read(n,k).skip)
+function occupied(l){return !!(l&&(l.note||l.rir||l.sets.some(s=>s.ok||s.r||s.w)))}
+function picks(n=index){
+ const d=days[n%7],t=S.defaults[n%7];
+ return S.picks[n]||(t&&n>=t.from?t.ids:d.starters)||[]
+}
+function activeSlots(n=index){
+ const d=days[n%7];
+ return d.groups?[...picks(n).map(id=>d.ids.indexOf(id)),d.slots.length-1]:d.slots.map((_,j)=>j)
+}
+function chooseFor(n,ids){
+ const data=days[n%7];
+ const saved=data.ids.filter(id=>occupied(S.log[n+'-'+id]));
+ S.picks[n]=[...new Set([...ids.filter(id=>data.ids.includes(id)),...saved])];
+ save()
+}
+let choosing=!!day().groups;
+function showDay(n,j=null){
+ index=clamp(n,0,S.weeks*7-1);
+ choosing=!!day().groups&&j==null;
+ slotIndex=j==null?activeSlots()[0]:j;
+}
+function repeatChoices(){
+ const d=index%7;
+ const previous=S.defaults[d];
+ if(previous){
+  for(let n=previous.from;n<index;n+=7)if(!S.picks[n])S.picks[n]=[...previous.ids]
+ }
+ S.defaults[d]={from:index,ids:[...picks()]};S.picks[index]=[...picks()];save();render();
+ toast('Saved for future '+fullDays[d]+'s. Dates you already edited stay as they are.')
+}
+function toggleChoice(id){
+ if(!day().ids.includes(id))return;
+ if(occupied(S.log[index+'-'+id])){toast('This lift has entries. Clear them in your workout before removing it.');return}
+ let list=picks();
+ chooseFor(index,list.includes(id)?list.filter(v=>v!==id):[...list,id]);
+ slotIndex=activeSlots()[0];
+ updateMenu()
 }
 function placeLabel(i,j,e){
- const n=7*week()+i,sl=days[i].slots[j];
- if(sl.id==='daily')return 'View in core';
- if(at(n,j).id===e.id)return 'Open';
- return sl.extra?'Use as extra':'Swap for '+at(n,j).name
+ const n=7*week()+i,d=days[i];
+ if(d.slots[j].id==='daily')return 'View in core';
+ return d.groups&&!picks(n).includes(e.id)?'Add to workout':'Open'
 }
-function cyclePanel(){
- return `<div class="panel pad info"><div class="between"><h2>Fifth lift rotation</h2><button data-action="whatsnew" class="mini">17 demos ${icon('next')}</button></div>
- <p>Keep your four regular lifts. The fifth lift fits inside the same 40 minutes and changes every two weeks. Start with one set. From week 3 use up to two if you have time and feel recovered. Go straight to core if you reach minute 45.</p>
- <p>Use <b>Swap</b> on lift five to pick any of the extras for that day. The other lifts stay on your schedule. If time is tight, choose <b>Skip extra</b>. The skipped set will stay out of your totals.</p>
- ${[0,1,2,3].map(b=>`<div class="rotrow ${blockNumber(index)===b?'here':''}"><div class="eyebrow">Weeks ${2*b+1}–${2*b+2}${blockNumber(index)===b?' · Selected':''}</div>
- ${[0,2,3,6].map(k=>`<div><b>${days[k].name}</b> ${E[strengthAdditions[k][b]].name}</div>`).join('')}</div>`).join('')}
- <p>After week 8, the rotation repeats. The seated shoulder press, wide-grip upright row and barbell 21s are available through <b>Swap</b>. Use a single set for 21s. On pull-ups or push-ups, finish with about two clean reps left.</p></div>`
+function setForWeek(){
+ return fullDays[index%7]+'s'
+}
+function pickSummary(){
+ const count=picks().length;
+ return (count===1?'1 lift':count+' lifts')+' selected'
+}
+function menuItem(id){
+ const e=E[id],j=day().ids.indexOf(id),l=read(index,j),selected=picks().includes(id);
+ return `<div class="pickrow"><button class="pick" data-pick="${id}" aria-pressed="${selected}" aria-label="${esc(e.name)}">
+ <span class="checkmark">${icon('check')}</span><canvas aria-hidden="true" class="thumb" data-move="${id}" width="135" height="145"></canvas>
+ <span class="picktext">${e.name}<small>${prescription(e,l)}${occupied(l)?' · Logged':added.includes(id)?' · <em>New</em>':''}</small></span></button>
+ <button class="try" data-preview="${id}" aria-label="Preview ${e.name}" title="Preview movement">${icon('play')}</button></div>`
+}
+function choiceBar(){
+ return `<div class="choicebar"><div><b id="pickCount">${pickSummary()}</b><span> + 25 min core</span></div>
+ <button class="button lime" data-action="openPicks">Open workout ${icon('arrow')}</button></div>`
+}
+function pickMenu(){
+ const d=day(),weekday=setForWeek(),all=d.ids.length;
+ return `<section class="selection">
+ <div class="pickerhead"><div><h2>Choose your lifts</h2>
+ <p>All ${all} options are here every week. Tap a lift to add or remove it. Use the play button to preview it.</p></div>
+ <div class="quick"><button class="mini" data-action="basePicks">Original four</button><button class="mini" data-action="clearPicks">Clear picks</button>
+ <button class="button" data-action="repeatPicks" title="Use these picks on future ${weekday} you have not edited">${icon('plan')} Repeat on ${weekday}</button></div></div>
+ <div class="pickjump" aria-label="Jump to muscle group">${d.groups.map(([g],i)=>`<button data-jump="${i}">${g}</button>`).join('')}</div>
+ <div class="pickgroups">${d.groups.map(([group,ids],i)=>`<section id="group${i}" class="panel pickset"><div class="between"><h3>${group}</h3><span class="small" data-tally="${ids.join(',')}">${ids.filter(id=>picks().includes(id)).length} / ${ids.length}</span></div>${ids.map(menuItem).join('')}</section>`).join('')}</div>
+ <p class="pickhelp">Only your picks count. Allow 40 minutes for lifts and rests. Repeat applies to future ${weekday} you haven’t edited.</p>
+ ${choiceBar()}</section>`
+}
+function updateMenu(){
+ const pm=picks();
+ for(const el of document.querySelectorAll('[data-pick]'))el.setAttribute('aria-pressed',String(pm.includes(el.dataset.pick)));
+ for(const el of document.querySelectorAll('[data-tally]')){
+  const ids=el.dataset.tally.split(',');
+  el.textContent=ids.filter(id=>pm.includes(id)).length+' / '+ids.length
+ }
+ if($('pickCount'))$('pickCount').textContent=pickSummary();
+ const daysEl=document.querySelector('.days');if(daysEl)daysEl.outerHTML=calendar()
+}
+let beforePreview=null;
+function showPreview(id,button){
+ if(!day().ids.includes(id))return;
+ beforePreview=button;
+ const e=E[id],selected=picks().includes(id),dialog=$('preview');
+ dialog.innerHTML=`<div class="between previewhead"><div><div class="eyebrow">${e.group}</div><h2>${e.name}</h2></div>${ib('closePreview','Close preview','close')}</div>
+ ${movie(e)}${cues(e)}<div class="previewfoot"><button class="button dark full" data-action="pickPreview" data-id="${id}">${selected?'Remove from workout':'Add to workout'} ${icon(selected?'close':'plus')}</button></div>`;
+ if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+ document.body.classList.add('previewing');
+ startMotion(e)
+}
+function hidePreview(){
+ const el=$('preview');motion=null;
+ if(el.close)el.close();else el.removeAttribute('open');
+ el.innerHTML='';document.body.classList.remove('previewing');
+ if(beforePreview&&beforePreview.focus)beforePreview.focus({preventScroll:true});
+ beforePreview=null
+}
+function startPicks(){
+ const slots=activeSlots();choosing=false;
+ slotIndex=slots.find(j=>!done(read(index,j)))??slots[0];
+ render(true);focusWorkout()
+}
+function focusWorkout(){
+ if(page!=='work'||choosing||!window.matchMedia('(max-width: 760px)').matches)return;
+ const elem=document.querySelector('.picklink')||document.querySelector('.selectMove');
+ if(elem)elem.scrollIntoView({block:'start'})
+}
+function resetPicks(base){
+ chooseFor(index,base?day().starters:[]);slotIndex=activeSlots()[0];updateMenu();
+ if(picks().some(id=>occupied(S.log[index+'-'+id])))toast('Your recorded lifts stayed in the session.')
+}
+
+// Convert earlier saved files once. The old fifth exercise must retain its identity
+// when a backup contains weight or rep entries without an explicit exercise name.
+function normalizePlan(src){
+ if(!src||!src.log||!src.body||!Number.isInteger(src.weeks)||src.weeks<8||src.weeks>520)throw Error('Invalid backup');
+ const out={uid:src.uid,weeks:src.weeks,last:Number.isInteger(src.last)?src.last:0,format:4,log:{},body:{},picks:{},defaults:{}};
+ const number=x=>typeof x==='string'&&(x===''||(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&+x<=100000));
+ const clean=l=>{
+  if(!l||l.skip||!Array.isArray(l.sets)||!l.sets.length||l.sets.length>4||!l.sets.every(s=>s&&number(s.w)&&number(s.r)&&typeof s.ok==='boolean'))return null;
+  return {sets:l.sets.map(s=>({w:s.w,r:s.r,ok:s.ok})),note:typeof l.note==='string'?l.note:'',rir:['easy','two','one','max','form'].includes(l.rir)?l.rir:''}
+ };
+ const oldExtra={0:['pec','cross','pec','pushup'],2:['hammer','pullover','cabrow','ezcurl'],3:['kick','front','onepush','skull'],6:['shrug','pullup','revpec','hammer']};
+ const validIds=(d,list)=>Array.isArray(list)?[...new Set(list.filter(id=>d.ids.includes(id)))]:null;
+ for(let i=0;i<7;i++){
+  const d=days[i],t=src.defaults?.[i];
+  if(d.groups&&t&&Number.isInteger(t.from)&&t.from>=0&&t.from%7===i&&Array.isArray(t.ids))out.defaults[i]={from:t.from,ids:validIds(d,t.ids)};
+ }
+ for(let n=0;n<src.weeks*7;n++){
+  const i=n%7,d=days[i];
+  const get=k=>clean(src.log[n+'-'+k]);
+  const coreLog=get('core');
+  if(coreLog)out.log[n+'-core']=coreLog;
+  if(!d.groups){
+   d.slots.slice(0,-1).forEach((sl,j)=>{let l=get(j);if(l)out.log[n+'-'+j]=l});
+  }else{
+   const template=out.defaults[i];
+   let picked=validIds(d,src.picks?.[n]),recorded=[];
+   if(src.format===4){
+    for(const id of d.ids){
+     const l=get(id);if(!l)continue;
+     out.log[n+'-'+id]=l;if(occupied(l))recorded.push(id)
+    }
+   }else{
+    let list=[];
+    for(const k of [0,1,2,3,'extra']){
+     const changed=src.changes?.[n+'-'+k];
+     const l=get(k);
+     if(k==='extra'&&(!l||!occupied(l))&&!changed)continue;
+     if(k==='extra'&&src.log[n+'-extra']?.skip)continue;
+     const id=changed||(k==='extra'?oldExtra[i][Math.floor(n/14)%4]:d.starters[k]);
+     if(!d.ids.includes(id))continue;
+     list.push(id);
+     if(l){out.log[n+'-'+id]=l;if(occupied(l))recorded.push(id)}
+    }
+    if(recorded.length||list.join()!==d.starters.join())picked=[...new Set(list)]
+   }
+   if(picked||recorded.length||coreLog)out.picks[n]=[...new Set([...(picked||(template&&n>=template.from?template.ids:d.starters)),...recorded])];
+  }
+  if(i===0&&src.body[n/7]){
+   const a=src.body[n/7],b={};
+   for(const k of ['arm','chest','waist','kg'])if(number(a[k]))b[k]=a[k];
+   for(const k of ['energy','memo'])if(typeof a[k]==='string')b[k]=a[k];
+   if(Object.keys(b).length)out.body[n/7]=b
+  }
+ }
+ return out
 }
 function mergePrevious(rawHTML){
  const m=rawHTML.match(/<script[^>]*\bid=["']seed["'][^>]*>([\s\S]*?)<\/script>/i);
- if(!m||!rawHTML.includes("const START='2026-12-15'"))throw new Error('Please select an earlier Formbook HTML backup for this plan.');
- const prior=JSON.parse(m[1]);
- if(!prior.log||!prior.body||!prior.changes||!Number.isInteger(prior.weeks)||prior.weeks<8||prior.weeks>520)throw new Error('Unrecognized backup.');
- let log={},body={},changes={},count=0;
- const validNumber=x=>typeof x==='string'&&(x===''||(/^\d*\.?\d+$/.test(x)&&Number.isFinite(+x)&&+x<=100000));
- for(let n=0;n<prior.weeks*7;n++){
-  const d=days[n%7];
-  d.slots.forEach((sl,j)=>{
-   const k=idkey(n,j),l=prior.log[k],swap=prior.changes[k];
-   if(!l||occupied(S.log[k])||S.log[k]?.skip||S.changes[k])return;
-   if(swap&&(!sl.opts.includes(swap)||sl.id==='daily'))return;
-   if(!Array.isArray(l.sets)||l.sets.length<1||l.sets.length>4||!l.sets.every(x=>validNumber(x.w)&&validNumber(x.r)&&typeof x.ok==='boolean'))return;
-   if(!occupied(l)&&!l.skip)return;
-   log[k]={sets:l.sets.map(x=>({w:x.w,r:x.r,ok:x.ok})),note:typeof l.note==='string'?l.note:'',rir:effortOpts.some(([v])=>v===l.rir)?l.rir:'',skip:!!l.skip&&!!sl.extra};
-   if(swap)changes[k]=swap;count++
-  });
-  const w=n/7;
-  if(Number.isInteger(w)&&prior.body[w]&&!S.body[w]){
-   const a=prior.body[w],b={};
-   for(const k of ['arm','chest','waist','kg'])if(validNumber(a[k]))b[k]=a[k];
-   for(const k of ['energy','memo'])if(typeof a[k]==='string')b[k]=a[k];
-   if(Object.keys(b).length){body[w]=b;count++}
+ if(!m||!rawHTML.includes("const START='2026-12-15'"))throw Error('Wrong plan');
+ const prior=normalizePlan(JSON.parse(m[1]));
+ let count=0;
+ for(const [i,t] of Object.entries(prior.defaults))if(!S.defaults[i]){S.defaults[i]=t;count++}
+ for(const [n,list] of Object.entries(prior.picks))if(!S.picks[n]){S.picks[n]=list;count++}
+ for(const [key,l] of Object.entries(prior.log)){
+  if(occupied(S.log[key]))continue;
+  const [ns,id]=key.split('-'),n=+ns,d=days[n%7];
+  if(d.groups&&id!=='core'&&!picks(n).includes(id)){
+   if(!occupied(l))continue;
+   S.picks[n]=[...picks(n),id]
   }
+  if(S.log[key]&&!occupied(l))continue;
+  S.log[key]=l;count++
  }
- if(count){
-  Object.assign(S.log,log);Object.assign(S.body,body);Object.assign(S.changes,changes);S.weeks=Math.max(S.weeks,prior.weeks);save()
- }
+ for(const [w,b] of Object.entries(prior.body))if(!S.body[w]){S.body[w]=b;count++}
+ if(prior.weeks>S.weeks){S.weeks=prior.weeks;count++}
+ if(count)save();
  return count
 }
+
 async function importPrevious(file){
  try{
-  const count=mergePrevious(await file.text());render();
+  const count=mergePrevious(await file.text());showDay(index);render();
   toast(count?'Imported '+count+' records. Existing entries were kept.':'No additional entries in this copy.')
  }catch{toast('Select a saved Formbook HTML copy from the same eight-week plan.')}
 }
 
 
-function at(n,j){let sl=days[n%7].slots[j];return sl.id==='daily'?dailyCore:E[S.changes[idkey(n,j)]||defaultMove(n,j)]}
+function at(n,j){const id=days[n%7].slots[j].id;return id==='daily'?dailyCore:E[id]}
 const weighted=e=>e.unit!==body&&e.unit!==mins;
-function initLog(n,j){const e=at(n,j),sl=days[n%7].slots[j];return {sets:Array.from({length:e.unit===mins||e.id==='twentyone'||(sl.extra&&n<14)?1:(n>=14&&sl.build?3:2)},()=>({w:'',r:'',ok:false})),rir:'',note:''}}
+function initLog(n,j){const e=at(n,j);return {sets:Array.from({length:e.unit===mins||e.id==='twentyone'?1:2},()=>({w:'',r:'',ok:false})),rir:'',note:''}}
 const read=(n,j)=>S.log[idkey(n,j)]||initLog(n,j);
-function edit(){let k=idkey(index,slotIndex);return S.log[k]||(S.log[k]=initLog(index,slotIndex))}
+function edit(){if(day().groups&&!S.picks[index])S.picks[index]=[...picks()];let k=idkey(index,slotIndex);return S.log[k]||(S.log[k]=initLog(index,slotIndex))}
 const current=()=>at(index,slotIndex),curLog=()=>read(index,slotIndex),done=l=>l.sets.every(s=>s.ok);
 function count(n){
- let total=0,ok=0;days[n%7].slots.forEach((_,j)=>{let l=read(n,j);if(l.skip)return;total+=l.sets.length;ok+=l.sets.filter(s=>s.ok).length});return {ok,total,all:ok>0&&ok===total}
+ let total=0,ok=0;activeSlots(n).forEach(j=>{let l=read(n,j);total+=l.sets.length;ok+=l.sets.filter(s=>s.ok).length});return {ok,total,all:ok>0&&ok===total}
 }
 const effortOpts=[['','Choose after your last set'],['easy','3+ good reps left'],['two','2 good reps left'],['one','1 good rep left'],['max','No reps left'],['form','Form slipped or pain']];
 const effort=v=>v?effortOpts.find(o=>o[0]===v)?.[1]||'':'';
 const perSide=e=>unilateral.includes(e.id)?' / side':'';
-function prescription(e,l){if(l.skip)return 'Skipped today';if(e.id==='twentyone')return '1 × 21';if(e.unit===mins&&e.lo===e.hi)return e.lo+' min';return (e.unit===mins?'':l.sets.length+' × ')+e.lo+'–'+e.hi+(e.unit===mins?' min':perSide(e))}
+function prescription(e,l){if(e.id==='twentyone')return '1 × 21';if(e.unit===mins&&e.lo===e.hi)return e.lo+' min';return (e.unit===mins?'':l.sets.length+' × ')+e.lo+'–'+e.hi+(e.unit===mins?' min':perSide(e))}
 function liftHistory(id,until=S.weeks*7){
  let a=[];for(let n=0;n<until;n++)days[n%7].slots.forEach((_,j)=>{
   let e=at(n,j);if(e.id!==id)return;let l=read(n,j),sets=l.sets.filter(s=>s.ok);
@@ -869,9 +1086,6 @@ function recommend(e,l,previous){
  if(e.id==='pullup')return ['Consistent setup','Keep the same assistance while you build reps. Log support in Notes and avoid grinding the last rep.'];
  if(!weighted(e))return ['Quality first',qualifies(e,l)?'Keep the reps controlled. Pause briefly at the hardest point if comfortable.':'Build toward '+e.hi+' reps without losing control.'];
  let p=previous?.l;
- if(qualifies(e,l)&&qualifies(e,p)&&week()===1&&day().slots[slotIndex]?.build&&l.sets.length===2&&p.sets.length===2&&+l.sets[0].w===+p.sets[0].w){
-   return ['Change one thing at a time','Week 3 adds a set to this slot. Hold the weight while you try the extra set, or keep two sets and try a small increase if recovered.'];
- }
  if(qualifies(e,l)&&qualifies(e,p)&&l.sets.length>=p.sets.length&&+l.sets[0].w===+p.sets[0].w&&+l.sets[0].w>0){
    let w=+l.sets[0].w;
    return ['Ready to try a small increase','Two controlled sessions at '+w+' '+e.unit+'. If recovered, try the smallest increase available (up to about 10%) and start at '+e.lo+' reps. If the jump is larger, hold here.'];
@@ -935,23 +1149,35 @@ function calendar(){
  return `<div class="days">${days.map((d,j)=>{let n=week()*7+j;return `<button aria-label="${dt(n)} ${d.kind}" data-day="${n}" class="day ${n===index?'on':''} ${count(n).all?'done':''}" aria-pressed="${n===index}"><span class="when">${d.name}<b>${dt(n,{day:'numeric'})}</b></span><span class="what">${d.kind}<small>${d.short}</small></span></button>`}).join('')}</div>`
 }
 function sessionList(){
- let d=day(),c=count(index);
+ const c=count(index);
  return `<div class="panel list"><div class="listHead"><div class="between"><h3>Session</h3><span class="small">${c.ok} / ${c.total} entries</span></div><div class="track"><i style="width:${100*c.ok/c.total}%"></i></div></div>`+
- d.slots.map((_,j)=>{
+ activeSlots().map(j=>{
  let e=at(index,j),l=read(index,j);
- return `<button class="tile ${j===slotIndex?'active':''}" data-slot="${j}" aria-pressed="${j===slotIndex}"><canvas data-move="${e.id==='daily'?daily(index).ids[0]:e.id}" class="thumb" width="135" height="145"></canvas><span class="description">${e.name}<small>${isExtra(index,j)?'Extra · ':''}${prescription(e,l)}</small></span>${done(l)?icon('check'):j===slotIndex?icon('next'):''}</button>`
+ return `<button class="tile ${j===slotIndex?'active':''}" data-slot="${j}" aria-pressed="${j===slotIndex}"><canvas data-move="${e.id==='daily'?daily(index).ids[0]:e.id}" class="thumb" width="135" height="145"></canvas><span class="description">${e.name}<small>${prescription(e,l)}</small></span>${done(l)?icon('check'):j===slotIndex?icon('next'):''}</button>`
  }).join('')+'</div>'
 }
 function mobileSelect(){
- return `<div class="line mobile selectMove">${ib('prevEx','Previous exercise','prev',slotIndex===0)}<select id="movePick" aria-label="Exercise in session">${options(day().slots.map((s,j)=>[j,(done(read(index,j))?'✓ ':'')+(s.extra?(read(index,j).skip?'Skipped · ':'Extra · '):(j+1)+'. ')+at(index,j).name]),slotIndex)}</select>${ib('nextEx','Next exercise','next',slotIndex===day().slots.length-1)}</div>`
+ if(day().slots.length===1)return '';
+ const slots=activeSlots(),pos=slots.indexOf(slotIndex);
+ return `<div class="line mobile selectMove">${ib('prevEx','Previous exercise','prev',pos<=0)}<select id="movePick" aria-label="Exercise in session">${options(slots.map((j,k)=>[j,(done(read(index,j))?'✓ ':'')+(k+1)+'. '+at(index,j).name]),slotIndex)}</select>${ib('nextEx','Next exercise','next',pos===slots.length-1)}</div>`
 }
+function pickerLink(){
+ if(day().groups){
+  return `<div class="picklink"><div><b>${pickSummary()}</b><span> · ${day().ids.length} options</span></div><button class="button" data-action="editPicks">${icon('swap')} Choose lifts</button></div>`
+ }
+ let n=index+1;
+ while(n<S.weeks*7&&!days[n%7].groups)n++;
+ if(n>=S.weeks*7)return '';
+ return `<div class="picklink more"><span>Next lift day · ${days[n%7].name} ${dt(n)}</span><button class="mini" data-day="${n}">See ${days[n%7].ids.length} lifts ${icon('arrow')}</button></div>`
+}
+
 function noteBox(){
  let note=day().note;
  if(index%7===0)note='Warm up for 5 minutes. Include one or two light practice sets in your lifting block. Start especially light on lateral raises. Use a spotter or safety arms on barbell presses.';
  return `<div class="aside">${icon('info')}<div><strong>Session notes</strong>${note}</div></div>`
 }
 
-const daily=n=>corePlan[n%7],onCore=()=>page==='work'&&slotIndex===day().slots.length-1;
+const daily=n=>corePlan[n%7],onCore=()=>page==='work'&&!choosing&&slotIndex===day().slots.length-1;
 const watches={};
 function watch(){return watches[index]||(watches[index]={ms:0,since:null,preview:null})}
 const fmtSec=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
@@ -1067,24 +1293,24 @@ setInterval(()=>{if(activeWatch!==null&&watches[activeWatch]?.since!==null)updat
 function training(){
  let e=day().slots.length?current():null;
  let html=heading(dt(index,{weekday:'long',month:'short',day:'numeric',year:'numeric'})+' &nbsp; / &nbsp; '+day().kind,day().title,wkSelect())+calendar()+timeBar();
+ if(choosing&&day().groups)return html+pickMenu();
+ html+=pickerLink();
  if(onCore())return html+mobileSelect()+corePage();
  
- const sl=day().slots[slotIndex];
+ const pos=activeSlots().indexOf(slotIndex);
  return html+mobileSelect()+`<div class="layout"><div class="stack desktoplist">${sessionList()}${noteBox()}</div><div class="panel demo">
- <div class="movie"><div class="worktitle between"><div><div class="eyebrow">${sl.extra?'Optional extra · '+(week()<2?'1 set':'up to 2 sets'):'Exercise '+(slotIndex+1)+' of '+day().slots.length}</div><h2>${e.name}</h2></div>
- ${sl.opts.length>1?`<label class="swap"><span class="button">${icon('swap')} Swap</span><select aria-label="Swap exercise for this date" id="swap">${options(sl.opts.filter(id=>id===e.id||availableHere(id,index,slotIndex)).map(id=>[id,E[id].name]),e.id)}</select></label>`:''}</div>${movie(e)}</div>${cues(e)}</div>
+ <div class="movie"><div class="worktitle between"><div><div class="eyebrow">Exercise ${pos+1} of ${activeSlots().length} · ${e.group}</div><h2>${e.name}</h2></div>
+ </div>${movie(e)}</div>${cues(e)}</div>
  <div class="stack log"><div class="panel pad" id="log">${logger()}</div><div class="mobile">${noteBox()}</div></div></div>`
 }
 function logger(){
  if(onCore())return coreLogger();
  let e=current(),l=curLog(),prev=liftHistory(e.id,index).pop(),hasW=weighted(e),cardio=e.unit===mins,advice=recommend(e,l,prev);
- if(l.skip)return `<h3>Extra skipped</h3><p class="sub">Your four main lifts and core block stay in place. This extra will not count toward today’s target.</p><button class="button full act" data-action="skipExtra">Restore extra</button><button class="button dark full act" data-action="advance">Go to core ${icon('arrow')}</button>`;
  let loadHelp={'lb added':'Enter 0 for bodyweight or only the weight of your fitted vest.','lb / side':'Enter the stack reading on one side. Keep both stacks equal.','lb / hand':'Enter the weight of one dumbbell.','lb total':'Include the bar and all plates. Use a spotter or safeties for presses.','lb held':'Enter the weight of one dumbbell.','lb on stack':'Use the same machine for comparisons.'};
  let first=index===0&&e.id==='flat';
  return `<div class="between"><h3>${cardio?'Log your time':'Log your sets'}</h3>${!cardio&&e.id!=='twentyone'?`<button class="mini" data-action="sets">Edit sets</button>`:''}</div>
  <div class="target"><div><div class="big">${prescription(e,l)}</div><small>${cardio?'Total time':e.unit+(hasW?' · reps':' · reps')}</small></div>
  ${e.rest?`<button class="timer" data-action="rest" title="Start rest timer" aria-label="Start ${e.rest} second rest timer">${icon('clock')} ${e.rest}s</button>`:''}</div>
- ${isExtra(index,slotIndex)?`<div class="extraNote"><b>Optional fifth lift</b><p>Keep this inside the lifting block. Leave time for 25 minutes of core.</p><button class="mini" data-action="skipExtra">Skip extra ${icon('next')}</button></div>`:''}
  ${first?'<div class="sub"><b>Try a lighter set first.</b> Use 25 lb per hand only if 8 clean reps leave about 2 in reserve.</div>':''}
  <div class="setrow labels ${!hasW?'single':''}"><span>${cardio?'':'Set'}</span>${hasW?'<span>'+e.unit+'</span>':''}<span>${cardio?'Minutes':'Reps'+perSide(e)}</span><span>Done</span></div>
  ${l.sets.map((s,i)=>{
@@ -1138,7 +1364,7 @@ function progress(){
  let w=week(),n=w*7,b=S.body[w]||{},sessions=0,sets=0,minutes=0,coreMins=0;
  for(let i=n;i<n+7;i++){
   if(count(i).all)sessions++;
-  days[i%7].slots.forEach((s,j)=>read(i,j).sets.forEach(a=>{if(a.ok){if(at(i,j).id==='daily')coreMins+=+a.r;else if(at(i,j).unit===mins)minutes+=+a.r;else sets++}}))
+  activeSlots(i).forEach(j=>read(i,j).sets.forEach(a=>{if(a.ok){if(at(i,j).id==='daily')coreMins+=+a.r;else if(at(i,j).unit===mins)minutes+=+a.r;else sets++}}))
  }
  const metricChoices=[['daily','Core minutes'],...Object.values(E).filter(e=>e.group!=='Core').map(e=>[e.id,e.name]),...Object.entries(measurements)];
  return heading('Week '+(w+1)+' &nbsp; / &nbsp; '+dt(n)+' – '+dt(n+6),'Your progress',wkSelect())+
@@ -1153,21 +1379,36 @@ function progress(){
  <button class="button full act" data-action="export">Export all entries as CSV ${icon('copy')}</button></div>
  <div class="aside">${icon('info')}<div><strong>Check your trend</strong>Compare reps at the same load, plus energy and technique. A heavier single set never tells the whole story. Only checked sets count toward totals.</div></div></div></div>`
 }
+function scheduleCard(d,i){
+ const n=week()*7+i;
+ const list=d.groups?d.groups.map(([group,ids])=>`<p><b>${group}</b><br>${ids.map(id=>E[id].name).join(' · ')}</p>`).join(''):'';
+ return `<div class="schedule"><b>${d.name}</b><div><button data-day="${n}">${d.title} · ${dayTotal(i)} min ${icon('next')}</button>
+ ${d.groups?`<p><b>Selected</b> · ${picks(n).map(id=>E[id].name).join(' · ')||'Core only'}</p><details><summary>All ${d.ids.length} weekly options</summary>${list}</details><button class="mini" data-day="${n}">Choose lifts for ${dt(n)} ${icon('arrow')}</button>`:d.slots.length>1?`<p>${d.slots.slice(0,-1).map(sl=>E[sl.id].name).join(' · ')}</p>`:''}
+ <p><b>Core · ${daily(i).label} · 25 min</b><br>${daily(i).ids.map(id=>E[id].name).join(' · ')}</p></div></div>`
+}
+function weeklyMenu(){
+ return `<div class="panel pad info"><div class="between"><h2>Your week</h2><button class="mini" data-action="whatsnew">17 new demos ${icon('next')}</button></div>
+ <p>The same exercises are available every week. Tuesday and Friday each have 22 choices for chest, shoulders and triceps. Monday and Thursday each have 16 for back, biceps, rear delts and traps.</p>
+ <p>Tap a day to choose lifts for that date. Your four regular lifts are preselected. Tap any row to add or remove it, then choose <b>Open workout</b>. You can leave exercises out without affecting your totals. A lift with entries stays selected until you clear its fields.</p>
+ <p>To reuse your picks, choose <b>Repeat</b> for that weekday. Future dates you’ve already edited keep their own selections. Set counts stay editable by date. New weeks follow the same menu.</p>
+ <div class="between" style="margin-top:20px"><h3 style="margin:0">Week ${week()+1}</h3>${wkSelect()}</div>
+ ${days.map(scheduleCard).join('')}</div>`
+}
+
 function plan(){
  return heading(S.weeks+' weeks &nbsp; / &nbsp; 15 December 2026 – '+dt(S.weeks*7-1,{day:'numeric',month:'short',year:'numeric'}),'Training plan','<button data-action="extend" class="button">'+icon('plus')+' Add 4 weeks</button>')+
  `<div class="two"><div class="stack">
- <div class="panel pad info"><h2>Built around your upper body</h2>
+ ${weeklyMenu()}<div class="panel pad info"><h2>Built around your upper body</h2>
  <p>Side and rear delts help build shoulder width. Pulldowns and rows work your lats and upper back. Flat and incline presses cover your chest, with direct biceps and triceps work twice a week. Finish every day with 25 minutes of core work, including rests.</p>
  <h3>75 minutes including core</h3><p>Select <b>Start session</b> to track total gym time, including breaks and core. The clock stays on as you change exercises and resets when you close the file. On upper-body days, allow 5 minutes to warm up, 40 minutes for lifting with rests and setup, 25 minutes for core and 5 minutes to cool down. Use up to 5 extra minutes for delays, then finish by minute 80. Drop a final accessory set if equipment is busy. Keep your rest periods and technique intact.</p>
  <p>Wednesday is a 30-minute recovery visit. Do a 5-minute easy warm-up and 25 minutes of gentle control work. Rest completely if you need it.</p>
  <h3>Your 25-minute circuit</h3><p>Choose <b>Open core</b> in Workout. Do five moves for one minute each, five rounds in total. Tuesday, Friday and Sunday use 30 seconds of steady work and 30 seconds of rest. Other days use 20 seconds of easy practice and 40 seconds to rest or change positions. The timer shows your next move during each break. Alternate sides within the interval.</p>
  <p>Use the timer controls above the exercise list to start or pause the circuit. Video playback is independent. Leaving the circuit pauses the timer. Select <b>Log full 25 minutes</b> once finished or enter your actual minutes and check the box. Log before closing the file. The timer itself resets when you reopen.</p>
  <p>Stay well short of fatigue on easy days. If sore, shorten the session or rest. Stop any movement that hurts. The daily block is a time budget, so there is no need to push through pain.</p>
- <p><b>Week ${week()+1}</b> · Select any day to open that session in week ${week()+1}. The calendar runs Tuesday through Monday.</p>
- ${days.map((d,i)=>`<div class="schedule"><b>${d.name}</b><div><button data-day="${week()*7+i}">${d.title} · ${dayTotal(i)} min ${icon('next')}</button><p>${d.slots.slice(0,-1).map((sl,j)=>(sl.extra?'Optional '+(read(week()*7+i,j).skip?'(skipped) ':''):'')+at(week()*7+i,j).name).join(' · ')}</p><p><b>Core · ${daily(i).label} · 25 min</b><br>${daily(i).ids.map(id=>E[id].name).join(' · ')}</p></div></div>`).join('')}</div>
- ${cyclePanel()}<div class="panel pad info"><h2>How to progress</h2>
- <h3>Weeks 1 and 2</h3><p>Do two working sets per main lift and one for the optional extra, with about two or three good reps left when you stop. If you are sore or the technique is new, one set is enough. Do a 5-minute easy warm-up and one or two lighter practice sets before heavy movements. Log only working sets.</p>
- <h3>Week 3 onward</h3><p>The first press on Tuesday, first pull on both pull days, Friday incline press and both lateral raises move to three sets. Keep two if you are still sore, under-fueled or losing reps. Use <b>Edit sets</b> to adjust a session. Avoid adding a set and weight at the same time.</p>
+ </div>
+ <div class="panel pad info"><h2>How to progress</h2>
+ <h3>Same starting sets every week</h3><p>Each lift starts at two working sets, except barbell 21s, which use one. Use <b>Edit sets</b> to change the number for this date. Leave about two or three clean reps in reserve. If you are sore or the technique is new, one set is enough. Log only working sets.</p>
+ <p>Keep your warm-up and the first practice sets light. Leave time for rest, setup and your 25-minute core circuit. Choose fewer lifts if you run short of time. Avoid adding a set and weight at the same time.</p>
  <h3>Review every 2–3 weeks</h3><ol><li>Reach the top of the rep range on every set at the same load, with clean technique and at least two reps still possible.</li><li>Repeat that performance on your next session of the same exercise. Then try the smallest available increase, typically about 2–10%, if you feel recovered.</li><li>For example, after two sessions of 25 lb × 12 on every set, try 27.5 lb per hand for 8 reps. A direct jump to 32.5 lb is 30%. Use smaller steps or keep the same weight.</li></ol>
  <p>Rest about two minutes on compound lifts and 60–75 seconds on smaller movements. Take longer if needed. Breathe through each rep, exhaling on the hard part. Stop if something hurts. Ask a trainer to check unfamiliar movements in person.</p></div>
  <div class="panel pad info"><h3>Weekend legs</h3><p>Saturday includes 5 minutes of warm-up, 25 minutes of leg work, a 20-minute run/walk and 25 minutes of easy core. On Sunday, walk for 20 minutes, do up to 30 minutes of light legs, then finish with the 25-minute circuit. Leave time between runs as you get started. Take Sunday off if you are still tired or sore. The leg-work time is a ceiling, so there is no need to add extra sets to fill it.</p></div>
@@ -1176,14 +1417,14 @@ function plan(){
  <p>Open the downloaded HTML in a browser with JavaScript enabled. Entries autosave in that browser when local storage is available. Private browsing, clearing data or moving the file can remove access to that history.</p>
  <p><b>After training, select Save a copy.</b> It downloads a new editable file with your plan and entries inside. Open the newest copy on any device to continue. Copies are independent and do not sync. Keep the file private.</p>
  <p><b>Already logged a workout?</b> Choose the HTML file created with <b>Save a copy</b> in your earlier tracker. This imports saved sets and check-ins for this plan while keeping current entries. Files stay on your device.</p>
- <input aria-label="Import previous Formbook HTML copy" style="margin-top:10px" type="file" id="importBackup" accept=".html,text/html">
+ <input type="file" id="importBackup" accept=".html,text/html"><label for="importBackup" class="button importLabel">${icon('copy')} Import earlier workout</label>
  <p>CSV gives you the logged data for a spreadsheet. It does not contain the animations. Use <b>Add 4 weeks</b> to keep the program going with your history intact.</p>
  <div class="line" style="margin-top:16px;flex-wrap:wrap"><button class="button dark" data-action="copy">${icon('copy')} Save a copy</button><button class="button" data-action="export">Export CSV</button></div></div>
  <div class="panel pad info warn"><h3>Food and recovery</h3><p><b>1,500 kcal is not a prescribed target here.</b> At 178 cm and 68 kg, height and weight alone cannot establish your energy needs. With four lifting days and two active weekend days, that cap could underfuel your training. Sustained deficits can reduce muscle gain.</p><p>Start by fueling your workouts and eating regular meals with protein and carbohydrates. Have a registered sports dietitian assess your needs before committing to a deficit. Persistent fatigue, falling performance or frequent injuries deserve a review with a health professional.</p><p>Core training can build your abs. How visible they become and how many segments show vary by person. A particular six- or eight-pack cannot be guaranteed.</p></div>
- <div class="panel pad info"><h3>Weights and swaps</h3>
+ <div class="panel pad info"><h3>Weights and variations</h3>
  <p><b>25 lb per hand</b> is a possible starting test for flat dumbbell presses after lighter warm-ups. Pick the load independently for every lift. Use much lighter weights for lateral raises and reverse flyes. The earlier 32.5 lb was left out of your history because the lift was unspecified.</p>
  <p>For two dumbbells, log one dumbbell. Record the total weight for a barbell, including the bar. For cable lifts use the stack reading in pounds. For crossovers log one side. For weighted push-ups enter the vest load alone, or 0 for bodyweight. Log bodyweight drills in reps and cardio in minutes.</p>
- <p><b>Swap</b> changes the selected date only. Pick a main curl on each pull day. Rotate incline, spider, one-arm, regular, barbell, EZ-bar and dumbbell hammer curls. The extra can be a second curl if time and recovery permit. Keep one choice for several weeks to judge progress.</p>
+ <p>Both pull days offer all the curls. Tap one or more to include them. Keep a consistent setup when comparing sessions. Use one set for barbell 21s.</p>
  <p>Standard grip means a little wider than shoulder width. Close grip is near shoulder width. Always wrap your thumbs around the bar and use a spotter or correctly set safety arms. Skip the barbell if the setup is unsafe. The figures show the motion only.</p></div>
  <div class="panel pad info"><h3>Training references</h3><p>These references inform the general guidance for healthy adults. The schedule and progression checks are practical choices for this plan.</p>
  ${[['https://www.acefitness.org/resources/everyone/exercise-library/','ACE · Exercise library'],['https://pubmed.ncbi.nlm.nih.gov/41843416/','ACSM · Resistance training for healthy adults (2026)'],['https://pubmed.ncbi.nlm.nih.gov/19204579/','ACSM · Load progression (2009)'],['https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842','Mayo Clinic · Weight training technique'],['https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/core-strength/art-20546851','Mayo Clinic · Core exercise technique'],['https://www.worcsacute.nhs.uk/~documents/documents/patient-information-leaflets-a-z/core-stability-1-physiotherapy//?layout=file','Worcestershire Acute Hospitals NHS · Core stability'],['https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/','NHS · Beginning to run'],['https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner','NIDDK · Individual energy needs'],['https://pubmed.ncbi.nlm.nih.gov/34623696/','Murphy & Koehler · Energy deficits and muscle gain'],['https://my.clevelandclinic.org/health/diseases/relative-energy-deficiency-in-sport-red-s','Cleveland Clinic · Low energy availability']].map(([url,title])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' ↗</a>').join('')}</div>
@@ -1192,21 +1433,21 @@ function plan(){
 function summary(){
  let d=day(),c=count(index);
  return heading(dt(index,{weekday:'long',month:'long',day:'numeric'})+' &nbsp; / &nbsp; '+d.kind,'Session review','<button class="button" data-go="work">'+icon('back')+' Workout</button>')+
- timeBar()+`<div class="panel pad"><h3>${c.all?'Session complete':c.ok+' of '+c.total+' entries checked'}</h3><p class="sub">Select any exercise to edit it. Skipped sets can stay blank.</p><br>${d.slots.map((sl,j)=>{
+ timeBar()+`<div class="panel pad"><h3>${c.all?'Session complete':c.ok+' of '+c.total+' entries checked'}</h3><p class="sub">Select any exercise to edit it. Skipped sets can stay blank.</p><br>${activeSlots().map(j=>{
  let e=at(index,j),l=read(index,j),ss=l.sets.filter(s=>s.ok);
- return `<button class="history" data-entry="${index},${j}"><b>${e.name}</b><span>${l.skip?'Skipped':ss.length?describe(e,ss):'No sets checked'}</span>${icon(done(l)?'check':'next')}</button>`}).join('')}
+ return `<button class="history" data-entry="${index},${j}"><b>${e.name}</b><span>${ss.length?describe(e,ss):'No sets checked'}</span>${icon(done(l)?'check':'next')}</button>`}).join('')}
  <div class="line" style="margin-top:18px;flex-wrap:wrap"><button class="button dark" data-action="copy">Save a copy ${icon('copy')}</button><button class="button" data-go="trend">View progress ${icon('trend')}</button></div></div>`
 }
 function render(top=false){if(activeWatch!==null){stopWatch(watches[activeWatch]);activeWatch=null}
  motion=null;
  $('nav').innerHTML=[['work','Workout'],['guide','Exercises'],['trend','Progress'],['plan','Plan & help']].map(([p,title])=>`<button class="navbtn ${p===page||p==='work'&&page==='summary'?'on':''}" data-go="${p}">${icon(p)} ${title}</button>`).join('');
  root.innerHTML=({work:training,guide,trend:progress,plan,summary})[page]();
- if(page==='work'&&day().slots.length)startMotion(onCore()?clockState().move:current());
+ if(page==='work'&&!choosing&&day().slots.length)startMotion(onCore()?clockState().move:current());
  if(page==='guide'&&guideId)startMotion(E[guideId]);
  showThumbs();refreshGym();if(top)window.scrollTo(0,0)
 }
-function setDay(n,j=0){
- index=clamp(n,0,S.weeks*7-1);slotIndex=j;page='work';render(true)
+function setDay(n,j=null){
+ showDay(n,j);page='work';render(true)
 }
 function updateAdvice(){if(onCore())return;
  const a=recommend(current(),curLog(),liftHistory(current().id,index).pop());$('advice').innerHTML='<b>'+a[0]+'</b>'+a[1]
@@ -1217,16 +1458,6 @@ function updateCounts(){
 }
 function refreshLog(){
  $('log').innerHTML=logger();updateCounts()
-}
-function changeExercise(n,j,id){
- const key=idkey(n,j),l=read(n,j);
- if(at(n,j).id===id)return true;
- if(!days[n%7].slots[j].opts.includes(id))return false;
- if(!availableHere(id,n,j)){toast('Already scheduled today. Open that exercise from the session list.');return false}
- if(l.note||l.rir||l.sets.some(s=>s.ok||s.r||s.w)){
-  toast('This exercise already has entries. Keep them or clear its fields before swapping.');return false;
- }
- delete S.log[key];S.changes[key]=id;save();return true
 }
 function mark(i){
  let l=edit(),s=l.sets[i],e=current();
@@ -1242,17 +1473,29 @@ function adjust(n){
  while(l.sets.length<n)l.sets.push({w:'',r:'',ok:false});l.sets.length=n;save();refreshLog()
 }
 function action(name,el){
- if(name==='skipExtra'&&isExtra(index,slotIndex))return skipExtra();
+ if(name==='openPicks')return startPicks();
+ if(name==='editPicks'){
+  const prev=current().id;choosing=true;render(true);
+  if(window.matchMedia('(max-width: 760px)').matches&&prev!=='daily'){
+   const row=document.querySelector('[data-pick="'+prev+'"]');
+   if(row)row.scrollIntoView({block:'center'})
+  }
+  return
+ }
+ if(name==='clearPicks'||name==='basePicks')return resetPicks(name==='basePicks');
+ if(name==='repeatPicks')return repeatChoices();
+ if(name==='closePreview')return hidePreview();
+ if(name==='pickPreview'){const id=el.dataset.id;hidePreview();toggleChoice(id);return}
  if(name==='whatsnew'){page='guide';filter='New · 17';guideId=null;render(true);return}
  if(name==='gymGo'||name==='gymClear')return gymButton(name);
- if(name==='coreJump'){if(page!=='work')page='work';if(activeWatch===null||!onCore()){slotIndex=day().slots.length-1;render()}$('coreClock').scrollIntoView({block:'center'});return}
+ if(name==='coreJump'){if(page!=='work')page='work';choosing=false;if(activeWatch===null||!onCore()){slotIndex=day().slots.length-1;render()}$('coreClock').scrollIntoView({block:'center'});return}
  if(['corePlay','coreReset','logAll'].includes(name))return coreAction(name);
  switch(name){
   case 'copy':exportCopy();break;
   case 'export':download('Formbook_log.csv','text/csv;charset=utf-8',csv());break;
-  case 'prevWeek':case 'nextWeek':index+=name==='prevWeek'?-7:7;slotIndex=0;render();break;
-  case 'prevEx':case 'nextEx':slotIndex+=name==='prevEx'?-1:1;render();break;
-  case 'advance':if(slotIndex+1===day().slots.length){page='summary'}else slotIndex++;render(true);break;
+  case 'prevWeek':case 'nextWeek':showDay(index+(name==='prevWeek'?-7:7));render();break;
+  case 'prevEx':case 'nextEx':slotIndex=activeSlots()[activeSlots().indexOf(slotIndex)+(name==='prevEx'?-1:1)];render();break;
+  case 'advance':if(slotIndex+1===day().slots.length){page='summary'}else slotIndex=activeSlots()[activeSlots().indexOf(slotIndex)+1];render(true);focusWorkout();break;
   case 'angle':motion.angle=(motion.angle+45)%360;paint();break;
   case 'play':pause(!paused);break;
   case 'speed':speed=speed===1?.5:1;el.textContent=speed===1?'1×':'0.5×';break;
@@ -1268,15 +1511,27 @@ document.addEventListener('click',ev=>{
  const el=ev.target.closest('button');if(!el||el.disabled)return;
  const a=el.dataset;
  if(a.action)return action(a.action,el);
+ if(a.pick)return toggleChoice(a.pick);
+ if(a.jump!=null){$('group'+a.jump).scrollIntoView({block:'start'});return}
+ if(a.preview)return showPreview(a.preview,el);
  if(a.station!=null&&onCore()&&watch().since===null){watch().preview=+a.station;updateClock(true);return}
  if(a.go){page=a.go;guideId=null;render(true);if(el.closest('footer'))$('help').scrollIntoView({block:'center'});return}
  if(a.day!=null)return setDay(+a.day);
  if(a.slot!=null){slotIndex=+a.slot;render();return}
  if(a.filter){filter=a.filter;render();return}
  if(a.guide){guideId=a.guide;render(true);return}
- if(a.place){let [d,j]=a.place.split(',').map(Number),n=week()*7+d;if(at(n,j).id==='daily'){watches[n]??={ms:0,since:null,preview:null};watches[n].preview=daily(n).ids.indexOf(guideId);setDay(n,j)}else if(changeExercise(n,j,guideId))setDay(n,j);return}
+ if(a.place){
+  const [d,j]=a.place.split(',').map(Number),n=week()*7+d;
+  if(at(n,j).id==='daily'){
+   if(!watches[n])watches[n]={ms:0,since:null,preview:null};
+   watches[n].preview=daily(n).ids.indexOf(guideId)
+  }else if(days[d].groups&&!picks(n).includes(guideId)){
+   chooseFor(n,[...picks(n),guideId])
+  }
+  setDay(n,j);return
+ }
  if(a.entry){let [n,j]=a.entry.split(',').map(Number);setDay(n,j);return}
- if(a.bodyweek!=null){index=(+a.bodyweek)*7;slotIndex=0;render();$('checkin').scrollIntoView({block:'center'});return}
+ if(a.bodyweek!=null){showDay((+a.bodyweek)*7);render();$('checkin').scrollIntoView({block:'center'});return}
  if(a.check!=null)mark(+a.check)
 });
 document.addEventListener('input',ev=>{
@@ -1293,17 +1548,17 @@ document.addEventListener('input',ev=>{
 });
 document.addEventListener('change',ev=>{
  let el=ev.target,v=el.value;
- if(el.id==='importBackup'&&el.files?.[0])return importPrevious(el.files[0]);
- if(el.id==='week'){index=+v*7+index%7;slotIndex=0;render()}
- if(el.id==='movePick'){slotIndex=+v;render()}
- if(el.id==='swap'){if(changeExercise(index,slotIndex,v)){render();toast('Updated this date only.')}else el.value=current().id}
+ if(el.id==='importBackup'&&el.files?.[0]){let f=el.files[0];el.value='';return importPrevious(f)}
+ if(el.id==='week'){showDay(+v*7+index%7);render()}
+ if(el.id==='movePick'){slotIndex=+v;render();focusWorkout()}
  if(el.id==='setCount'){adjust(+v);if($('setCount'))$('setCount').value=curLog().sets.length}
  if(el.id==='effort'){edit().rir=v;save();updateAdvice()}
  if(el.id==='metric'){metric=v;$('chart').innerHTML=chart()}
  if(el.dataset.body&&el.type==='number'&&+v<=0)el.value=''
 });
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&beforePreview){ev.preventDefault();hidePreview()}});
 $('copy').innerHTML=icon('copy')+' Save a copy';
-storageMessage();render();requestAnimationFrame(tick);
+showDay(index);storageMessage();render();requestAnimationFrame(tick);
 
 </script>
 </body>
