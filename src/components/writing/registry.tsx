@@ -3,6 +3,7 @@ import CoveragePreservation from "@/components/writing/posts/CoveragePreservatio
 import AgentsThatWhisper from "@/components/writing/posts/AgentsThatWhisper";
 import CuDpo from "@/components/papers/posts/CuDpo";
 import Plvr from "@/components/papers/posts/Plvr";
+import Gprl from "@/components/papers/posts/Gprl";
 
 /**
  * Registry of custom React article bodies, keyed by post slug. Posts listed
@@ -14,4 +15,5 @@ export const customBodies: Record<string, ComponentType> = {
   "agents-that-whisper": AgentsThatWhisper,
   "cu-dpo": CuDpo,
   plvr: Plvr,
+  gprl: Gprl,
 };

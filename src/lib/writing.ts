@@ -28,6 +28,19 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "gprl",
+    title: "Reinforcement from preferences",
+    kind: "paper",
+    date: "December 2026",
+    readingTime: "18 min read",
+    authors: "Muhammad Ahmed Mohsin",
+    venue: "ICLR 2027",
+    description:
+      "LLM judges and Bradley-Terry reward models can agree with human preference labels and remain poor targets for optimization. Each reduces the reasons behind a preference to a single number. That number conceals the exchange rate between substance, length and style, and it cannot represent cyclic preferences. A policy that optimizes against it exploits the quality that is cheapest to increase, and the score does not reveal the shift.",
+    external: "https://arxiv.org/abs/2605.18721",
+    ogImage: "/og/gprl.png",
+  },
+  {
     slug: "plvr",
     title: "Program Learning with Verifiable Rewards",
     kind: "paper",
