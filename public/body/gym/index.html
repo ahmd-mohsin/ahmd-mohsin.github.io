@@ -83,6 +83,7 @@ dialog::backdrop{background:#0c201bb5;backdrop-filter:blur(3px)}.previewing{over
 @media(max-width:1100px){.info .week select{font-size:13px}.info>.between{flex-wrap:wrap}.info .week{margin:8px 0}}
 @media(max-width:460px){.pickjump button{font-size:12px;padding:5px}.week select,.info .week select{font-size:13px;padding:6px 3px}.pickerhead p{line-height:1.4}.pickerhead{margin:12px 0 10px}.quick{margin-top:6px}.pickerhead .quick .button{min-height:38px}}
 @media(max-width:360px){.week select,.info .week select{font-size:12px}.week .iconbtn{width:34px}.pickjump button{font-size:11.5px}.info .week{gap:3px}}
+.pickgroups,.pickjump{grid-template-columns:repeat(2,minmax(0,1fr))}.selection{max-width:1120px;margin:auto}@media(max-width:980px){.pickgroups{grid-template-columns:1fr}}
 /* Site theme for Formbook, layered over its own CSS.
    Colours and type follow src/app/globals.css: cream paper, sage green,
    EB Garamond headings, system sans for controls and numbers. */
@@ -204,7 +205,7 @@ dialog::backdrop{background:#282e29a6;backdrop-filter:blur(3px)}
 <footer class="wrap foot"><div id="notice"></div><div class="line"><button data-action="export" class="mini">Export CSV</button> · <button data-go="plan" class="mini">Saving &amp; help</button></div></footer>
 <dialog id="preview" aria-label="Exercise preview"></dialog>
 <div id="countdown" class="countdown"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="seed">{"uid":"base-151226","log":{},"body":{},"weeks":8,"defaults":{},"picks":{},"format":4,"last":0}</script>
+<script type="application/json" id="seed">{"uid":"base-151226","log":{},"body":{},"weeks":8,"defaults":{},"picks":{},"format":4,"split":5,"last":0}</script>
 <script>
 'use strict';
 const START='2026-12-15';
@@ -379,16 +380,28 @@ const triceps=['Triceps',['pressdown','ext','skull','kick','onepush','close','ic
 const back=['Back',['down','row','cabrow','pullup','pullover']];
 const biceps=['Biceps',['icurl','curl','hammer','spider','single','barcurl','ezcurl','twentyone']];
 const rearGroup=['Rear delts & traps',['rear','revpec','shrug']];
-const dayMenus={0:[chest,delts,triceps],2:[back,biceps,rearGroup],3:[delts,chest,triceps],6:[back,rearGroup,biceps]};
+
+const oldStart=days.map(d=>d.slots.slice(0,-1).map(s=>s.id));
+const dayMenus={0:[chest,triceps],1:[['Shoulders',delts[1].slice(0,5)],rearGroup],2:[back,biceps],3:[chest,triceps],6:[back,biceps]};
+const basePicks={0:['flat','inc','pressdown','ext'],1:['lat','front','rear','shrug'],2:['down','row','icurl','hammer'],3:['ibb','pec','ext','onepush'],6:['row','down','curl','ezcurl']};
+const previousOptions={0:[chest,delts,triceps],2:[back,biceps,rearGroup],3:[delts,chest,triceps],6:[back,rearGroup,biceps]};
 for(const [i,groups] of Object.entries(dayMenus)){
- const d=days[i];
- d.starters=d.slots.slice(0,4).map(s=>s.id);
- d.groups=groups;
- d.ids=groups.flatMap(g=>g[1]);
+ const d=days[i];d.groups=groups;d.starters=basePicks[i];d.menu=groups.flatMap(g=>g[1]);
+ d.ids=[...new Set([...d.menu,...(previousOptions[i]||[]).flatMap(g=>g[1])])];
  d.slots=[...d.ids.map(id=>slot(id)),d.slots[d.slots.length-1]];
+ d.title=i==='1'?'Shoulders & traps':groups.map(g=>g[0].toLowerCase()).join(' & ').replace(/^./,x=>x.toUpperCase());
+ d.short=groups[0][0]
 }
-days[0].note='Warm up for 5 minutes. Include one or two light practice sets in the lifting block. Keep time for core.';
-days[6].note='Start with a supported row if you picked one. Keep your curl setup consistent when comparing results.';
+days[0].note='Start with your chest presses, then move to triceps.';
+Object.assign(days[1],{kind:'Delts',note:'Use light, controlled raises. If your front delts are tired from Tuesday’s presses, skip front raises. Finish with shrugs.'});
+days[1].starters=['lat','front','rear','shrug'];
+days[3].note='Lead with the incline press. Leave time for triceps and core.';
+days[6].note='Start with rows, then pulldowns. Keep your curl setup consistent.';
+timing[1]=timing[0];timing[5]=[['Optional core',25]];
+corePlan[5]={...corePlan[1],label:'Optional recovery'};
+corePlan[1]={...corePlan[2],label:'Easy stability'};
+days[5].slots[4].opts=corePlan[5].ids;days[1].slots[8].opts=corePlan[1].ids;
+Object.assign(days[5],{title:'Sunday rest',kind:'Rest',short:'Recovery',note:'No workout required. Gentle core is optional.'});
 const fullDays=['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Monday'];
 
 /* Local orthographic renderer. The articulated model is measured in metres. */
@@ -805,9 +818,9 @@ const icons={work:'M3 7v10m4-13v16M1 12h22M17 4v16m4-13v10',guide:'M5 3h14a2 2 0
 function icon(id){return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="${id==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${id==='pause'?3:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`}
 const ib=(action,label,ico,disabled=false)=>`<button class="iconbtn" data-action="${action}" aria-label="${label}" title="${label}" ${disabled?'disabled':''}>${icon(ico)}</button>`;
 function options(items,value){return items.map(([v,n])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(n)}</option>`).join('')}
-const seed=JSON.parse($('seed').textContent),storageKey='formbook-v4-'+seed.uid;
+const seed=JSON.parse($('seed').textContent),storageKey='formbook-five-'+seed.uid;
 let S=normalizePlan(seed),localOK=true;
-try{const stored=localStorage.getItem(storageKey)||localStorage.getItem('formbook-v1-'+seed.uid);if(stored)S=normalizePlan(JSON.parse(stored));localStorage.setItem(storageKey,JSON.stringify(S))}catch{localOK=false}
+try{const stored=localStorage.getItem(storageKey)||localStorage.getItem('formbook-v4-'+seed.uid)||localStorage.getItem('formbook-v1-'+seed.uid);if(stored)S=normalizePlan(JSON.parse(stored));localStorage.setItem(storageKey,JSON.stringify(S))}catch{localOK=false}
 function storageMessage(){
  $('saved').textContent=localOK?'Saved locally':'Use Save a copy';
  $('notice').textContent=localOK?'Entries stay in this browser. Use Save a copy after each workout to keep a portable backup.':'Browser storage unavailable. Use Save a copy before closing to keep your entries.';
@@ -856,18 +869,19 @@ function picks(n=index){
 }
 function activeSlots(n=index){
  const d=days[n%7];
+ if(n%7===5)return [0,1,2,3,4].filter(j=>j===4||occupied(S.log[idkey(n,j)]));
  return d.groups?[...picks(n).map(id=>d.ids.indexOf(id)),d.slots.length-1]:d.slots.map((_,j)=>j)
 }
 function chooseFor(n,ids){
  const data=days[n%7];
  const saved=data.ids.filter(id=>occupied(S.log[n+'-'+id]));
- S.picks[n]=[...new Set([...ids.filter(id=>data.ids.includes(id)),...saved])];
+ S.picks[n]=[...new Set([...ids.filter(id=>data.menu.includes(id)),...saved])];
  save()
 }
-let choosing=!!day().groups;
+let sundayOpen=false,choosing=!!day().groups;
 function showDay(n,j=null){
  index=clamp(n,0,S.weeks*7-1);
- choosing=!!day().groups&&j==null;
+ sundayOpen=j!==null;choosing=!!day().groups&&j==null;
  slotIndex=j==null?activeSlots()[0]:j;
 }
 function repeatChoices(){
@@ -911,11 +925,11 @@ function choiceBar(){
  <button class="button lime" data-action="openPicks">Open workout ${icon('arrow')}</button></div>`
 }
 function pickMenu(){
- const d=day(),weekday=setForWeek(),all=d.ids.length;
+ const d=day(),weekday=setForWeek(),all=d.menu.length;
  return `<section class="selection">
  <div class="pickerhead"><div><h2>Choose your lifts</h2>
  <p>All ${all} options are here every week. Tap a lift to add or remove it. Use the play button to preview it.</p></div>
- <div class="quick"><button class="mini" data-action="basePicks">Original four</button><button class="mini" data-action="clearPicks">Clear picks</button>
+ <div class="quick"><button class="mini" data-action="basePicks">Reset picks</button><button class="mini" data-action="clearPicks">Clear picks</button>
  <button class="button" data-action="repeatPicks" title="Use these picks on future ${weekday} you have not edited">${icon('plan')} Repeat on ${weekday}</button></div></div>
  <div class="pickjump" aria-label="Jump to muscle group">${d.groups.map(([g],i)=>`<button data-jump="${i}">${g}</button>`).join('')}</div>
  <div class="pickgroups">${d.groups.map(([group,ids],i)=>`<section id="group${i}" class="panel pickset"><div class="between"><h3>${group}</h3><span class="small" data-tally="${ids.join(',')}">${ids.filter(id=>picks().includes(id)).length} / ${ids.length}</span></div>${ids.map(menuItem).join('')}</section>`).join('')}</div>
@@ -969,7 +983,7 @@ function resetPicks(base){
 // when a backup contains weight or rep entries without an explicit exercise name.
 function normalizePlan(src){
  if(!src||!src.log||!src.body||!Number.isInteger(src.weeks)||src.weeks<8||src.weeks>520)throw Error('Invalid backup');
- const out={uid:src.uid,weeks:src.weeks,last:Number.isInteger(src.last)?src.last:0,format:4,log:{},body:{},picks:{},defaults:{}};
+ const out={uid:src.uid,weeks:src.weeks,last:Number.isInteger(src.last)?src.last:0,format:4,split:5,log:{},body:{},picks:{},defaults:{}};
  const number=x=>typeof x==='string'&&(x===''||(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(x)&&Number.isFinite(+x)&&+x<=100000));
  const clean=l=>{
   if(!l||l.skip||!Array.isArray(l.sets)||!l.sets.length||l.sets.length>4||!l.sets.every(s=>s&&number(s.w)&&number(s.r)&&typeof s.ok==='boolean'))return null;
@@ -979,7 +993,7 @@ function normalizePlan(src){
  const validIds=(d,list)=>Array.isArray(list)?[...new Set(list.filter(id=>d.ids.includes(id)))]:null;
  for(let i=0;i<7;i++){
   const d=days[i],t=src.defaults?.[i];
-  if(d.groups&&t&&Number.isInteger(t.from)&&t.from>=0&&t.from%7===i&&Array.isArray(t.ids))out.defaults[i]={from:t.from,ids:validIds(d,t.ids)};
+  if(src.split===5&&d.groups&&t&&Number.isInteger(t.from)&&t.from>=0&&t.from%7===i&&Array.isArray(t.ids))out.defaults[i]={from:t.from,ids:validIds(d,t.ids)};
  }
  for(let n=0;n<src.weeks*7;n++){
   const i=n%7,d=days[i];
@@ -1003,13 +1017,14 @@ function normalizePlan(src){
      const l=get(k);
      if(k==='extra'&&(!l||!occupied(l))&&!changed)continue;
      if(k==='extra'&&src.log[n+'-extra']?.skip)continue;
-     const id=changed||(k==='extra'?oldExtra[i][Math.floor(n/14)%4]:d.starters[k]);
+     const id=changed||(k==='extra'?oldExtra[i]?.[Math.floor(n/14)%4]:oldStart[i][k]);
      if(!d.ids.includes(id))continue;
      list.push(id);
      if(l){out.log[n+'-'+id]=l;if(occupied(l))recorded.push(id)}
     }
     if(recorded.length||list.join()!==d.starters.join())picked=[...new Set(list)]
    }
+   if(src.split!==5) picked=recorded.length?[...new Set([...(picked||[]).filter(id=>d.menu.includes(id)),...recorded])]:null;
    if(picked||recorded.length||coreLog)out.picks[n]=[...new Set([...(picked||(template&&n>=template.from?template.ids:d.starters)),...recorded])];
   }
   if(i===0&&src.body[n/7]){
@@ -1163,12 +1178,12 @@ function mobileSelect(){
 }
 function pickerLink(){
  if(day().groups){
-  return `<div class="picklink"><div><b>${pickSummary()}</b><span> · ${day().ids.length} options</span></div><button class="button" data-action="editPicks">${icon('swap')} Choose lifts</button></div>`
+  return `<div class="picklink"><div><b>${pickSummary()}</b><span> · ${day().menu.length} options</span></div><button class="button" data-action="editPicks">${icon('swap')} Choose lifts</button></div>`
  }
  let n=index+1;
  while(n<S.weeks*7&&!days[n%7].groups)n++;
  if(n>=S.weeks*7)return '';
- return `<div class="picklink more"><span>Next lift day · ${days[n%7].name} ${dt(n)}</span><button class="mini" data-day="${n}">See ${days[n%7].ids.length} lifts ${icon('arrow')}</button></div>`
+ return `<div class="picklink more"><span>Next lift day · ${days[n%7].name} ${dt(n)}</span><button class="mini" data-day="${n}">See ${days[n%7].menu.length} lifts ${icon('arrow')}</button></div>`
 }
 
 function noteBox(){
@@ -1177,7 +1192,7 @@ function noteBox(){
  return `<div class="aside">${icon('info')}<div><strong>Session notes</strong>${note}</div></div>`
 }
 
-const daily=n=>corePlan[n%7],onCore=()=>page==='work'&&!choosing&&slotIndex===day().slots.length-1;
+const daily=n=>corePlan[n%7],onCore=()=>page==='work'&&(index%7!==5||sundayOpen)&&!choosing&&slotIndex===day().slots.length-1;
 const watches={};
 function watch(){return watches[index]||(watches[index]={ms:0,since:null,preview:null})}
 const fmtSec=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
@@ -1199,9 +1214,9 @@ const stopwatches={};
 function gymTime(n=index){
  const w=stopwatches[n]||{start:null,base:0};
  let ms=w.base+(w.start===null?0:Math.max(0,Date.now()-w.start)),sec=Math.floor(ms/1000);
- const d=n%7,target=dayTotal(d)*60,timeCore=timing[d].slice(0,timing[d].findIndex(([q])=>q==='Core')).reduce((s,v)=>s+60*v[1],0);
+ const d=n%7,target=dayTotal(d)*60,timeCore=timing[d].slice(0,timing[d].findIndex(([q])=>q==='Core'||q==='Optional core')).reduce((s,v)=>s+60*v[1],0);
  const coreDone=done(read(n,days[d].slots.length-1));
- let tip=sec>=4800?'80 min reached · finish now':sec>=target?(d===1?'30 min complete · rest':'75 min complete · finish by 80'):sec>=timeCore?(coreDone?'Cool down and finish':sec>=3300?'Finish by 80 min · shorten core if needed':'Core time · 25 min'): 'Core starts at '+fmtSec(timeCore);
+ let tip=sec>=4800?'80 min reached · finish now':sec>=target?(d===5?'Optional circuit complete':'75 min complete · finish by 80'):sec>=timeCore?(coreDone?'Cool down and finish':sec>=3300?'Finish by 80 min · shorten core if needed':'Core time · 25 min'): 'Core starts at '+fmtSec(timeCore);
  return {sec,ms,tip,running:w.start!==null}
 }
 function gymButtons(){
@@ -1292,7 +1307,9 @@ setInterval(()=>{if(activeWatch!==null&&watches[activeWatch]?.since!==null)updat
 
 function training(){
  let e=day().slots.length?current():null;
- let html=heading(dt(index,{weekday:'long',month:'short',day:'numeric',year:'numeric'})+' &nbsp; / &nbsp; '+day().kind,day().title,wkSelect())+calendar()+timeBar();
+ let html=heading(dt(index,{weekday:'long',month:'short',day:'numeric',year:'numeric'})+' &nbsp; / &nbsp; '+day().kind,day().title,wkSelect())+calendar();
+ if(index%7===5&&!sundayOpen)return html+`<section class="panel restpage"><h2>Rest day</h2><p>No sets or core minutes due. Take the day off.</p><button class="button dark" data-day="${index+1}">Monday · Back & biceps ${icon('arrow')}</button><button class="button" data-action="coreJump">Optional gentle core · 25 min</button>${activeSlots().some(j=>occupied(read(index,j)))?'<button class="button" data-action="reviewRest">Review saved entries</button>':''}</section>`;
+ html+=timeBar();
  if(choosing&&day().groups)return html+pickMenu();
  html+=pickerLink();
  if(onCore())return html+mobileSelect()+corePage();
@@ -1328,7 +1345,7 @@ function logger(){
 function guide(){
  if(guideId){
   let e=E[guideId];
-  let places=days.flatMap((d,i)=>d.slots.flatMap((sl,j)=>sl.opts.includes(e.id)?[[i,j]]:[]));
+  let places=days.flatMap((d,i)=>d.slots.flatMap((sl,j)=>(!d.groups||sl.id==='daily'||d.menu.includes(sl.id))&&(i!==5||sl.id==='daily')&&sl.opts.includes(e.id)?[[i,j]]:[]));
   return heading('Exercise guide &nbsp; / &nbsp; '+e.group,e.name,'<button class="button" data-action="all">'+icon('back')+' All exercises</button>')+`<div class="guide">
   <div class="panel">${movie(e)}</div><div class="panel pad"><div class="between"><h3>${e.group==='Core'?'20–30 sec per round':e.unit===mins?e.lo+' min':e.id==='twentyone'?'1 × 21 reps':e.lo+'–'+e.hi+' reps'+perSide(e)}</h3><span class="small">${e.rest?'Rest '+e.rest+'s':''}</span></div>
   ${cues(e)}<p class="small">${weighted(e)?'Log '+e.unit+'. ':''}Drag the figure left or right to change the view. The highlights show the main area worked. These are simplified movements.</p>
@@ -1363,15 +1380,15 @@ function chart(){
 function progress(){
  let w=week(),n=w*7,b=S.body[w]||{},sessions=0,sets=0,minutes=0,coreMins=0;
  for(let i=n;i<n+7;i++){
-  if(count(i).all)sessions++;
-  activeSlots(i).forEach(j=>read(i,j).sets.forEach(a=>{if(a.ok){if(at(i,j).id==='daily')coreMins+=+a.r;else if(at(i,j).unit===mins)minutes+=+a.r;else sets++}}))
+  if(i%7!==5&&count(i).all)sessions++;
+  activeSlots(i).forEach(j=>read(i,j).sets.forEach(a=>{if(a.ok){if(at(i,j).id==='daily'){if(i%7!==5)coreMins+=+a.r;}else if(at(i,j).unit===mins)minutes+=+a.r;else sets++}}))
  }
  const metricChoices=[['daily','Core minutes'],...Object.values(E).filter(e=>e.group!=='Core').map(e=>[e.id,e.name]),...Object.entries(measurements)];
  return heading('Week '+(w+1)+' &nbsp; / &nbsp; '+dt(n)+' – '+dt(n+6),'Your progress',wkSelect())+
- `<div class="stats">${[['Sessions logged',sessions+' / 7'],['Core minutes',+coreMins.toFixed(1)+' / 175'],['Strength sets',sets],['Cardio minutes',+minutes.toFixed(1)]].map(([t,num],i)=>`<div class="panel ${i===0?'statDark':''}"><div class="eyebrow">${t}</div><div class="big">${num}</div></div>`).join('')}</div>
+ `<div class="stats">${[['Sessions logged',sessions+' / 6'],['Core minutes',+coreMins.toFixed(1)+' / 150'],['Strength sets',sets],['Cardio minutes',+minutes.toFixed(1)]].map(([t,num],i)=>`<div class="panel ${i===0?'statDark':''}"><div class="eyebrow">${t}</div><div class="big">${num}</div></div>`).join('')}</div>
  <div class="two"><div class="stack"><div class="panel pad"><div class="between chartHead"><h3>Training history</h3><select class="chartSel" aria-label="Chart metric" id="metric">${options(metricChoices,metric)}</select></div><div id="chart">${chart()}</div></div>
  <div class="panel pad"><h3>This week</h3><div class="sub">Open a session to review individual sets.</div><br>
- ${days.map((d,i)=>{let c=count(n+i);return `<button class="history" data-day="${n+i}"><span>${d.name}</span><b>${d.title}</b><span>${c.total?c.ok+' / '+c.total:'Rest'}</span>${icon(c.all?'check':'next')}</button>`}).join('')}</div></div>
+ ${days.map((d,i)=>{let c=count(n+i);return `<button class="history" data-day="${n+i}"><span>${d.name}</span><b>${d.title}</b><span>${i===5?'Rest':c.ok+' / '+c.total}</span>${icon(c.all?'check':'next')}</button>`}).join('')}</div></div>
  <div class="stack"><div class="panel pad" id="checkin"><h3>Weekly check-in</h3><div class="sub">Week ${w+1} · Optional. Measure under similar conditions. Starting point 178 cm and 68 kg.</div>
  <div class="twocol">${Object.entries(measurements).map(([k,title])=>`<label class="field">${title}<input data-body="${k}" inputmode="decimal" min="0.1" step="any" type="number" placeholder="${k==='kg'&&w===0?'68':'–'}" value="${esc(b[k])}"></label>`).join('')}</div>
  <label class="field">Energy and recovery<select data-body="energy">${options([['','Select'],['Low','Low · reduce the workload'],['Fair','Fair'],['Good','Good'],['Great','Great']],b.energy)}</select></label>
@@ -1381,15 +1398,16 @@ function progress(){
 }
 function scheduleCard(d,i){
  const n=week()*7+i;
+ if(i===5)return `<div class="schedule"><b>Sun</b><button data-day="${n}">Rest day · No workout required</button></div>`;
  const list=d.groups?d.groups.map(([group,ids])=>`<p><b>${group}</b><br>${ids.map(id=>E[id].name).join(' · ')}</p>`).join(''):'';
  return `<div class="schedule"><b>${d.name}</b><div><button data-day="${n}">${d.title} · ${dayTotal(i)} min ${icon('next')}</button>
- ${d.groups?`<p><b>Selected</b> · ${picks(n).map(id=>E[id].name).join(' · ')||'Core only'}</p><details><summary>All ${d.ids.length} weekly options</summary>${list}</details><button class="mini" data-day="${n}">Choose lifts for ${dt(n)} ${icon('arrow')}</button>`:d.slots.length>1?`<p>${d.slots.slice(0,-1).map(sl=>E[sl.id].name).join(' · ')}</p>`:''}
+ ${d.groups?`<p><b>Selected</b> · ${picks(n).map(id=>E[id].name).join(' · ')||'Core only'}</p><details><summary>All ${d.menu.length} weekly options</summary>${list}</details><button class="mini" data-day="${n}">Choose lifts for ${dt(n)} ${icon('arrow')}</button>`:d.slots.length>1?`<p>${d.slots.slice(0,-1).map(sl=>E[sl.id].name).join(' · ')}</p>`:''}
  <p><b>Core · ${daily(i).label} · 25 min</b><br>${daily(i).ids.map(id=>E[id].name).join(' · ')}</p></div></div>`
 }
 function weeklyMenu(){
  return `<div class="panel pad info"><div class="between"><h2>Your week</h2><button class="mini" data-action="whatsnew">17 new demos ${icon('next')}</button></div>
- <p>The same exercises are available every week. Tuesday and Friday each have 22 choices for chest, shoulders and triceps. Monday and Thursday each have 16 for back, biceps, rear delts and traps.</p>
- <p>Tap a day to choose lifts for that date. Your four regular lifts are preselected. Tap any row to add or remove it, then choose <b>Open workout</b>. You can leave exercises out without affecting your totals. A lift with entries stays selected until you clear its fields.</p>
+ <p>The same exercises are available every week. Monday and Thursday pair back with biceps. Tuesday and Friday pair chest with triceps. Wednesday is for shoulders and traps. Saturday combines legs and cardio. Sunday is off.</p>
+ <p>Tap a day to choose lifts for that date. Four starting lifts are preselected. Tap any row to add or remove it, then choose <b>Open workout</b>. You can leave exercises out without affecting your totals. A lift with entries stays selected until you clear its fields.</p>
  <p>To reuse your picks, choose <b>Repeat</b> for that weekday. Future dates you’ve already edited keep their own selections. Set counts stay editable by date. New weeks follow the same menu.</p>
  <div class="between" style="margin-top:20px"><h3 style="margin:0">Week ${week()+1}</h3>${wkSelect()}</div>
  ${days.map(scheduleCard).join('')}</div>`
@@ -1399,10 +1417,10 @@ function plan(){
  return heading(S.weeks+' weeks &nbsp; / &nbsp; 15 December 2026 – '+dt(S.weeks*7-1,{day:'numeric',month:'short',year:'numeric'}),'Training plan','<button data-action="extend" class="button">'+icon('plus')+' Add 4 weeks</button>')+
  `<div class="two"><div class="stack">
  ${weeklyMenu()}<div class="panel pad info"><h2>Built around your upper body</h2>
- <p>Side and rear delts help build shoulder width. Pulldowns and rows work your lats and upper back. Flat and incline presses cover your chest, with direct biceps and triceps work twice a week. Finish every day with 25 minutes of core work, including rests.</p>
+ <p>Side and rear delts help build shoulder width. Pulldowns and rows work your lats and upper back. Flat and incline presses cover your chest, with direct biceps and triceps work twice a week. Finish each training day with 25 minutes of core work, including rests.</p>
  <h3>75 minutes including core</h3><p>Select <b>Start session</b> to track total gym time, including breaks and core. The clock stays on as you change exercises and resets when you close the file. On upper-body days, allow 5 minutes to warm up, 40 minutes for lifting with rests and setup, 25 minutes for core and 5 minutes to cool down. Use up to 5 extra minutes for delays, then finish by minute 80. Drop a final accessory set if equipment is busy. Keep your rest periods and technique intact.</p>
- <p>Wednesday is a 30-minute recovery visit. Do a 5-minute easy warm-up and 25 minutes of gentle control work. Rest completely if you need it.</p>
- <h3>Your 25-minute circuit</h3><p>Choose <b>Open core</b> in Workout. Do five moves for one minute each, five rounds in total. Tuesday, Friday and Sunday use 30 seconds of steady work and 30 seconds of rest. Other days use 20 seconds of easy practice and 40 seconds to rest or change positions. The timer shows your next move during each break. Alternate sides within the interval.</p>
+ <p>Sunday is a full rest day. The optional gentle circuit stays out of your six-session and 150-minute weekly targets.</p>
+ <h3>Your 25-minute circuit</h3><p>Choose <b>Open core</b> in Workout. Do five moves for one minute each, five rounds in total. Tuesday and Friday use 30 seconds of steady work and 30 seconds of rest. Other days use 20 seconds of easy practice and 40 seconds to rest or change positions. The timer shows your next move during each break. Alternate sides within the interval.</p>
  <p>Use the timer controls above the exercise list to start or pause the circuit. Video playback is independent. Leaving the circuit pauses the timer. Select <b>Log full 25 minutes</b> once finished or enter your actual minutes and check the box. Log before closing the file. The timer itself resets when you reopen.</p>
  <p>Stay well short of fatigue on easy days. If sore, shorten the session or rest. Stop any movement that hurts. The daily block is a time budget, so there is no need to push through pain.</p>
  </div>
@@ -1411,7 +1429,7 @@ function plan(){
  <p>Keep your warm-up and the first practice sets light. Leave time for rest, setup and your 25-minute core circuit. Choose fewer lifts if you run short of time. Avoid adding a set and weight at the same time.</p>
  <h3>Review every 2–3 weeks</h3><ol><li>Reach the top of the rep range on every set at the same load, with clean technique and at least two reps still possible.</li><li>Repeat that performance on your next session of the same exercise. Then try the smallest available increase, typically about 2–10%, if you feel recovered.</li><li>For example, after two sessions of 25 lb × 12 on every set, try 27.5 lb per hand for 8 reps. A direct jump to 32.5 lb is 30%. Use smaller steps or keep the same weight.</li></ol>
  <p>Rest about two minutes on compound lifts and 60–75 seconds on smaller movements. Take longer if needed. Breathe through each rep, exhaling on the hard part. Stop if something hurts. Ask a trainer to check unfamiliar movements in person.</p></div>
- <div class="panel pad info"><h3>Weekend legs</h3><p>Saturday includes 5 minutes of warm-up, 25 minutes of leg work, a 20-minute run/walk and 25 minutes of easy core. On Sunday, walk for 20 minutes, do up to 30 minutes of light legs, then finish with the 25-minute circuit. Leave time between runs as you get started. Take Sunday off if you are still tired or sore. The leg-work time is a ceiling, so there is no need to add extra sets to fill it.</p></div>
+ <div class="panel pad info"><h3>Weekend legs</h3><p>Saturday includes 5 minutes of warm-up, 25 minutes of leg work, a 20-minute run/walk and 25 minutes of easy core. Sunday has no scheduled exercise. The leg-work time is a ceiling, so there is no need to add extra sets to fill it.</p></div>
  </div><div class="stack">
  <div class="panel pad info" id="help"><h2>Keep your entries</h2>
  <p>Open the downloaded HTML in a browser with JavaScript enabled. Entries autosave in that browser when local storage is available. Private browsing, clearing data or moving the file can remove access to that history.</p>
@@ -1420,7 +1438,7 @@ function plan(){
  <input type="file" id="importBackup" accept=".html,text/html"><label for="importBackup" class="button importLabel">${icon('copy')} Import earlier workout</label>
  <p>CSV gives you the logged data for a spreadsheet. It does not contain the animations. Use <b>Add 4 weeks</b> to keep the program going with your history intact.</p>
  <div class="line" style="margin-top:16px;flex-wrap:wrap"><button class="button dark" data-action="copy">${icon('copy')} Save a copy</button><button class="button" data-action="export">Export CSV</button></div></div>
- <div class="panel pad info warn"><h3>Food and recovery</h3><p><b>1,500 kcal is not a prescribed target here.</b> At 178 cm and 68 kg, height and weight alone cannot establish your energy needs. With four lifting days and two active weekend days, that cap could underfuel your training. Sustained deficits can reduce muscle gain.</p><p>Start by fueling your workouts and eating regular meals with protein and carbohydrates. Have a registered sports dietitian assess your needs before committing to a deficit. Persistent fatigue, falling performance or frequent injuries deserve a review with a health professional.</p><p>Core training can build your abs. How visible they become and how many segments show vary by person. A particular six- or eight-pack cannot be guaranteed.</p></div>
+ <div class="panel pad info warn"><h3>Food and recovery</h3><p><b>1,500 kcal is not a prescribed target here.</b> At 178 cm and 68 kg, height and weight alone cannot establish your energy needs. With five upper-body days and one active weekend day, that cap could underfuel your training. Sustained deficits can reduce muscle gain.</p><p>Start by fueling your workouts and eating regular meals with protein and carbohydrates. Have a registered sports dietitian assess your needs before committing to a deficit. Persistent fatigue, falling performance or frequent injuries deserve a review with a health professional.</p><p>Core training can build your abs. How visible they become and how many segments show vary by person. A particular six- or eight-pack cannot be guaranteed.</p></div>
  <div class="panel pad info"><h3>Weights and variations</h3>
  <p><b>25 lb per hand</b> is a possible starting test for flat dumbbell presses after lighter warm-ups. Pick the load independently for every lift. Use much lighter weights for lateral raises and reverse flyes. The earlier 32.5 lb was left out of your history because the lift was unspecified.</p>
  <p>For two dumbbells, log one dumbbell. Record the total weight for a barbell, including the bar. For cable lifts use the stack reading in pounds. For crossovers log one side. For weighted push-ups enter the vest load alone, or 0 for bodyweight. Log bodyweight drills in reps and cardio in minutes.</p>
@@ -1442,7 +1460,7 @@ function render(top=false){if(activeWatch!==null){stopWatch(watches[activeWatch]
  motion=null;
  $('nav').innerHTML=[['work','Workout'],['guide','Exercises'],['trend','Progress'],['plan','Plan & help']].map(([p,title])=>`<button class="navbtn ${p===page||p==='work'&&page==='summary'?'on':''}" data-go="${p}">${icon(p)} ${title}</button>`).join('');
  root.innerHTML=({work:training,guide,trend:progress,plan,summary})[page]();
- if(page==='work'&&!choosing&&day().slots.length)startMotion(onCore()?clockState().move:current());
+ if(page==='work'&&(index%7!==5||sundayOpen)&&!choosing&&day().slots.length)startMotion(onCore()?clockState().move:current());
  if(page==='guide'&&guideId)startMotion(E[guideId]);
  showThumbs();refreshGym();if(top)window.scrollTo(0,0)
 }
@@ -1488,7 +1506,8 @@ function action(name,el){
  if(name==='pickPreview'){const id=el.dataset.id;hidePreview();toggleChoice(id);return}
  if(name==='whatsnew'){page='guide';filter='New · 17';guideId=null;render(true);return}
  if(name==='gymGo'||name==='gymClear')return gymButton(name);
- if(name==='coreJump'){if(page!=='work')page='work';choosing=false;if(activeWatch===null||!onCore()){slotIndex=day().slots.length-1;render()}$('coreClock').scrollIntoView({block:'center'});return}
+ if(name==='reviewRest'){page='summary';render(true);return}
+ if(name==='coreJump'){sundayOpen=true;if(page!=='work')page='work';choosing=false;if(activeWatch===null||!onCore()){slotIndex=day().slots.length-1;render()}$('coreClock').scrollIntoView({block:'center'});return}
  if(['corePlay','coreReset','logAll'].includes(name))return coreAction(name);
  switch(name){
   case 'copy':exportCopy();break;
