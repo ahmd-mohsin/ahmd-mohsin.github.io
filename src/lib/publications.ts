@@ -76,7 +76,12 @@ const bibliography: Bibliography[] = [
   {
     title: "Teaching Agents to Code Reliably",
     authors: "M. A. Mohsin*, M. Kim, K. Ruan, S. Garg, V. Kumar, M. K. Ramanathan",
-    venue: "Submitted",
+    venue: "ICLR",
+    year: "2027",
+    links: [
+      { label: "paper", url: "https://arxiv.org/abs/2610.03984" },
+      { label: "pdf", url: "https://arxiv.org/pdf/2610.03984" },
+    ],
   },
   {
     title: "LoRe-KV: Lookahead Output-Perturbation with Response-Entropy Weighting for KV Cache Eviction",
@@ -275,7 +280,8 @@ const visuals: PublicationVisual[] = [
     "fullImage": "/publications/reliable-code.svg",
     "imageAlt": "Concept illustration of a code-writing agent checking and revising a program.",
     "imageLabel": "Concept illustration",
-    "imageKind": "conceptual"
+    "imageKind": "conceptual",
+    "writeup": "/teaching-agents/"
   },
   {
     "id": "lore-kv",
