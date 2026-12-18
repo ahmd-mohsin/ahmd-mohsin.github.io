@@ -15,8 +15,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: `${TITLE} · ICLR 2027`,
   description: DESCRIPTION,
-  openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: "/teaching-agents/", siteName: "Muhammad Ahmed Mohsin", images: [{ url: "/og/teaching-agents.png", width: 1200, height: 630, alt: TITLE }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/teaching-agents.png"], creator: "@ahmedmohsin7338" },
+  openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: "/teaching-agents/", siteName: "Muhammad Ahmed Mohsin", images: [{ url: "/og/teaching-agents-cover.jpg", width: 1200, height: 630, alt: TITLE }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/teaching-agents-cover.jpg"], creator: "@ahmedmohsin7338" },
 };
 
 const GREEN = "#3d644b";
