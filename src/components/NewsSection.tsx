@@ -1,6 +1,8 @@
 import { Section } from "@/components/Section";
 
 const newsItems = [
+  { date: "Dec 2026", content: "Two papers accepted at ICLR 2027: General Preference Reinforcement Learning and Teaching Agents to Code Reliably." },
+  { date: "Dec 2026", content: "AgentPersonaBench, a benchmark for persona-driven user simulation, accepted at AAAI Social Simulations." },
   { date: "2026", content: "Mentoring CS-433 Machine Learning course projects at EPFL." },
   { date: "2026", content: "Two papers accepted at CoLM 2026: MicroVerse (identity drift in long-horizon multi-agent simulations) and PersonaEval (persona-based user simulation for evaluating interactive applications)." },
   { date: "2026", content: "Awarded the MATS Research Fellowship for Winter 2027." },

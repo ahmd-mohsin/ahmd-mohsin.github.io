@@ -28,10 +28,21 @@ const bibliography: Bibliography[] = [
   {
     title: "General Preference Reinforcement Learning",
     authors: "M. Umer*, M. A. Mohsin*, A. Bilal*, E. Fox",
-    venue: "Submitted",
+    venue: "ICLR",
+    year: "2027",
     links: [
       { label: "paper", url: "https://arxiv.org/abs/2605.18721" },
       { label: "pdf", url: "https://arxiv.org/pdf/2605.18721" },
+    ],
+  },
+  {
+    title: "Teaching Agents to Code Reliably",
+    authors: "M. A. Mohsin*, M. Kim, K. Ruan, S. Garg, V. Kumar, M. K. Ramanathan",
+    venue: "ICLR",
+    year: "2027",
+    links: [
+      { label: "paper", url: "https://arxiv.org/abs/2610.03984" },
+      { label: "pdf", url: "https://arxiv.org/pdf/2610.03984" },
     ],
   },
   {
@@ -71,16 +82,6 @@ const bibliography: Bibliography[] = [
     links: [
       { label: "paper", url: "https://arxiv.org/abs/2610.19148" },
       { label: "pdf", url: "https://arxiv.org/pdf/2610.19148" },
-    ],
-  },
-  {
-    title: "Teaching Agents to Code Reliably",
-    authors: "M. A. Mohsin*, M. Kim, K. Ruan, S. Garg, V. Kumar, M. K. Ramanathan",
-    venue: "ICLR",
-    year: "2027",
-    links: [
-      { label: "paper", url: "https://arxiv.org/abs/2610.03984" },
-      { label: "pdf", url: "https://arxiv.org/pdf/2610.03984" },
     ],
   },
   {
@@ -226,7 +227,17 @@ const visuals: PublicationVisual[] = [
     "imageAlt": "GPRL pipeline from policy samples through multidimensional preferences to a drift-monitored policy update.",
     "imageLabel": "Figure 2 · p. 4",
     "imageKind": "extracted",
-    "imageSource": "https://arxiv.org/pdf/2605.18721v3"
+    "imageSource": "https://arxiv.org/pdf/2605.18721v3",
+    "writeup": "/papers/gprl/"
+  },
+  {
+    "id": "reliable-code",
+    "image": "/publications/reliable-code.svg",
+    "fullImage": "/publications/reliable-code.svg",
+    "imageAlt": "Concept illustration of a code-writing agent checking and revising a program.",
+    "imageLabel": "Concept illustration",
+    "imageKind": "conceptual",
+    "writeup": "/teaching-agents/"
   },
   {
     "id": "cu-dpo",
@@ -273,15 +284,6 @@ const visuals: PublicationVisual[] = [
     "imageKind": "extracted",
     "imageSource": "https://arxiv.org/pdf/2610.19148v3",
     "writeup": "/papers/plvr"
-  },
-  {
-    "id": "reliable-code",
-    "image": "/publications/reliable-code.svg",
-    "fullImage": "/publications/reliable-code.svg",
-    "imageAlt": "Concept illustration of a code-writing agent checking and revising a program.",
-    "imageLabel": "Concept illustration",
-    "imageKind": "conceptual",
-    "writeup": "/teaching-agents/"
   },
   {
     "id": "lore-kv",
@@ -419,4 +421,4 @@ export const publications: Publication[] = bibliography.map((paper, index) => ({
   ...visuals[index],
 }));
 
-export const selectedPublicationIds = ["plvr", "cu-dpo", "gprl", "adaptive-compute"];
+export const selectedPublicationIds = ["gprl", "reliable-code", "plvr", "cu-dpo", "adaptive-compute"];
