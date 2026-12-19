@@ -46,6 +46,15 @@ const bibliography: Bibliography[] = [
     ],
   },
   {
+    title: "AgentPersonaBench: Benchmarking Persona-Driven User Simulation",
+    authors: "Jintao Huang, et al., Muhammad Ahmed Mohsin, et al., Yuexing Hao",
+    venue: "AAAI Social Simulations",
+    links: [
+      { label: "paper", url: "https://arxiv.org/abs/2610.04379" },
+      { label: "pdf", url: "https://arxiv.org/pdf/2610.04379" },
+    ],
+  },
+  {
     title: "Continuous-Utility Direct Preference Optimization",
     authors: "M. A. Mohsin, M. Umer, E. Fox",
     venue: "EMNLP",
@@ -238,6 +247,14 @@ const visuals: PublicationVisual[] = [
     "imageLabel": "Concept illustration",
     "imageKind": "conceptual",
     "writeup": "/teaching-agents/"
+  },
+  {
+    "id": "agentpersonabench",
+    "image": "/publications/agentpersonabench.svg",
+    "fullImage": "/publications/agentpersonabench.svg",
+    "imageAlt": "Concept illustration of a persona card steering a simulated user agent whose actions are checked against the persona.",
+    "imageLabel": "Concept illustration",
+    "imageKind": "conceptual"
   },
   {
     "id": "cu-dpo",

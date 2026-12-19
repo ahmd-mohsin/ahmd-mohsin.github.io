@@ -85,6 +85,17 @@ drawings.personaeval = [
   label(395, 330, "interactive application"),
 ].join("");
 
+drawings.agentpersonabench = [
+  label(300, 54, "Persona in · behaviour out"),
+  rect(52, 104, 136, 196, "#fffdf8"), person(120, 152, C.gold), line(78, 204, 162, 204), line(78, 226, 150, 226), line(78, 248, 156, 248), line(78, 270, 138, 270),
+  arrow(201, 202, 250, 202),
+  circle(300, 202, 43, C.pale), text(300, 210, "agent", 20),
+  arrow(352, 202, 401, 202),
+  rect(414, 104, 136, 196, "#fffdf8"),
+  ...[0, 1, 2, 3].map((i) => line(432, 136 + i * 44, 500 - (i % 2) * 14, 136 + i * 44, i === 2 ? C.gold : C.line) + (i === 2 ? path(`M${520} ${130 + i * 44} l12 12 M${532} ${130 + i * 44} l-12 12`, "#b5653d", 3) : check(526, 136 + i * 44))),
+  label(120, 335, "persona"), label(300, 335, "simulated user"), label(482, 335, "actions"),
+].join("");
+
 drawings["causal-priors"] = [
   label(300, 53, "Evidence meets meaning"),
   path("M145 141 L251 200", C.ink, 2, false, true), line(145, 252, 251, 204, C.line, false, true),

@@ -148,6 +148,12 @@
     "alt": "Concept illustration of three personas evaluating one interactive application."
   },
   {
+    "id": "agentpersonabench",
+    "kind": "conceptual",
+    "basis": "Publication title and abstract. A persona conditions a simulated user agent, and its actions are checked against the persona; not an experimental result.",
+    "alt": "Concept illustration of a persona card steering a simulated user agent whose actions are checked against the persona."
+  },
+  {
     "id": "causal-priors",
     "kind": "conceptual",
     "basis": "Existing publication title. A partially oriented causal graph with a separate semantic-prior input; not an inferred experimental result.",
