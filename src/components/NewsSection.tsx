@@ -1,6 +1,12 @@
+import { ReactNode } from "react";
 import { Section } from "@/components/Section";
 
-const newsItems = [
+const ext = (href: string, label: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="link">{label}</a>
+);
+
+const newsItems: { date: string; content: ReactNode }[] = [
+  { date: "Dec 2026", content: <>Contributor to {ext("https://sciences-last-exam.org/", "Science’s Last Exam")}, an evaluation of AI agents on end-to-end scientific research, and to {ext("https://asibench.apexin.ai/", "ASI-Bench")}, a benchmark of project-level AI for science agents. Both papers will appear in early 2027.</> },
   { date: "Dec 2026", content: "Two papers accepted at ICLR 2027: General Preference Reinforcement Learning and Teaching Agents to Code Reliably." },
   { date: "Dec 2026", content: "Adaptive Replay Refinement, a test-time method that splits compute between revising an answer and sampling a new one, accepted at Findings of ACL." },
   { date: "Dec 2026", content: "AgentPersonaBench, a benchmark for persona-driven user simulation, accepted at AAAI Social Simulations." },
@@ -37,7 +43,7 @@ function NewsList({ start, end }: { start: number; end?: number }) {
     <ul className="divide-y divide-[var(--c-rule)]">
       {newsItems.slice(start, end).map((item, i) => (
         <li
-          key={`${item.date}-${item.content}`}
+          key={`${item.date}-${start + i}`}
           className="grid gap-1 py-3.5 first:pt-0 sm:grid-cols-[100px_minmax(0,1fr)] sm:gap-x-6"
           data-testid={`card-news-${start + i}`}
         >
