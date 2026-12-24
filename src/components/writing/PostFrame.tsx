@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import type { Post } from "@/lib/writing";
+import { RolloutField } from "@/components/writing/RolloutField";
 
 export function PostFrame({ post, children }: { post: Post; children: ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export function PostFrame({ post, children }: { post: Post; children: ReactNode 
             {post.external && <>{post.venue && " · "}<a href={post.external} target="_blank" rel="noopener noreferrer" className="link">Read the paper</a></>}
           </p>
         )}
+        <RolloutField seed={post.slug} />
       </header>
       <hr className="rule" />
       {post.description && <p className="text-[1.1rem] text-[var(--c-muted)] mb-9 leading-relaxed">{post.description}</p>}

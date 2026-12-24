@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { blogPosts, paperPosts, type Post } from "@/lib/writing";
+import { RolloutField } from "@/components/writing/RolloutField";
 
 export const metadata: Metadata = {
   title: "Writing — Muhammad Ahmed Mohsin",
@@ -29,6 +30,7 @@ export default function WritingIndex() {
         <p className="section-kicker mb-4">Notes from my research</p>
         <h1 className="text-[3rem] font-normal leading-tight mb-4">Writing</h1>
         <p className="text-[1.15rem] text-[var(--c-muted)]">Essays and paper notes on how language models learn, reason, and act.</p>
+        <RolloutField seed="writing" />
       </header>
       {blogPosts.length > 0 && (
         <section className="mb-10" aria-labelledby="essays-heading">
