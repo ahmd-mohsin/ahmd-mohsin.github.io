@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block;width:512px;height:512px;image-rendering:pixelated}</style></head>
+<body><canvas id="c" width="32" height="32"></canvas>
+<script>
+// Site icon: the Stanford Dish in pixel art on cardinal. 32 x 32 pixels, shown at 16x.
+const g = document.getElementById('c').getContext('2d');
+const P = (x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+// cardinal sky
+R(0, 0, 32, 32, '#8c1515');
+const line = (x1, y1, x2, y2, c) => { const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1), 1); for (let k = 0; k <= n; k++) P(Math.round(x1 + (x2 - x1) * k / n), Math.round(y1 + (y2 - y1) * k / n), c); };
+// golden hill
+for (let x = 0; x < 32; x++) { const top = 26 + Math.round(Math.sin(x * 0.25 + 1) * 0.8); for (let y = top; y < 32; y++) P(x, y, y === top ? '#e6c27a' : (x + y) % 3 === 0 ? '#b88a44' : '#cfa458'); }
+// tower: column and splayed legs
+R(18, 17, 2, 10, '#d9d4cc'); P(19, 17, '#bdb8b0'); line(14, 27, 18, 21, '#cfcac2'); line(23, 27, 19, 21, '#cfcac2'); line(15, 25, 22, 25, '#bdb8b0');
+// the dish, facing up and to the left
+const cx = 17.5, cy = 13, nA = (225 * Math.PI) / 180, uA = nA + Math.PI / 2;
+const nx = Math.cos(nA), ny = Math.sin(nA), ux = Math.cos(uA), uy = Math.sin(uA);
+for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+  const px = x + 0.5 - cx, py = y + 0.5 - cy, a = px * ux + py * uy, b = px * nx + py * ny;
+  const d = (a * a) / (9.6 * 9.6) + (b * b) / (4.6 * 4.6); if (d > 1) continue;
+  let c = b < 0 ? (d > 0.72 ? '#d8d3cb' : Math.abs(Math.sqrt(d) - 0.48) < 0.08 ? '#e4e0d8' : '#f6f3ec') : (d > 0.7 ? '#9e9992' : '#b9b4ac');
+  P(x, y, c);
+}
+// feed arm to the focus, with signal rings
+const fx = cx + nx * 8.5, fy = cy + ny * 8.5;
+line(cx + ux * 7.5, cy + uy * 7.5, fx, fy, '#6e6a66'); line(cx - ux * 7.5, cy - uy * 7.5, fx, fy, '#6e6a66');
+R(Math.round(fx) - 1, Math.round(fy) - 1, 2, 2, '#f2c94c');
+[3.5, 6.5].forEach(r => { for (let a = -0.7; a <= 0.7; a += 0.12) P(Math.round(fx + Math.cos(nA + a) * r), Math.round(fy + Math.sin(nA + a) * r), '#efb3b3'); });
+</script></body></html>
