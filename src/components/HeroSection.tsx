@@ -1,5 +1,5 @@
 import { Sprite, sprites } from "@/components/Sprite";
-import { HooverScene } from "@/components/pixel/HooverScene";
+import { StanfordTour } from "@/components/pixel/StanfordTour";
 
 const links = [
   { href: "mailto:muahmed@stanford.edu", label: "Email" },
@@ -14,7 +14,7 @@ export function HeroSection() {
   return (
     <section id="about" aria-labelledby="name" className="scroll-mt-8">
       <div className="hero-scene">
-        <HooverScene className="hero-scene-art" towerAt={0.7} />
+        <StanfordTour className="hero-scene-art" />
         <div className="portfolio-shell hero-scene-inner">
           <header className="hero-card">
             <p className="section-kicker">CS PhD student · Stanford NLP</p>
