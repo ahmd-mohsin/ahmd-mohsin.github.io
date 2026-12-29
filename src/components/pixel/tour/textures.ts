@@ -375,76 +375,87 @@ export function cloth() {
   });
 }
 
-/**
- * Golden mosaic for the Memorial Church facade: a gold field with rows of robed figures and halos, a
- * larger central figure, and a patterned border. Mapped once over the whole mosaic panel.
- */
+// The gable mosaic follows the arch of the central window. The field, foliage,
+// drapery and stone borders are drawn into a single texture shared by both shots.
 export function mosaic() {
-  return make(512, 384, (g, w, h) => {
+  return make(768, 448, (g, w, h) => {
     const r = rng(121);
-    g.fillStyle = "#c99a32";
+    const sky = g.createLinearGradient(0, 0, 0, 270);
+    sky.addColorStop(0, "#ecc580");
+    sky.addColorStop(.54, "#959ab1");
+    sky.addColorStop(1, "#635562");
+    g.fillStyle = sky;
     g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
-      g.fillStyle = vary(["#d8a838", "#c8962c", "#e2b84a", "#bf8c28"][Math.floor(r() * 4)], r, 12);
-      g.fillRect(x, y, 3.4, 3.4);
-    }
-    const robes = ["#9a2a20", "#2a4a8a", "#e8e0cc", "#2e6a3a", "#7a2a6a", "#b84a22", "#3a5a9a"];
-    const figure = (x: number, y: number, s: number) => {
-      const robe = robes[Math.floor(r() * robes.length)];
-      g.fillStyle = "#f2d36a";
-      g.beginPath();
-      g.arc(x, y - s * 1.05, s * 0.34, 0, Math.PI * 2);
-      g.fill();
-      g.strokeStyle = "#9a6a1a";
-      g.lineWidth = 1;
-      g.stroke();
-      g.fillStyle = "#e6b48a";
-      g.beginPath();
-      g.arc(x, y - s * 1.05, s * 0.18, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = robe;
-      g.beginPath();
-      g.moveTo(x - s * 0.22, y - s * 0.85);
-      g.lineTo(x + s * 0.22, y - s * 0.85);
-      g.lineTo(x + s * 0.38, y + s * 0.6);
-      g.lineTo(x - s * 0.38, y + s * 0.6);
-      g.closePath();
-      g.fill();
-      g.fillStyle = "rgba(0,0,0,0.25)";
-      g.fillRect(x - s * 0.04, y - s * 0.7, s * 0.08, s * 1.25);
-      g.fillStyle = robes[Math.floor(r() * robes.length)];
-      g.fillRect(x - s * 0.3, y - s * 0.55, s * 0.6, s * 0.14);
-    };
-    // upper rows of angels and saints
-    for (let row = 0; row < 3; row++) {
-      const y = 90 + row * 92;
-      const n = 9 + row;
-      for (let i = 0; i < n; i++) {
-        const x = 30 + (i + 0.5) * ((w - 60) / n);
-        if (Math.abs(x - w / 2) < 70 && row < 2) continue;
-        figure(x, y, 28);
+    for (const x of [243, 280, 457, 514, 540]) {
+      const y = 99 + r() * 35;
+      g.strokeStyle = "#53464a";
+      g.lineWidth = 6;
+      g.beginPath(); g.moveTo(x + 12, 210); g.lineTo(x, y); g.stroke();
+      g.strokeStyle = "#374f48";
+      for (let i = -4; i <= 4; i++) {
+        g.beginPath(); g.moveTo(x, y);
+        g.quadraticCurveTo(x + 10 * i, y - 42 + r() * 30, x + 13 * i, y - 19 + r() * 50);
+        g.stroke();
       }
     }
-    // central figure in a light mandorla
-    g.fillStyle = "#f0d888";
-    g.beginPath();
-    g.ellipse(w / 2, 120, 58, 92, 0, 0, Math.PI * 2);
-    g.fill();
-    g.strokeStyle = "#a8241a";
-    g.lineWidth = 4;
-    g.stroke();
-    figure(w / 2, 150, 62);
-    // border
-    for (let x = 0; x < w; x += 12) {
-      g.fillStyle = (x / 12) % 2 ? "#8a2a1a" : "#2a4a7a";
-      g.fillRect(x, h - 14, 10, 10);
-      g.fillRect(x, 2, 10, 8);
+    const robes = ["#923f3b", "#344872", "#9d7754", "#325952", "#593953", "#ded2ae"];
+    function figure(x: number, y: number, scale: number, central = false) {
+      g.save(); g.translate(x, y); g.scale(scale, scale);
+      const tone = central ? "#fff0cd" : robes[Math.floor(r() * robes.length)];
+      g.fillStyle = "#e9c77a";
+      g.beginPath(); g.arc(0, -49, 13, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#452d26";
+      g.beginPath(); g.ellipse(0, -46, 9, 13, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#cf9462";
+      g.beginPath(); g.ellipse(0, -47, 6, 8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = tone;
+      g.fill(new Path2D("M-10 -36 Q0 -41 11 -36 L19 24 L-19 24 Z"));
+      g.fillStyle = "#3e232957";
+      g.fill(new Path2D("M-7 -29 L-3 -22 L-9 24 L-15 24 Z M4 -24 L14 24 L7 24 Z"));
+      g.lineWidth = 8;
+      g.strokeStyle = tone;
+      g.beginPath(); g.moveTo(-7, -32); g.lineTo(central ? -37 : -16, central ? -22 : -8); g.stroke();
+      g.strokeStyle = central ? "#a5483c" : "#eed79c";
+      g.lineWidth = central ? 6 : 3;
+      g.beginPath(); g.moveTo(-11, -33); g.lineTo(12, -10); g.lineTo(13, 21); g.stroke();
+      g.restore();
     }
-    grain(g, w, h, 18, r);
+    for (let i = -9; i <= 9; i++) {
+      const x = w / 2 + i * 36;
+      const y = 132 + Math.abs(i) * 12;
+      if (i) figure(x, y, .84 + r() * .25);
+    }
+    for (let i = -8; i <= 8; i++) if (i) figure(w / 2 + i * 43, 150 + Math.abs(i) * 14, 1.06);
+    figure(w / 2, 139, 1.24, true);
+    for (const x of [35, 731]) {
+      figure(x, 308, 1.16);
+      figure(x, 404, 1.12);
+    }
+    function arch(x: number, y: number, radius: number) {
+      for (const [extra, color] of [[12, "#644435"], [8, "#e3bd81"], [2, "#89603f"]] as const) {
+        g.fillStyle = color;
+        g.beginPath(); g.arc(x, y, radius + extra, Math.PI, 2 * Math.PI);
+        g.lineTo(x + radius + extra, h); g.lineTo(x - radius - extra, h); g.fill();
+      }
+      g.fillStyle = "#e1b77c";
+      for (let i = 0; i <= 30; i++) {
+        const a = i * Math.PI / 30;
+        g.beginPath(); g.arc(x + radius * Math.cos(a), y - radius * Math.sin(a), 3.8, 0, 2 * Math.PI); g.fill();
+      }
+    }
+    arch(169, 304, 108); arch(599, 304, 108); arch(384, 301, 142);
+    g.fillStyle = "#c3a279"; g.fillRect(65, 406, 638, 42);
+    for (let i = 0; i < 23; i++) {
+      g.fillStyle = "#77513e"; g.fillRect(66 + i * 28, 412, 20, 26);
+      g.fillStyle = "#d2b384"; g.fillRect(69 + i * 28, 415, 14, 20);
+    }
+    for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) {
+      g.fillStyle = r() < .5 ? "#34141e3b" : "#ffeca32b"; g.fillRect(x, y, 3.5, 3.5);
+    }
+    grain(g, w, h, 25, r);
   }, { repeat: false });
 }
 
-/** Window glow for the church at night: same layout as the mosaic, warm in the glass, dark elsewhere. */
 export function glowDot() {
   return make(64, 64, (g, w, h) => {
     const grd = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
@@ -490,37 +501,14 @@ export function moon() {
   }, { repeat: false });
 }
 
-/** Hoover Tower shaft: smooth sandstone with tall bands of narrow windows. One tile = 12 m wide, 12 m tall. */
-export function hooverShaft(lit = false) {
+/** Pale stucco on the tower. The recessed windows and pilasters are geometry. */
+export function hooverShaft() {
   return make(256, 256, (g, w, h) => {
     const r = rng(141);
-    if (lit) {
-      g.fillStyle = "#000";
-      g.fillRect(0, 0, w, h);
-    } else {
-      g.fillStyle = "#c9a66e";
-      g.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 8) {
-        g.fillStyle = "rgba(90,60,30,0.12)";
-        g.fillRect(0, y, w, 1);
-      }
-      speckle(g, w, h, 900, ["#bb9862", "#d6b682", "#c19e68"], 2, r);
-    }
-    for (let col = 0; col < 3; col++) {
-      for (let row = 0; row < 6; row++) {
-        const x = 72 + col * 44, y = 10 + row * 42;
-        for (let k = 0; k < 2; k++) {
-          const on = r() < 0.5;
-          g.fillStyle = lit ? (on ? "#ffcc77" : "#000") : "#2a2420";
-          g.fillRect(x + k * 12, y, 8, 30);
-          if (!lit) {
-            g.fillStyle = "rgba(255,240,210,0.25)";
-            g.fillRect(x + k * 12, y + 30, 8, 2);
-          }
-        }
-      }
-    }
-    if (!lit) grain(g, w, h, 14, r);
+    g.fillStyle = "#e5c5ad";
+    g.fillRect(0, 0, w, h);
+    speckle(g, w, h, 1300, ["#dcb8a1", "#efceb3", "#dfbfae"], 3, r);
+    grain(g, w, h, 13, r);
   });
 }
 

@@ -115,8 +115,7 @@ export function createKit(): Kit {
     mosaic: T.mosaic(),
     glow: T.glowDot(),
     moon: T.moon(),
-    shaft: T.hooverShaft(false),
-    shaftLit: T.hooverShaft(true),
+    shaft: T.hooverShaft(),
     lattice: T.dishLattice(),
     city: T.cityLights(),
     cityGround: T.cityGround(),
@@ -145,7 +144,6 @@ export function createKit(): Kit {
     glass: L({ color: 0x1a1a22 }),
     glassWarm: L({ color: 0x2a2018, emissive: new THREE.Color(0xffb45a), emissiveIntensity: 0 }),
     darkMetal: L({ color: 0x2b2d30 }),
-    shaft: L({ map: tex.shaft, emissiveMap: tex.shaftLit, emissive: new THREE.Color(0x000000) }),
     lattice: L({ map: tex.lattice, alphaTest: 0.3, side: THREE.DoubleSide }),
     concrete: L({ map: tex.stone, color: 0xe6e2d6 }),
     city: new THREE.MeshBasicMaterial({ map: tex.city, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
@@ -226,7 +224,7 @@ export function makeSky(o: SkyOpts) {
           vec2 id = floor(g);
           float h = hash(id);
           vec2 f = fract(g) - 0.5;
-          float s = step(0.993, h) * smoothstep(0.35, 0.0, length(f)) * smoothstep(0.03, 0.25, y);
+          float s = step(0.993, h) * (1.0 - smoothstep(0.0, 0.35, length(f))) * smoothstep(0.03, 0.25, y);
           col += vec3(0.9, 0.92, 1.0) * s * stars * (0.6 + 0.4 * sin(time * 2.0 + h * 50.0));
         }
         gl_FragColor = vec4(col, 1.0);
@@ -371,11 +369,20 @@ export const pose = {
     p.hips.position.y = 0.92 + Math.abs(Math.cos(ph)) * 0.03;
   },
   pedal(p: Person, ph: number) {
-    p.torso.rotation.x = 0.42;
-    p.legL.rotation.x = -1.15 + 0.42 * Math.sin(ph);
-    p.legR.rotation.x = -1.15 - 0.42 * Math.sin(ph);
-    p.shinL.rotation.x = 1.05 + 0.4 * Math.cos(ph);
-    p.shinR.rotation.x = 1.05 - 0.4 * Math.cos(ph);
+    // Solve the two leg segments in the bike's YZ plane, targeting each
+    // pedal relative to the saddle with clearance for the sole.
+    const lift = .012 * Math.cos(2 * ph);
+    p.hips.position.y = .94 + lift;
+    p.torso.rotation.set(.42 - lift, 0, -.035 * Math.sin(ph));
+    p.head.rotation.x = -.31 + lift;
+    for (const side of [1, -1]) {
+      const down = .94 + lift - (.34 + side * .16 * Math.cos(ph) + .05);
+      const forward = .15 + side * .16 * Math.sin(ph);
+      const bend = Math.acos((down ** 2 + forward ** 2 - .45 ** 2 - .43 ** 2) / (2 * .45 * .43));
+      const hip = -Math.atan2(forward, down) - Math.atan2(.43 * Math.sin(bend), .45 + .43 * Math.cos(bend));
+      (side === 1 ? p.legL : p.legR).rotation.x = hip;
+      (side === 1 ? p.shinL : p.shinR).rotation.x = bend;
+    }
     p.armL.rotation.set(-1.05, 0, 0.12);
     p.armR.rotation.set(-1.05, 0, -0.12);
     p.foreL.rotation.x = -0.35;
@@ -507,10 +514,9 @@ export function makeCyclist(kit: Kit, r: () => number, bikeColor?: string, rider
 export function animateCyclist(c: Cyclist, t: number) {
   const ph = t * c.speed * 1.6 + c.phase;
   pose.pedal(c.rider, ph);
-  c.rider.hips.position.y = 0.94;
-  c.bike.crank.rotation.x = -ph;
-  c.bike.wheels.forEach((w) => (w.rotation.x = -t * c.speed / 0.34));
-  c.root.rotation.z = Math.sin(ph * 0.5) * 0.015;
+  c.bike.crank.rotation.x = ph;
+  c.bike.wheels.forEach((w) => (w.rotation.x = t * c.speed / 0.358));
+  c.root.rotation.z = Math.sin(ph) * 0.018;
 }
 
 /* ----------------------------------------------------------------- plants */

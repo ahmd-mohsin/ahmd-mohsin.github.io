@@ -1,13 +1,15 @@
+import { makeCompanion } from "./companion";
+import { bayScenes, student } from "./bay";
 import * as THREE from "three";
 import { rng } from "./textures";
 import {
-  Kit, SkyOpts, makeSky, makePerson, randomPerson, pose, bakePerson, makeBike, makeCyclist, animateCyclist,
-  makePalm, makeOak, makeCypress, makeHedge, makeLamp, makeCow, ground, boxUV, paint, at, merge, V, Person, Cyclist, planarUV,
+  Kit, Geo, SkyOpts, makeSky, makePerson, randomPerson, pose, bakePerson, makeBike, makeCyclist, animateCyclist,
+  makePalm, makeOak, makeCypress, makeHedge, makeLamp, makeCow, ground, boxUV, paint, at, merge, V, Person, Cyclist, planarUV, rod,
 } from "./kit";
 import { quadBuilding, arcade, memorialChurch, hooverTower, dish, fountain, waterJets } from "./buildings";
 
 /*
- * The six shots of the tour. Each shot builds its own scene and moves the camera and the people
+ * The shots of the tour. Each shot builds its own scene and moves the camera and the people
  * as a function of local time t in seconds. The engine cuts between shots with a short dip to black.
  */
 
@@ -39,7 +41,7 @@ interface BaseOpts {
   fill?: [string, number, THREE.Vector3];
 }
 
-function base(o: BaseOpts): Base {
+export function base(o: BaseOpts): Base {
   const scene = new THREE.Scene();
   const sky = makeSky(o.sky);
   scene.add(sky.mesh);
@@ -109,7 +111,13 @@ function bikeRig(kit: Kit, sleeve: string, skin: string) {
     rig.add(hand);
   }
   // watch on the left wrist
-  const watch = new THREE.Mesh(paint(at(new THREE.BoxGeometry(0.14, 0.06, 0.08), 0, 0, 0), "#8a8c90"), kit.people);
+  const watch = new THREE.Mesh(merge([
+    paint(at(new THREE.BoxGeometry(.136, .055, .085), 0, 0, 0), "#606774"),
+    paint(at(new THREE.CylinderGeometry(.052, .052, .022, 24), 0, .028, 0), "#d8d2ba"),
+    paint(at(new THREE.CylinderGeometry(.046, .046, .024, 24), 0, .03, 0), "#0f1e27"),
+    paint(rod(V(0, .045, 0), V(-.016, .045, -.024), .003), "#f6ede1"),
+    paint(rod(V(0, .045, 0), V(.032, .045, -.013), .002), "#f6ede1"),
+  ]), kit.people);
   watch.position.set(-0.38, 0.09, 0.14);
   rig.add(watch);
   rig.traverse((o) => { (o as THREE.Mesh).castShadow = false; o.frustumCulled = false; });
@@ -126,6 +134,38 @@ function placeRig(rig: THREE.Object3D, cam: THREE.Camera, off: THREE.Vector3) {
 
 /* --------------------------------------------------------- 1. White Plaza */
 
+// Bands of red and white flowers along the Oval and plaza. All the flower heads
+// share geometry, with slight height, size and color variations per instance.
+function flowerBorders(scene: THREE.Scene, beds: [number, number, number, number][]) {
+  const random = rng(876);
+  const count = 300;
+  const blossoms = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0),
+    new THREE.MeshLambertMaterial(), beds.length * count);
+  const edges: Geo[] = [];
+  const instance = new THREE.Object3D(), tint = new THREE.Color();
+  beds.forEach(([x, z, w, d], i) => {
+    edges.push(paint(at(new THREE.BoxGeometry(w, .23, d), x, .13, z), "#274625"));
+    for (const s of [-1, 1]) {
+      const offset = w > d ? V(0, 0, s * d / 2) : V(s * w / 2, 0, 0);
+      edges.push(paint(at(new THREE.BoxGeometry(w > d ? w : .12, .18, w > d ? .12 : d), x + offset.x, .105, z + offset.z), "#bc9b81"));
+    }
+    for (let k = 0; k < count; k++) {
+      const dx = random() - .5, dz = random() - .5;
+      const stripe = Math.abs((w > d ? dz : dx) + .13 * Math.sin(9 * (w > d ? dx : dz)));
+      const radius = .076 + .076 * random();
+      instance.position.set(x + dx * w, .25 + random() * .13, z + dz * d);
+      instance.scale.set(radius, radius * .87, radius);
+      instance.updateMatrix();
+      const index = i * count + k;
+      blossoms.setMatrixAt(index, instance.matrix);
+      const color = stripe < .15 ? "#fff0dd" : random() < .5 ? "#ab1232" : "#f33330";
+      blossoms.setColorAt(index, tint.set(color).multiplyScalar(.58 + random() * .67));
+    }
+  });
+  blossoms.receiveShadow = true;
+  scene.add(blossoms, new THREE.Mesh(merge(edges), new THREE.MeshLambertMaterial({ vertexColors: true })));
+}
+
 export function shotFountain(kit: Kit): Shot {
   const b = base({
     sky: { top: "#1d62d8", mid: "#3d88ec", horizon: "#9cc6f2", sun: "#fff4d8", sunDir: V(0.5, 0.75, 0.4), clouds: 0.25, cloudDark: "#b6c8e4" },
@@ -136,7 +176,7 @@ export function shotFountain(kit: Kit): Shot {
   s.add(ground(kit.m.pavers, 260, 260, 3));
   const f = fountain(kit);
   s.add(f.group);
-  const jets = waterJets(800);
+  const jets = waterJets(2600);
   s.add(jets.points);
   const back = quadBuilding(kit, { w: 54, d: 14, h: 11, floors: 2, arched: true });
   back.position.set(8, 0, -30);
@@ -148,12 +188,20 @@ export function shotFountain(kit: Kit): Shot {
   left.position.set(-50, 0, -10);
   s.add(left);
   const ht = hooverTower(kit, 0);
-  ht.group.position.set(-46, 0, -120);
+  ht.group.position.set(-46, 0, -173);
   ht.group.rotation.y = 0.3;
   s.add(ht.group);
   for (const [x, z, h] of [[-3, -12, 13], [16, -15, 15], [-17, -16, 12], [28, -10, 14]]) { const p = makePalm(kit, h, x * 7 + z); p.position.set(x, 0, z); s.add(p); }
   for (const [x, z, sp] of [[6, -18, 4.5], [-9, -19, 4], [22, -20, 5], [-26, -14, 4.2]]) { const o = makeOak(kit, 7, sp, x * 13 + z); o.position.set(x, 0, z); s.add(o); }
   for (const x of [-14, 0, 14, 28]) { const hg = makeHedge(kit, 10, 1.1, 1.6); hg.position.set(x, 0, -17); s.add(hg); }
+  flowerBorders(s, [[-9, -10, 7.3, 1.25], [9, -10, 7.3, 1.25], [-12, 1.8, 5.4, 1.1], [12, 1.8, 5.4, 1.1]]);
+  for (const x of [-8.7, 8.7]) {
+    const planter = new THREE.Mesh(at(boxUV(3.8, .62, 3.8), x, .31, -3), kit.m.stone);
+    planter.receiveShadow = true;
+    const shade = makeOak(kit, 8, 4.7, x < 0 ? 92 : 47);
+    shade.position.set(x, .5, -3);
+    s.add(planter, shade);
+  }
   // parked bikes
   for (let i = 0; i < 5; i++) {
     const bk = makeBike(kit, ["#2e6a3a", "#8a1e1a", "#2a4a8a", "#1e1e22", "#6a6a6e"][i]);
@@ -183,7 +231,7 @@ export function shotFountain(kit: Kit): Shot {
     label: "White Plaza", duration: 6.5, scene: s, fov: 52,
     update(t, cam) {
       const k = ease(Math.min(1, t / 6.5));
-      look(cam, V(lerp(1.4, 0.4, k), 2.05, lerp(21.5, 19.8, k)), V(lerp(0.4, -0.2, k), 3.4, 0));
+      look(cam, V(lerp(2.65, -1.54, k), 2.05 + .26 * k, lerp(21.5, 19.8, k)), V(lerp(.42, -.28, k), 3.75, 0));
       fans.forEach((p, i) => { pose.stand(p); pose.wave(p, t + i * 0.7, i === 2); });
       walkers(ws, t);
       jets.update(t);
@@ -245,6 +293,28 @@ export function shotPalmDrive(kit: Kit): Shot {
     lamp.position.set(sx * 8.6, 0, 30);
     s.add(lamp);
   }
+  const borders: [number, number, number, number][] = [];
+  const markers: Geo[] = [];
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 7; i++) borders.push([side * 7.49, 21.5 + i * 11, 1.53, 8.8]);
+    markers.push(paint(at(new THREE.BoxGeometry(.15, .14, 113), side * 6.53, .073, 70), "#c4b29e"));
+    markers.push(paint(at(new THREE.BoxGeometry(.087, .009, 94), side * 5.32, .028, 63), "#f3ecde"));
+    for (let i = 0; i < 6; i++) {
+      const pathLamp = makeLamp(kit, false, 3.65);
+      pathLamp.position.set(side * 10.86, 0, 23 + i * 15.4);
+      s.add(pathLamp);
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = side * 9.6, z = 35 + i * 9 + 2.4 * Math.cos(i * 3.1 + side);
+      const person = randomPerson(kit, rng(900 + i + side * 50));
+      person.root.position.set(x, .05, z);
+      person.root.rotation.y = -side * 1.5;
+      pose.stand(person);
+      s.add(person.root);
+    }
+  }
+  flowerBorders(s, borders);
+  s.add(new THREE.Mesh(merge(markers), kit.people));
   // buildings framing the drive near the church
   for (const sx of [-1, 1]) {
     const qb = quadBuilding(kit, { w: 26, d: 14, h: 10, floors: 2, arched: true });
@@ -257,6 +327,14 @@ export function shotPalmDrive(kit: Kit): Shot {
   s.add(bs);
   const cyclists: { c: Cyclist; x: number; z0: number }[] = [];
   const lead = makeCyclist(kit, r, "#1e1e22", { shirt: "#c8322a", pants: "#2a4aa0", backpack: "#1e2a44", hair: "#1a1410", sleeves: "long" });
+  const gear: Geo[] = [];
+  for (const side of [-1, 1]) {
+    gear.push(paint(at(new THREE.BoxGeometry(.028, .381, .02), side * .124, .331, -.255), "#304566"));
+    gear.push(paint(at(new THREE.BoxGeometry(.064, .026, .023), side * .086, .366, -.268), "#bbc1ce"));
+  }
+  gear.push(paint(at(new THREE.BoxGeometry(.28, .133, .064), 0, .247, -.261), "#233750"));
+  gear.push(paint(at(new THREE.BoxGeometry(.236, .018, .028), 0, .297, -.296), "#d4be9b"));
+  lead.rider.torso.add(new THREE.Mesh(merge(gear), kit.people));
   lead.speed = 5;
   s.add(lead.root);
   for (let i = 0; i < 12; i++) {
@@ -330,7 +408,7 @@ export function shotArcade(kit: Kit): Shot {
   for (let i = 0; i < 2; i++) { const c = makeCyclist(kit, r, i ? "#2e6a3a" : "#c8c4b8", optsA[i]); s.add(c.root); ahead.push(c); }
   const side = makeCyclist(kit, r, "#1e1e22", { shirt: "#8a1e1e", pants: "#2a2a30", hair: "#1a1410" });
   s.add(side.root);
-  const rig = bikeRig(kit, "#f0a020", "#f0a020");
+  const rig = bikeRig(kit, "#951933", "#bb7852");
   s.add(rig);
   return {
     label: "Main Quad", duration: 6.5, scene: s, fov: 58,
@@ -338,7 +416,9 @@ export function shotArcade(kit: Kit): Shot {
       const x = 40 - 4.8 * t;
       const bob = Math.sin(t * 9) * 0.012;
       look(cam, V(x, 1.62 + bob, 2.4), V(x - 22, 1.35, 2.7));
-      placeRig(rig, cam, V(0, -0.3, -0.78));
+      const gripY = -.737 * .78 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+      placeRig(rig, cam, V(.01 * Math.sin(3 * t), gripY, -.78));
+      rig.rotateZ(.018 * Math.sin(t * 4.8));
       rig.rotateX(0.3);
       ahead[0].root.position.set(x - 7 - Math.sin(t * 0.4) * 0.3, 0, 2.2);
       ahead[1].root.position.set(x - 15 + t * 0.15, 0, 3.0);
@@ -352,13 +432,70 @@ export function shotArcade(kit: Kit): Shot {
 
 /* ------------------------------------------------------------ 4. Hoover Tower at sunset */
 
+// A few distant birds give scale to the tower. Both wing tips move around
+// a fixed shoulder line, with glides between short bursts of flapping.
+function swallows(scene: THREE.Scene) {
+  const offsets = [[0, 0], [-2.5, .87], [-4.1, -.62], [-6, 1.52], [-7.43, .41]];
+  const pos = new THREE.BufferAttribute(new Float32Array(offsets.length * 6 * 3), 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", pos);
+  const flock = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: "#493748", side: THREE.DoubleSide }));
+  flock.frustumCulled = false;
+  scene.add(flock);
+  return (t: number) => {
+    offsets.forEach(([dx, dy], i) => {
+      const x = 2 + 5.8 * t + dx;
+      const y = 56 + dy + Math.sin(t * 1.34 + i) * .71;
+      const z = 6 + 1.9 * i - 3.6 * t;
+      const beat = (.5 + .5 * Math.cos(3 * t + i)) ** 2;
+      const lift = .18 + .52 * beat * Math.sin(t * 22 + i * 3.4);
+      for (const s of [-1, 1]) {
+        const v = i * 6 + (s === 1 ? 3 : 0);
+        pos.setXYZ(v, x, y, z);
+        pos.setXYZ(v + 1, x + s * .39, y + .17, z + s * .29);
+        pos.setXYZ(v + 2, x + s * .81, y + lift, z + s * .51);
+      }
+    });
+    pos.needsUpdate = true;
+  };
+}
+
 export function shotHoover(kit: Kit): Shot {
   const b = base({
-    sky: { top: "#3a2e6a", mid: "#9a4a6a", horizon: "#ff8a3a", sun: "#ffb060", sunDir: V(0.55, 0.05, -1), sunSize: 0, clouds: 0.42, stretch: 3.2, cloudLit: "#ff9a4a", cloudDark: "#6a4a7a", cloudScale: 0.5 },
-    fog: ["#d8805a", 140, 700], hemi: ["#d8b0d0", "#7a5a3a", 1.35], sun: ["#ffb070", 3.6], sunDir: V(-0.55, 0.34, 0.8), shadow: 80, fill: ["#d0a0c0", 0.5, V(0.6, 0.4, -1)],
+    sky: { top: "#595481", mid: "#9f80ae", horizon: "#968ab5", sun: "#ff9e83", sunDir: V(-.94, .12, -.48), clouds: .595, stretch: 4.1, cloudLit: "#ffabc1", cloudDark: "#81769c", cloudScale: 1.67 },
+    fog: ["#c59fac", 115, 490], hemi: ["#eee1ff", "#ba8475", 1.16], sun: ["#ffbf96", 2.04], sunDir: V(-.84, .45, .54), shadow: 77, fill: ["#eebad1", .47, V(.6, .4, -.2)],
   });
   const s = b.scene;
   const r = rng(4);
+  const birds = swallows(s);
+  // Layer the hills and clay roofs in depth so they separate as the camera rises.
+  for (let layer = 0; layer < 3; layer++) {
+    const verts: THREE.Vector3[] = [], idx: number[] = [];
+    for (let i = 0; i <= 110; i++) {
+      const h = 31 + layer * 8 + vnoise(i * .16, layer + 10) * 18 + vnoise(i * .72, layer) * 4;
+      const z = -124 - layer * 54;
+      verts.push(V(i * 24 - 1320, -180, z), V(i * 24 - 1320, h, z));
+      const j = i * 2;
+      if (i) idx.push(j - 2, j, j - 1, j - 1, j, j + 1);
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(verts);
+    geo.setIndex(idx);
+    s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: ["#756987", "#98839d", "#b696ac"][layer] })));
+  }
+  for (const side of [-1, 1]) {
+    const hall = quadBuilding(kit, { w: 37, d: 24, h: 19, floors: 3, arched: true });
+    hall.position.set(33 * side, 0, -8);
+    s.add(hall);
+    const cupola = quadBuilding(kit, { w: 10, d: 10, h: 3.65, roofH: 3, cols: 4, floors: 1 });
+    cupola.position.set(side * 31, 24, -8);
+    s.add(cupola);
+  }
+  for (let j = 0; j < 32; j++) {
+    const x = (j - 16) * 7.7;
+    const grove = makeOak(kit, 12 + j % 5, 8.4, 312 + j, true);
+    grove.position.set(x, 0, -41 + Math.sin(j * 3) * 8);
+    s.add(grove);
+  }
   const ht = hooverTower(kit, 0.15);
   s.add(ht.group);
   s.add(ground(kit.m.lawn, 600, 600, 8));
@@ -369,6 +506,16 @@ export function shotHoover(kit: Kit): Shot {
   for (const [x, z, h] of [[-15, 24, 14], [-9, 27, 12], [13, 25, 13], [19, 28, 11], [30, 30, 12]]) { const c = makeCypress(kit, h, x * 3 + z); c.position.set(x, 0, z); s.add(c); }
   for (const [x, z, sp] of [[56, 34, 5], [-30, 34, 5.5], [46, 18, 6], [-44, 26, 6]]) { const o = makeOak(kit, 9, sp, x + z * 5, true); o.position.set(x, 0, z); s.add(o); }
   for (const [x, z] of [[-22, 46], [-40, 60]]) { const p = makePalm(kit, 13, x * 9 + z); p.position.set(x, 0, z); s.add(p); }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 5; i++) {
+      const border = makeHedge(kit, 1.12, .72, 9.8);
+      border.position.set(-2 + side * 2.63, 0, 28 + i * 12);
+      s.add(border);
+      const post = makeLamp(kit, true, 3.45);
+      post.position.set(-2 + side * 2.63, 0, 33.85 + i * 12);
+      s.add(post);
+    }
+  }
   const lamp = makeLamp(kit, true, 4.2);
   lamp.position.set(-13, 0, 114);
   s.add(lamp);
@@ -412,13 +559,20 @@ export function shotHoover(kit: Kit): Shot {
     label: "Hoover Tower", duration: 6.5, scene: s, fov: 46,
     update(t, cam) {
       const k = ease(Math.min(1, t / 6.5));
-      look(cam, V(lerp(-6, -4, k), 1.8, lerp(134, 128, k)), V(lerp(1, 2, k), 33, 0));
+      birds(t);
+      const rise = ease(Math.min(1, t / 5.66));
+      const eye = V(-6 + 20 * k, 1.8 + 47 * rise, 134 - 104 * rise);
+      const distance = Math.hypot(eye.x, eye.z);
+      // Maintain headroom above the lantern across wide and narrow viewports.
+      const topAngle = Math.atan2(67.6 - eye.y, distance);
+      const pitch = topAngle - THREE.MathUtils.degToRad(cam.fov) * (cam.filmOffset === 0 ? .275 : .395);
+      look(cam, eye, V(0, eye.y + distance * Math.tan(pitch), 0));
       hero.root.position.set(lerp(-3.4, -2.4, k), 0, lerp(128.5, 123.5, k));
       hero.root.rotation.y = Math.PI - 0.05;
       pose.walk(hero, t * 3.6, 0.8);
       standers.forEach((p, i) => { p.head.rotation.y = Math.sin(t * 0.8 + i) * 0.3; p.armL.rotation.x = -0.2 + Math.sin(t * 1.3 + i) * 0.15; });
       walkers(ws, t);
-      b.follow(V(0, 0, 60), cam, t);
+      b.follow(V(0, rise * 38, 60 * (1 - rise)), cam, t);
     },
   };
 }
@@ -436,7 +590,7 @@ export function shotMemChuNight(kit: Kit): Shot {
   s.add(ch.group);
   s.add(ground(kit.m.flag, 300, 300, 3));
   for (const sx of [-1, 1]) {
-    const sp = new THREE.SpotLight(0xffb868, 380, 70, 0.55, 0.6, 1.6);
+    const sp = new THREE.SpotLight(0xffc58c, 258, 70, 0.55, 0.6, 1.6);
     sp.position.set(sx * 9, 0.6, 18);
     sp.target.position.set(sx * 3, 11, 0);
     s.add(sp);
@@ -565,18 +719,68 @@ function cityPoints() {
   return p;
 }
 
+function trailCompanions(kit: Kit, scene: THREE.Scene) {
+  const a = student(kit);
+  const { person: b, animate } = makeCompanion(kit);
+  pose.sitGround(a);
+  pose.sitGround(b);
+  a.root.position.set(1.047, hill(1.047, 104), 104);
+  b.root.position.set(2.59, hill(2.59, 104.1), 104.1);
+  a.root.rotation.y = Math.PI - .14;
+  b.root.rotation.y = Math.PI + .41;
+  scene.add(a.root, b.root);
+  const bounce = new THREE.PointLight("#eef5ff", 4.8, 3.5);
+  bounce.position.copy(b.root.position).add(V(-1.14, 1.8, 1.08));
+  scene.add(bounce);
+  return (t: number, turn: number) => {
+    a.head.rotation.y = -.46 * turn + .08 * Math.sin(t * 1.6);
+    a.torso.rotation.x = .12 + .018 * Math.sin(2.2 * t);
+    animate(t, turn);
+  };
+}
+
+// Seeded clusters of bent wild oat stalks on the ridge closest to the lens.
+function trailGrasses(scene: THREE.Scene) {
+  const random = rng(891);
+  const pos: number[] = [], colors: number[] = [];
+  const base = new THREE.Color("#704420"), tip = new THREE.Color();
+  for (let i = 0; i < 510; i++) {
+    const x = random() * 15 - 6, z = 95 + random() * 11;
+    if (Math.abs(x - 1.8) < 1.3 && z > 103) continue;
+    const y = hill(x, z) - .045;
+    const h = .14 + random() * .33;
+    tip.set(["#fcce6b", "#f2b755", "#bd8439"][i % 3]);
+    for (let j = 0; j < 7; j++) {
+      const dx = x + random() * .28, dz = z + random() * .23;
+      pos.push(dx - .017, y, dz, dx + .017, y, dz, dx + random() * .21 - .065, y + h * (.55 + random() * .58), dz - .045);
+      colors.push(base.r, base.g, base.b, base.r, base.g, base.b, tip.r, tip.g, tip.b);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  scene.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+}
+
 export function shotDish(kit: Kit): Shot {
   const b = base({
-    sky: { top: "#4a3a72", mid: "#d8684a", horizon: "#ffa448", sun: "#ffc070", sunDir: V(-0.25, 0.03, -1), sunSize: 0.002, clouds: 0.38, stretch: 4, cloudLit: "#ffb060", cloudDark: "#8a4a6a", cloudScale: 0.45 },
+    sky: { top: "#4a3a72", mid: "#d8684a", horizon: "#ffa448", sun: "#ffc070", sunDir: V(.21, .057, -1), sunSize: .00083, clouds: 0.38, stretch: 4, cloudLit: "#ffb060", cloudDark: "#8a4a6a", cloudScale: 0.45 },
     fog: ["#e89060", 200, 4200], hemi: ["#ffd2b0", "#7a5a3a", 1.35], sun: ["#ffb468", 2.4], sunDir: V(-0.35, 0.22, -1), shadow: 70, fill: ["#ffc0a0", 0.9, V(0.3, 0.5, 1)],
   });
   const s = b.scene;
   const r = rng(6);
-  const tg = new THREE.PlaneGeometry(900, 700, 150, 120);
+  const tg = new THREE.PlaneGeometry(900, 700, 180, 160);
   tg.rotateX(-Math.PI / 2);
   tg.translate(0, 0, -50);
   const tp = tg.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < tp.count; i++) tp.setY(i, hill(tp.getX(i), tp.getZ(i)));
+  // Concentrate vertices under the two seated characters to keep the ground
+  // and grass on the same surface without tessellating the distant hills.
+  for (let i = 0; i < tp.count; i++) {
+    const u = tp.getX(i) / 450, v = (tp.getZ(i) + 50) / 350;
+    const x = u * (42 + 408 * u * u);
+    const z = 104 + v * (32 + (v < 0 ? 472 : 164) * v * v);
+    tp.setXYZ(i, x, hill(x, z), z);
+  }
   tg.computeVertexNormals();
   planarUV(tg, "xz", 6);
   const terrain = new THREE.Mesh(tg, kit.m.dry);
@@ -593,7 +797,7 @@ export function shotDish(kit: Kit): Shot {
   const rp: THREE.Vector3[] = [];
   for (let i = 0; i <= 60; i++) {
     const x = -4000 + i * (8000 / 60);
-    const y = 80 + vnoise(i * 0.35, 3) * 180 + vnoise(i * 1.3, 7) * 50;
+    const y = 50 + vnoise(i * .35, 3) * 110 + vnoise(i * 1.3, 7) * 43;
     rp.push(V(x, -164, -3400), V(x, y, -3400));
   }
   for (let i = 0; i < 60; i++) { const a = i * 2; ridge.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
@@ -601,22 +805,37 @@ export function shotDish(kit: Kit): Shot {
   rgeo.setIndex(ridge);
   s.add(new THREE.Mesh(rgeo, new THREE.MeshBasicMaterial({ color: 0x6a4a6a, side: THREE.DoubleSide })));
   const d = dish(kit);
-  d.group.position.set(-18, hill(-18, 28) - 0.3, 28);
-  d.group.rotation.y = 0.55;
+  d.group.position.set(-5, hill(-5, 28) - .3, 28);
+  d.group.scale.setScalar(.885);
+  d.group.rotation.y = -1.77;
+  d.reflector.rotation.x = .31;
   s.add(d.group);
-  const cows: THREE.Group[] = [];
+  const cows: { root: THREE.Group; yaw: number }[] = [];
   for (const [x, z, ry] of [[16, 30, 1.2], [26, 46, -0.6], [-30, 40, 2.0], [8, 62, 0.4], [34, 22, 2.6], [-6, 78, 1.6]]) {
     const c = makeCow(kit);
     c.position.set(x, hill(x, z), z);
     c.rotation.y = ry;
     s.add(c);
-    cows.push(c);
+    cows.push({ root: c, yaw: ry });
   }
-  for (const [x, z] of [[-30, -6], [26, -26], [-40, 30]]) { const o = makeOak(kit, 5, 3, x * 7 + z, true); o.position.set(x, hill(x, z) - 0.2, z); s.add(o); }
+  for (const [x, z] of [[-39, 64], [32, 61], [46, 83], [-19, 80], [-30, -6], [26, -26], [-40, 30]]) { const o = makeOak(kit, 5, 3, x * 7 + z, true); o.position.set(x, hill(x, z) - 0.2, z); s.add(o); }
   // fence along the path
   const posts: THREE.BufferGeometry[] = [];
-  for (let i = 0; i < 40; i++) { const x = -60 + i * 3.2, z = 22 + Math.sin(i * 0.25) * 4; posts.push(paint(at(new THREE.BoxGeometry(0.12, 1.1, 0.12), x, hill(x, z) + 0.55, z), "#5a4630")); }
+  for (const line of [22, 89]) {
+    let last: THREE.Vector3 | undefined;
+    for (let i = 0; i < 40; i++) {
+      const x = -60 + i * 3.2, z = line + Math.sin(i * .25) * 4;
+      const base = V(x, hill(x, z), z);
+      posts.push(paint(at(new THREE.BoxGeometry(.16, 1.35, .16), x, base.y + .54, z), "#59402e"));
+      if (last) for (const y of [.51, 1.02]) {
+        const offset = V(0, y, 0);
+        posts.push(paint(rod(last.clone().add(offset), base.clone().add(offset), .092, 4), "#926338"));
+      }
+      last = base;
+    }
+  }
   s.add(new THREE.Mesh(merge(posts), kit.people));
+  trailGrasses(s);
   const ws: Walker[] = [];
   for (let i = 0; i < 3; i++) {
     const p = randomPerson(kit, r, { scale: 0.95 });
@@ -624,29 +843,23 @@ export function shotDish(kit: Kit): Shot {
     ws.push({ obj: p.root, p, from: V(-50, 0, 18), dir: V(1, 0, 0), speed: 1.0 + r() * 0.2, range: 100, off: 32 + i * 3 });
   }
   const seatY = hill(0, 104);
-  const pA = makePerson(kit, { shirt: "#d4281e", pants: "#24324e", skin: "#b97f55", hair: "#141010", hood: true });
-  const pB = makePerson(kit, { shirt: "#2e5a34", pants: "#6a5a40", skin: "#c68a5e", hair: "#2a1c12" });
-  pose.sitGround(pA);
-  pose.sitGround(pB);
-  pA.root.position.set(1.4, hill(1.4, 104), 104);
-  pB.root.position.set(4.0, hill(4, 104.3), 104.3);
-  pA.root.rotation.y = Math.PI + 0.1;
-  pB.root.rotation.y = Math.PI - 0.1;
-  s.add(pA.root, pB.root);
+  const companions = trailCompanions(kit, s);
   return {
     label: "The Dish", duration: 6.5, scene: s, fov: 50,
     update(t, cam) {
-      const k = ease(Math.min(1, t / 6.5));
-      look(cam, V(lerp(1.2, 2.6, k), seatY + 1.7, lerp(111, 110, k)), V(lerp(-10, -8, k), seatY - 11, 0));
-      pB.head.rotation.y = Math.sin(t * 0.6) * 0.2 - 0.25;
-      pA.head.rotation.y = 0.2 + Math.sin(t * 0.5 + 1) * 0.1;
+      // Hold the original wide composition throughout the conversation.
+      const mobile = cam.filmOffset === 0;
+      const eye = V(2.24, seatY + 1.31, mobile ? 107.51 : 107.19);
+      look(cam, eye, eye.clone().add(V(-.112, mobile ? -.031 : -.071, -.994)));
+      companions(t, THREE.MathUtils.smoothstep(t, 1.05, 3.35));
       for (const w of ws) w.from.y = 0;
       walkers(ws, t);
       for (const w of ws) w.obj.position.y = hill(w.obj.position.x, w.obj.position.z);
-      cows.forEach((c, i) => { c.rotation.y += Math.sin(t * 0.3 + i) * 0.001; });
+      cows.forEach((c, i) => { c.root.rotation.y = c.yaw + Math.sin(t * 0.3 + i) * .08; });
       b.follow(V(-8, 0, 40), cam, t);
     },
   };
 }
 
-export const SHOTS = [shotFountain, shotPalmDrive, shotArcade, shotHoover, shotMemChuNight, shotDish];
+const { lab, bridge, overlook } = bayScenes(base);
+export const SHOTS = [shotFountain, shotPalmDrive, shotArcade, lab, shotHoover, bridge, shotDish, overlook, shotMemChuNight];
