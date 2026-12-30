@@ -55,6 +55,16 @@ const designs = {
   irvine: (ctx: CanvasRenderingContext2D) => lettering(ctx, "UCI", "#ffcf38", "#003563"),
   iowa: (ctx: CanvasRenderingContext2D) => lettering(ctx, "IOWA", "#ffcd00", "#111"),
   mississippi: (ctx: CanvasRenderingContext2D) => lettering(ctx, "Ole Miss", "#d0203d", "#fff"),
+  oracle: (ctx: CanvasRenderingContext2D) => {
+    ctx.fillStyle = "#a91107";
+    ctx.fillRect(0, 55, 224, 130);
+    lettering(ctx, "ORACLE", "#fff", "#a91107");
+  },
+  sandisk: (ctx: CanvasRenderingContext2D) => {
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 55, 224, 130);
+    lettering(ctx, "SanDisk", "#aa001b", "#fff");
+  },
 };
 export type Campus = keyof typeof designs;
 
@@ -65,17 +75,27 @@ export function campusPatch(campus: Campus, side: number) {
   designs[campus](canvas.getContext("2d")!);
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
-  const fabric = new THREE.MeshLambertMaterial({
+  const company = campus === "oracle" || campus === "sandisk";
+  // Keep fine lettering high-contrast under the orange sunset light.
+  const fabric = company ? new THREE.MeshBasicMaterial({
+    map, transparent: true, depthWrite: false, toneMapped: false,
+  }) : new THREE.MeshLambertMaterial({
     map, transparent: true, depthWrite: false, emissiveMap: map, emissive: 0x898997,
   });
   fabric.addEventListener("dispose", () => map.dispose());
-  const wide = campus === "irvine" || campus === "iowa" || campus === "mississippi";
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(wide ? .336 : .246, .258), fabric);
-  back.position.set(0, .312, campus === "riverside" ? -.131 : -.123);
+  const wide = campus !== "stanford" && campus !== "oklahoma" && campus !== "riverside";
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(company ? .394 : wide ? .358 : .246, company ? .32 : .258), fabric);
+  back.position.set(0, company ? .394 : .312, campus === "riverside" ? -.131 : -.125);
   back.rotation.y = Math.PI;
   // Wrap a second, smaller badge around the sleeve facing the camera after the turn.
-  const arc = new THREE.CylinderGeometry(.069, .063, .114, 12, 1, true, side * Math.PI / 2 - 1, 2);
+  const arc = new THREE.CylinderGeometry(.071, company ? .06 : .063, company ? .247 : .114, 12, 1, true, side * Math.PI / 2 - 1, 2);
+  if (company) {
+    // Run longer names down the sleeve, using the full upper arm for the text.
+    const uv = arc.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, 1 - uv.getY(i), uv.getX(i));
+  }
   const sleeve = new THREE.Mesh(arc, fabric);
-  sleeve.position.y = -.1;
+  sleeve.position.y = company ? -.138 : -.1;
+  if (company) sleeve.rotation.y = side * .52;
   return { back, sleeve };
 }

@@ -722,14 +722,18 @@ function cityPoints() {
 const trailX = 1.8, trailZ = 104;
 
 function trailCompanions(kit: Kit, scene: THREE.Scene) {
-  // Seat Ahmed slightly forward, with the others in a shallow arc.
+  // Stagger the standing friends between the seated figures so their
+  // badges and faces stay visible throughout the turn.
   const seats = [
-    { campus: "iowa",        dx: -1.92, dz: -.19, scale: 1.02, start: 1.66 },
-    { campus: "irvine",      dx: -1.27, dz: -.06, scale: .96,  start: 1.33 },
-    { campus: "oklahoma",    dx: -.63,  dz: -.12, scale: 1,    start: 1.52 },
-    { campus: "stanford",    dx: 0,     dz: .28,  scale: 1.07, start: 1.05 },
-    { campus: "riverside",   dx: .81,   dz: .06,  scale: 1,    start: 1.21 },
-    { campus: "mississippi", dx: 1.65,  dz: -.11, scale: 1.03, start: 1.57 },
+    { id: "iowa",        standing: true,  dx: -1.48, dz: -1.14, scale: 1.03, start: 1.64 },
+    { id: "irvine",      standing: true,  dx: -.49,  dz: -1.12, scale: .98,  start: 1.35 },
+    { id: "mississippi", standing: true,  dx: .49,   dz: -1.18, scale: 1.02, start: 1.52 },
+    { id: "oklahoma",    standing: true,  dx: 1.48,  dz: -1.09, scale: 1,    start: 1.76 },
+    { id: "sandisk",     standing: false, dx: -1.57, dz: -.12,  scale: 1.01, start: 1.85 },
+    { id: "stanford",    standing: false, dx: -.77,  dz: .04,   scale: 1,    start: 1.23 },
+    { id: "ahmed",       standing: false, dx: 0,     dz: .28,   scale: 1.07, start: 1.05 },
+    { id: "riverside",   standing: false, dx: .79,   dz: .06,   scale: 1,    start: 1.29 },
+    { id: "oracle",      standing: false, dx: 1.58,  dz: -.11,  scale: 1.03, start: 1.96 },
   ] as const;
   // The terrain shadow map spans the whole hill. Add soft contact shadows
   // at the much smaller scale of the seated figures.
@@ -737,13 +741,9 @@ function trailCompanions(kit: Kit, scene: THREE.Scene) {
     color: 0x271522, map: kit.tex.glow, transparent: true, opacity: .85, depthWrite: false,
   });
   const footprint = new THREE.PlaneGeometry(1.22, 1.48).rotateX(-Math.PI / 2);
-  const friends = seats.map(({ campus, dx, dz, scale, start }) => {
+  const friends = seats.map(({ id, standing, dx, dz, scale, start }) => {
     const side = dx > 0 ? 1 : -1;
-    const { person, animate } = makeCompanion(kit, campus, side);
-    pose.sitGround(person);
-    const bend = campus === "riverside" || campus === "oklahoma" ? 1.86 : 1.71;
-    person.legL.rotation.x = person.legR.rotation.x = -bend;
-    person.shinL.rotation.x = person.shinR.rotation.x = 2.91;
+    const { person, animate } = makeCompanion(kit, id, side, standing);
     const x = trailX + dx, z = trailZ + dz;
     const yaw = side * (.26 - .08 * Math.abs(dx));
     person.root.position.set(x, hill(x, z), z);
@@ -757,7 +757,7 @@ function trailCompanions(kit: Kit, scene: THREE.Scene) {
     scene.add(shadow);
     return (t: number, eye: THREE.Vector3) => {
       const depth = eye.z - z;
-      const pitch = Math.atan2(person.root.position.y + .95 * scale - eye.y, Math.hypot(dx, depth));
+      const pitch = Math.atan2(person.root.position.y + (standing ? 1.74 : .95) * scale - eye.y, Math.hypot(dx, depth));
       animate(t, start, side * Math.PI - yaw - Math.atan2(dx, depth), pitch);
     };
   });
@@ -877,18 +877,18 @@ export function shotDish(kit: Kit): Shot {
   return {
     label: "The Dish", duration: 6.5, scene: s, fov: 50,
     update(t, cam) {
-      // Fit all six in the space beside the desktop intro card, or across
+      // Fit both rows in the space beside the desktop intro card, or across
       // the full frame when the card is below the scene.
       const mobile = cam.filmOffset === 0;
       const height = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
       const width = height * cam.aspect;
       const wide = THREE.MathUtils.smoothstep(cam.aspect, 1.4, 3.18);
       const space = mobile ? 1 : lerp(.46, .512, wide);
-      const distance = Math.max((mobile ? 3.78 : 3.33) / height, 4.42 / (width * space));
+      const distance = Math.max((mobile ? 4.45 : 3.92) / height, 4.04 / (width * space));
       cam.filmOffset = mobile ? 0 : -lerp(.264, .24, wide) * width * cam.getFilmWidth();
       cam.updateProjectionMatrix();
-      const eye = V(trailX, seatY + 1.65, trailZ + distance);
-      look(cam, eye, eye.clone().add(V(0, (mobile ? -.105 : -.092) * height, -1)));
+      const eye = V(trailX, seatY + 2.16, trailZ + distance);
+      look(cam, eye, eye.clone().add(V(0, (mobile ? -.139 : -.126) * height, -1)));
       companions(t, eye);
       for (const w of ws) w.from.y = 0;
       walkers(ws, t);
