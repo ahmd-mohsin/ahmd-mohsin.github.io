@@ -1,5 +1,5 @@
 import { makeCompanion } from "./companion";
-import { bayScenes, student } from "./bay";
+import { bayScenes } from "./bay";
 import * as THREE from "three";
 import { rng } from "./textures";
 import {
@@ -719,23 +719,53 @@ function cityPoints() {
   return p;
 }
 
+const trailX = 1.8, trailZ = 104;
+
 function trailCompanions(kit: Kit, scene: THREE.Scene) {
-  const a = student(kit);
-  const { person: b, animate } = makeCompanion(kit);
-  pose.sitGround(a);
-  pose.sitGround(b);
-  a.root.position.set(1.047, hill(1.047, 104), 104);
-  b.root.position.set(2.59, hill(2.59, 104.1), 104.1);
-  a.root.rotation.y = Math.PI - .14;
-  b.root.rotation.y = Math.PI + .41;
-  scene.add(a.root, b.root);
-  const bounce = new THREE.PointLight("#eef5ff", 4.8, 3.5);
-  bounce.position.copy(b.root.position).add(V(-1.14, 1.8, 1.08));
+  // Seat Ahmed slightly forward, with the others in a shallow arc.
+  const seats = [
+    { campus: "iowa",        dx: -1.92, dz: -.19, scale: 1.02, start: 1.66 },
+    { campus: "irvine",      dx: -1.27, dz: -.06, scale: .96,  start: 1.33 },
+    { campus: "oklahoma",    dx: -.63,  dz: -.12, scale: 1,    start: 1.52 },
+    { campus: "stanford",    dx: 0,     dz: .28,  scale: 1.07, start: 1.05 },
+    { campus: "riverside",   dx: .81,   dz: .06,  scale: 1,    start: 1.21 },
+    { campus: "mississippi", dx: 1.65,  dz: -.11, scale: 1.03, start: 1.57 },
+  ] as const;
+  // The terrain shadow map spans the whole hill. Add soft contact shadows
+  // at the much smaller scale of the seated figures.
+  const shade = new THREE.MeshBasicMaterial({
+    color: 0x271522, map: kit.tex.glow, transparent: true, opacity: .85, depthWrite: false,
+  });
+  const footprint = new THREE.PlaneGeometry(1.22, 1.48).rotateX(-Math.PI / 2);
+  const friends = seats.map(({ campus, dx, dz, scale, start }) => {
+    const side = dx > 0 ? 1 : -1;
+    const { person, animate } = makeCompanion(kit, campus, side);
+    pose.sitGround(person);
+    const bend = campus === "riverside" || campus === "oklahoma" ? 1.86 : 1.71;
+    person.legL.rotation.x = person.legR.rotation.x = -bend;
+    person.shinL.rotation.x = person.shinR.rotation.x = 2.91;
+    const x = trailX + dx, z = trailZ + dz;
+    const yaw = side * (.26 - .08 * Math.abs(dx));
+    person.root.position.set(x, hill(x, z), z);
+    person.root.rotation.y = Math.PI + yaw;
+    person.root.scale.setScalar(scale);
+    scene.add(person.root);
+    const shadow = new THREE.Mesh(footprint, shade);
+    shadow.position.set(x, hill(x, z) + .024, z);
+    shadow.rotation.x = hill(x, z - .5) - hill(x, z + .5);
+    shadow.rotation.z = hill(x + .5, z) - hill(x - .5, z);
+    scene.add(shadow);
+    return (t: number, eye: THREE.Vector3) => {
+      const depth = eye.z - z;
+      const pitch = Math.atan2(person.root.position.y + .95 * scale - eye.y, Math.hypot(dx, depth));
+      animate(t, start, side * Math.PI - yaw - Math.atan2(dx, depth), pitch);
+    };
+  });
+  const bounce = new THREE.PointLight("#eef5ff", 6.5, 4.8);
+  bounce.position.set(trailX, hill(trailX, trailZ) + 1.93, trailZ + 1.58);
   scene.add(bounce);
-  return (t: number, turn: number) => {
-    a.head.rotation.y = -.46 * turn + .08 * Math.sin(t * 1.6);
-    a.torso.rotation.x = .12 + .018 * Math.sin(2.2 * t);
-    animate(t, turn);
+  return (t: number, eye: THREE.Vector3) => {
+    for (const animate of friends) animate(t, eye);
   };
 }
 
@@ -746,7 +776,7 @@ function trailGrasses(scene: THREE.Scene) {
   const base = new THREE.Color("#704420"), tip = new THREE.Color();
   for (let i = 0; i < 510; i++) {
     const x = random() * 15 - 6, z = 95 + random() * 11;
-    if (Math.abs(x - 1.8) < 1.3 && z > 103) continue;
+    if (Math.abs(x - trailX) < 2.65 && z > 103) continue;
     const y = hill(x, z) - .045;
     const h = .14 + random() * .33;
     tip.set(["#fcce6b", "#f2b755", "#bd8439"][i % 3]);
@@ -773,7 +803,7 @@ export function shotDish(kit: Kit): Shot {
   tg.rotateX(-Math.PI / 2);
   tg.translate(0, 0, -50);
   const tp = tg.attributes.position as THREE.BufferAttribute;
-  // Concentrate vertices under the two seated characters to keep the ground
+  // Concentrate vertices under the seated group to keep the ground
   // and grass on the same surface without tessellating the distant hills.
   for (let i = 0; i < tp.count; i++) {
     const u = tp.getX(i) / 450, v = (tp.getZ(i) + 50) / 350;
@@ -842,16 +872,24 @@ export function shotDish(kit: Kit): Shot {
     s.add(p.root);
     ws.push({ obj: p.root, p, from: V(-50, 0, 18), dir: V(1, 0, 0), speed: 1.0 + r() * 0.2, range: 100, off: 32 + i * 3 });
   }
-  const seatY = hill(0, 104);
+  const seatY = hill(trailX, trailZ);
   const companions = trailCompanions(kit, s);
   return {
     label: "The Dish", duration: 6.5, scene: s, fov: 50,
     update(t, cam) {
-      // Hold the original wide composition throughout the conversation.
+      // Fit all six in the space beside the desktop intro card, or across
+      // the full frame when the card is below the scene.
       const mobile = cam.filmOffset === 0;
-      const eye = V(2.24, seatY + 1.31, mobile ? 107.51 : 107.19);
-      look(cam, eye, eye.clone().add(V(-.112, mobile ? -.031 : -.071, -.994)));
-      companions(t, THREE.MathUtils.smoothstep(t, 1.05, 3.35));
+      const height = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
+      const width = height * cam.aspect;
+      const wide = THREE.MathUtils.smoothstep(cam.aspect, 1.4, 3.18);
+      const space = mobile ? 1 : lerp(.46, .512, wide);
+      const distance = Math.max((mobile ? 3.78 : 3.33) / height, 4.42 / (width * space));
+      cam.filmOffset = mobile ? 0 : -lerp(.264, .24, wide) * width * cam.getFilmWidth();
+      cam.updateProjectionMatrix();
+      const eye = V(trailX, seatY + 1.65, trailZ + distance);
+      look(cam, eye, eye.clone().add(V(0, (mobile ? -.105 : -.092) * height, -1)));
+      companions(t, eye);
       for (const w of ws) w.from.y = 0;
       walkers(ws, t);
       for (const w of ws) w.obj.position.y = hill(w.obj.position.x, w.obj.position.z);
