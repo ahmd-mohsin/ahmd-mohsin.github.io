@@ -1,7 +1,7 @@
 {
   "source": "apple-health",
   "sample": false,
-  "updated": "2026-12-07",
+  "updated": "2027-01-02",
   "runs": [
     {
       "date": "2026-11-30",
@@ -44,6 +44,41 @@
       "distance_mi": 1.82,
       "moving_s": 1137,
       "avg_hr": 151
+    },
+    {
+      "date": "2026-12-08",
+      "name": "Run",
+      "distance_mi": 0.93,
+      "moving_s": 619,
+      "avg_hr": 152
+    },
+    {
+      "date": "2026-12-13",
+      "name": "Run",
+      "distance_mi": 1.14,
+      "moving_s": 702,
+      "avg_hr": 154
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Run",
+      "distance_mi": 1.32,
+      "moving_s": 790,
+      "avg_hr": 146
+    },
+    {
+      "date": "2026-12-31",
+      "name": "Run",
+      "distance_mi": 2.68,
+      "moving_s": 1548,
+      "avg_hr": 172
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Run",
+      "distance_mi": 2.47,
+      "moving_s": 1486,
+      "avg_hr": 170
     }
   ]
 }
